@@ -806,6 +806,7 @@ MonoBehaviour:
   filterRef: {fileID: 0}
   CoffeeMachineSounds: {fileID: 0}
   coffeeIsInPreparation: {fileID: 6128730916357653447}
+  tampSFX: {fileID: 0}
   slot: {fileID: 7712768678894833388}
   currentCup: {fileID: 0}
 --- !u!1 &7790603473559165387
@@ -943,8 +944,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.8412043, y: 2.9708967, z: 0.61205816}
-  m_Center: {x: 0.01700677, y: 0.030634101, z: -0.9612981}
+  m_Size: {x: 1.8412043, y: 2.9708967, z: 0.497811}
+  m_Center: {x: 0.01700677, y: 0.030634101, z: -0.90417427}
 --- !u!1 &8427114820541383135
 GameObject:
   m_ObjectHideFlags: 0
