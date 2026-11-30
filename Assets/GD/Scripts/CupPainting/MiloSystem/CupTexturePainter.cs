@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Prépare une texture par matériau de la tasse et y applique les traits du crayon.
 public class CupTexturePainter : MonoBehaviour
 {
     [Header("Texture")]
@@ -10,14 +11,19 @@ public class CupTexturePainter : MonoBehaviour
     [Min(1)] public int brushSize = 10;
     public Color brushColor = Color.black;
 
-    private static readonly List<CupTexturePainter> ActiveSurfaces = new();
+    [Header("Surface")]
+    [Tooltip("Facultatif. Le collider doit suivre le même mesh et la même pose que le Renderer.")]
+    [SerializeField] private MeshCollider drawingCollider;
+
+    internal const int QueryLayer = 2; // Calque Unity Ignore Raycast.
+    private static readonly Dictionary<Collider, CupTexturePainter> Surfaces = new();
     private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
 
     private MeshRenderer surfaceRenderer;
-    private Vector3[] vertices;
-    private Vector2[] uv;
-    private int[][] triangles;
+    private Mesh mesh;
+    private int[] triangleEnds;
+    private GameObject querySurface;
     private Material[] materials;
     private Texture2D[] textures;
     private bool[] dirtyTextures;
@@ -38,14 +44,14 @@ public class CupTexturePainter : MonoBehaviour
     private void Awake()
     {
         surfaceRenderer = GetComponent<MeshRenderer>();
-        var mesh = GetComponent<MeshFilter>()?.sharedMesh;
+        mesh = GetComponent<MeshFilter>()?.sharedMesh;
         if (surfaceRenderer == null || mesh == null || !mesh.isReadable)
         {
             Debug.LogWarning("Cup painting needs a renderer and a readable mesh on this surface.", this);
             return;
         }
 
-        uv = mesh.uv;
+        var uv = mesh.uv;
         if (uv.Length != mesh.vertexCount)
         {
             Debug.LogWarning("Cup painting needs UV0 coordinates on this mesh.", this);
@@ -53,115 +59,103 @@ public class CupTexturePainter : MonoBehaviour
         }
 
         properties = new MaterialPropertyBlock();
-        vertices = mesh.vertices;
         materials = surfaceRenderer.sharedMaterials;
         textures = new Texture2D[materials.Length];
         dirtyTextures = new bool[materials.Length];
-        triangles = new int[Mathf.Min(mesh.subMeshCount, materials.Length)][];
-        for (int i = 0; i < triangles.Length; i++)
-            triangles[i] = mesh.GetTriangles(i);
+        // Unity numérote les triangles dans l'ordre des sous-maillages du mesh.
+        triangleEnds = new int[mesh.subMeshCount];
+        int triangleCount = 0;
+        for (int i = 0; i < triangleEnds.Length; i++)
+        {
+            triangleCount += (int)mesh.GetIndexCount(i) / 3;
+            triangleEnds[i] = triangleCount;
+        }
     }
 
-    private void OnEnable()
+    private void Start()
     {
-        if (triangles != null)
-            ActiveSurfaces.Add(this);
-    }
+        if (triangleEnds == null)
+            return;
 
-    private void OnDisable()
-    {
-        ActiveSurfaces.Remove(this);
+        if (drawingCollider == null && TryGetComponent(out MeshCollider existing)
+            && existing.enabled && !existing.convex && !existing.isTrigger && existing.sharedMesh == mesh)
+            drawingCollider = existing;
+
+        if (drawingCollider == null)
+        {
+            // Le Rigidbody cinématique autorise le mesh concave sous la tasse dynamique.
+            // Créé après l'initialisation XR, ce collider sert uniquement aux rayons de dessin.
+            querySurface = new GameObject("Drawing Surface") { layer = QueryLayer };
+            querySurface.transform.SetParent(transform, false);
+            querySurface.AddComponent<Rigidbody>().isKinematic = true;
+            drawingCollider = querySurface.AddComponent<MeshCollider>();
+            drawingCollider.excludeLayers = ~0;
+            drawingCollider.layerOverridePriority = int.MaxValue;
+            drawingCollider.sharedMesh = mesh;
+        }
+
+        if (!drawingCollider.convex && !drawingCollider.isTrigger && drawingCollider.sharedMesh == mesh
+            && Surfaces.TryAdd(drawingCollider, this))
+            return;
+
+        Debug.LogWarning("Le collider de dessin doit être unique, non convexe et utiliser le mesh du Renderer.", this);
     }
 
     private void OnDestroy()
     {
+        if (drawingCollider != null && Surfaces.TryGetValue(drawingCollider, out var owner) && owner == this)
+            Surfaces.Remove(drawingCollider);
+        if (querySurface != null)
+            Destroy(querySurface);
         if (textures == null)
             return;
-
         foreach (var texture in textures)
             Destroy(texture);
     }
 
-    internal static bool FindContact(Ray ray, ref float maxDistance, out CupTexturePainter painter, out Contact contact)
+    internal static bool IsDrawingCollider(Collider collider)
     {
-        painter = null;
-        contact = default;
-        foreach (var surface in ActiveSurfaces)
-        {
-            if (surface.TryContact(ray, ref maxDistance, out var candidate))
-            {
-                painter = surface;
-                contact = candidate;
-            }
-        }
-
-        return painter != null;
+        return Surfaces.ContainsKey(collider);
     }
 
-    internal bool TryContact(Ray ray, ref float maxDistance, out Contact contact)
+    // Le lien explicite entre collider et peintre évite de sélectionner un autre
+    // Renderer si la tasse contient plusieurs branches ou matériaux.
+    internal static bool TryGetContact(RaycastHit hit, out CupTexturePainter painter, out Contact contact)
     {
         contact = default;
-        if (!surfaceRenderer.enabled || !surfaceRenderer.bounds.IntersectRay(ray, out float boundsDistance)
-            || boundsDistance > maxDistance)
+        if (!Surfaces.TryGetValue(hit.collider, out painter) || !painter.isActiveAndEnabled
+            || !painter.surfaceRenderer.enabled || hit.triangleIndex < 0)
             return false;
 
-        // Keep the local direction unnormalized so distances stay in world units.
-        Matrix4x4 worldToLocal = transform.worldToLocalMatrix;
-        Vector3 origin = worldToLocal.MultiplyPoint3x4(ray.origin);
-        Vector3 direction = worldToLocal.MultiplyVector(ray.direction);
-        bool found = false;
-        for (int slot = 0; slot < triangles.Length; slot++)
-        {
-            int[] indices = triangles[slot];
-            for (int i = 0; i < indices.Length; i += 3)
-            {
-                int a = indices[i];
-                int b = indices[i + 1];
-                int c = indices[i + 2];
-                Vector3 edgeAB = vertices[b] - vertices[a];
-                Vector3 edgeAC = vertices[c] - vertices[a];
-                Vector3 cross = Vector3.Cross(direction, edgeAC);
-                float determinant = Vector3.Dot(edgeAB, cross);
-                if (Mathf.Abs(determinant) <= 1e-9f)
-                    continue;
+        int slot = 0;
+        while (slot < painter.triangleEnds.Length && hit.triangleIndex >= painter.triangleEnds[slot])
+            slot++;
 
-                float inverse = 1f / determinant;
-                Vector3 offset = origin - vertices[a];
-                float weightB = Vector3.Dot(offset, cross) * inverse;
-                if (weightB < 0f || weightB > 1f)
-                    continue;
+        if (slot >= painter.triangleEnds.Length || slot >= painter.materials.Length)
+            return false;
 
-                Vector3 offsetCross = Vector3.Cross(offset, edgeAB);
-                float weightC = Vector3.Dot(direction, offsetCross) * inverse;
-                if (weightC < 0f || weightB + weightC > 1f)
-                    continue;
+        Material material = painter.materials[slot];
+        if (material == null || (!material.HasProperty(BaseMap) && !material.HasProperty(MainTex)))
+            return false;
 
-                float distance = Vector3.Dot(edgeAC, offsetCross) * inverse;
-                if (distance < 0f || distance > maxDistance)
-                    continue;
-
-                maxDistance = distance;
-                contact = new Contact(uv[a] * (1f - weightB - weightC) + uv[b] * weightB + uv[c] * weightC, slot);
-                found = true;
-            }
-        }
-
-        return found;
+        contact = new Contact(hit.textureCoord, slot);
+        return true;
     }
 
     public void PaintAt(Vector2 uv)
     {
-        Draw(null, new Contact(uv, 0));
+        PaintLine(null, new Contact(uv, 0), null);
         ApplyStroke();
     }
 
     public void PaintLine(Vector2 startUV, Vector2 endUV)
     {
-        Draw(new Contact(startUV, 0), new Contact(endUV, 0), stopAtUVSeams: false);
+        PaintLine(new Contact(startUV, 0), new Contact(endUV, 0), null, stopAtUVSeams: false);
         ApplyStroke();
     }
 
-    internal void Draw(Contact? previous, Contact current, bool stopAtUVSeams = true)
+    // Un premier impact dépose un point. Les impacts suivants interpolent les pixels du même matériau.
+    internal void PaintLine(Contact? previous, Contact current, Color? ink, bool stopAtUVSeams = true)
     {
         int slot = current.MaterialIndex;
         if (materials == null || slot >= materials.Length || materials[slot] == null)
@@ -186,19 +180,20 @@ public class CupTexturePainter : MonoBehaviour
                 return;
 
             float distance = Vector2.Distance(start, end);
-            // Neighboring points on the mesh can be on unrelated sides of a UV seam.
+            // Deux points voisins sur le mesh peuvent être éloignés dans la texture à une couture UV.
             if (!stopAtUVSeams || distance <= Mathf.Max(brushSize * 4f, texture.width / 32f))
             {
                 int steps = Mathf.CeilToInt(distance / Mathf.Max(1f, brushSize * 0.5f));
                 for (int i = 0; i < steps; i++)
-                    Stamp(texture, Vector2Int.RoundToInt(Vector2.Lerp(start, end, (float)i / steps)));
+                    Stamp(texture, Vector2Int.RoundToInt(Vector2.Lerp(start, end, (float)i / steps)), ink ?? brushColor);
             }
         }
 
-        Stamp(texture, end);
+        Stamp(texture, end, ink ?? brushColor);
         dirtyTextures[slot] = true;
     }
 
+    // Publie une fois par image les textures qui ont reçu au moins un point.
     internal void ApplyStroke()
     {
         if (dirtyTextures == null)
@@ -213,6 +208,7 @@ public class CupTexturePainter : MonoBehaviour
         }
     }
 
+    // Chaque tasse reçoit une copie de sa texture pour préserver le matériau partagé.
     private Texture2D CreateTexture(int slot, Material material, int map)
     {
         int size = Mathf.Max(2, textureSize);
@@ -273,7 +269,7 @@ public class CupTexturePainter : MonoBehaviour
         }
     }
 
-    private void Stamp(Texture2D texture, Vector2Int center)
+    private void Stamp(Texture2D texture, Vector2Int center, Color color)
     {
         int radius = Mathf.Max(1, brushSize);
         int minX = Mathf.Max(0, center.x - radius);
@@ -287,7 +283,7 @@ public class CupTexturePainter : MonoBehaviour
                 int dx = x - center.x;
                 int dy = y - center.y;
                 if (dx * dx + dy * dy <= radius * radius)
-                    texture.SetPixel(x, y, brushColor);
+                    texture.SetPixel(x, y, color);
             }
         }
     }

@@ -290,11 +290,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c28dd120b9f655b43a88fbe800a87504, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PencilDrawer
-  tip: {fileID: 8151412675982906070}
-  tipLocalOffset: 1
-  drawingDistance: 0.004
-  penetrationTolerance: 0.008
-  laser: {fileID: 0}
+  drawingDistance: 0.05
+  laser: {fileID: 292137155027608773}
+  pencilTip: {fileID: 3414631649192793916}
 --- !u!1 &3259648670308740928
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,9 +418,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4637061475803763509}
   - component: {fileID: 151925730610915}
-  - component: {fileID: 7406479902907063020}
   - component: {fileID: 292137155027608773}
-  - component: {fileID: 8731323950021660204}
   m_Layer: 0
   m_Name: Tip
   m_TagString: Untagged
@@ -466,19 +462,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.2
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7406479902907063020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4144858822713776024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8402d25e5c834521be225ccc94712f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PencilDraw
-  rayDistance: 0.1
 --- !u!120 &292137155027608773
 LineRenderer:
   serializedVersion: 3
@@ -589,21 +572,6 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &8731323950021660204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4144858822713776024}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23034015539e1455783e0021fda65aaf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PencilLaser
-  laserDistance: 0.05
-  pencilTip: {fileID: 3414631649192793916}
-  cubePainter: {fileID: 0}
 --- !u!1 &5767321156085123520
 GameObject:
   m_ObjectHideFlags: 0
