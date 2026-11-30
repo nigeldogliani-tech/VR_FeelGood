@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3750984188528515723
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5945911028857504078}
+  - component: {fileID: 296826114229398764}
+  m_Layer: 0
+  m_Name: BoxCollision
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5945911028857504078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3750984188528515723}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.0033, y: -0.0511, z: 0.0143}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3586862708560896366}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &296826114229398764
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3750984188528515723}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.26716194, y: 0.060547505, z: 0.0108671775}
+  m_Center: {x: -0.36641923, y: -0.18041556, z: -0.00043816346}
 --- !u!1001 &161011719619894752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49,8 +102,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8391222552659086748, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
+      propertyPath: m_Name
+      value: Comptoir
+      objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 281855664364225751, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
+      propertyPath: m_Name
+      value: Floor
       objectReference: {fileID: 0}
     - target: {fileID: 281855664364225751, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -70,6 +131,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3802796973598054753}
+    - targetCorrespondingSourceObject: {fileID: -5477749408508380018, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5945911028857504078}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
       insertIndex: -1
@@ -135,6 +199,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.0064430237, y: 0.030338235, z: 0.008723451}
   m_Center: {x: -0.0285259, y: -0.081010655, z: 0.010810174}
+--- !u!4 &3586862708560896366 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -5477749408508380018, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
+  m_PrefabInstance: {fileID: 161011719619894752}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4431220343559561109
 PrefabInstance:
   m_ObjectHideFlags: 0
