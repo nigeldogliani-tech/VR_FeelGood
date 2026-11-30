@@ -11,6 +11,7 @@ public class DrinkSelector : MonoBehaviour
         "cappu",
         "choco",
         "tea"
+         
     };
 
     private string lastDrinkID = "";

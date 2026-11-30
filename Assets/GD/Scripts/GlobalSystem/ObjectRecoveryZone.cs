@@ -3,46 +3,38 @@ using UnityEngine;
 public class ObjectRecoveryZone : MonoBehaviour
 {
     [Header("Recovery Settings")]
-
-    // Slot sur lequel les objets vont réapparaître.
-    public Slot recoverySlot;
-
+    [SerializeField] private SlotRecoveryManager recoveryManager;
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("[RecoveryZone] Collider détecté : " + other.name);
+
         InteractableObject obj = other.GetComponentInParent<InteractableObject>();
 
-        // Aucun objet interactif détecté.
         if (obj == null)
         {
+            Debug.Log("[RecoveryZone] Aucun InteractableObject trouvé sur : " + other.name);
             return;
         }
 
-        // Ignore les objets sans itemID.
-        //if (string.IsNullOrEmpty(obj.itemID))
-        //{
-            //return;
-        //}
+        Debug.Log("[RecoveryZone] Objet trouvé : " + obj.name + " / ID : " + obj.itemID);
 
-        // Ne récupère pas un objet encore tenu par le joueur.
         if (obj.IsGrabbed)
         {
+            Debug.Log("[RecoveryZone] Objet tenu, récupération annulée.");
             return;
         }
 
-        // Vérifie que le Slot de récupération existe.
-        if (recoverySlot == null)
+        if (recoveryManager == null)
         {
-            Debug.LogWarning("Aucun Slot de récupération assigné !");
+            Debug.LogWarning("[RecoveryZone] Aucun SlotRecoveryManager assigné !");
             return;
         }
 
-        // Demande au Slot de récupérer l'objet.
-        bool recovered = recoverySlot.TryPlaceObject(obj);
+        Debug.Log("[RecoveryZone] Appel du manager...");
 
-        if (recovered)
-        {
-            Debug.Log("Objet récupéré : " + obj.itemID);
-        }
+        bool recovered = recoveryManager.TryRecoverObject(obj);
+
+        Debug.Log("[RecoveryZone] Résultat de la récupération : " + recovered);
     }
 }
