@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - DrawSurface
+  - MilkStream
   layers:
   - Default
   - TransparentFX

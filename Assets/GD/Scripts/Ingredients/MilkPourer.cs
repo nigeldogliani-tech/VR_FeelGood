@@ -18,6 +18,10 @@ public class MilkPouring : MonoBehaviour
     [Header("Milk Flow")]
     public float textureScrollSpeed = 1.5f;
 
+    [Header("Coffee Detection")]
+    public float detectionRadius = 0.05f;
+    public float milkAmountPerSecond = 0.15f;
+
     private Material runtimeMaterial;
     private Texture2D milkTexture;
 
@@ -116,10 +120,33 @@ public class MilkPouring : MonoBehaviour
 
                 milkStream.SetPosition(i, point);
             }
+
+            DetectCoffee(end);
         }
         else
         {
             milkStream.enabled = false;
+        }
+    }
+
+    void DetectCoffee(Vector3 end)
+    {
+        Collider[] hits = Physics.OverlapSphere(
+            end,
+            detectionRadius,
+            Physics.AllLayers,
+            QueryTriggerInteraction.Collide
+        );
+
+        foreach (Collider hit in hits)
+        {
+            CoffeeColorChanger coffee =
+                hit.GetComponentInParent<CoffeeColorChanger>();
+
+            if (coffee != null)
+            {
+                coffee.AddMilk(milkAmountPerSecond * Time.deltaTime);
+            }
         }
     }
 
