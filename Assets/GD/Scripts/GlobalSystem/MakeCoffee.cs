@@ -40,7 +40,11 @@ public class MakeCoffee : MonoBehaviour
     {
         if (cupIsPlaced == true && cupIsEmpty == true)
         {
-            coffeeIsInPreparation.DesableRigidbodyOfCupLeverAndFilter();
+                if (CoffeeMachineSounds != null)
+                {
+                    CoffeeMachineSounds.PlaySoundMachine();
+                }
+                coffeeIsInPreparation.DesableRigidbodyOfCupLeverAndFilter();
             cupIsEmpty = false;
             isEmpty = true;
             isTamped = false;

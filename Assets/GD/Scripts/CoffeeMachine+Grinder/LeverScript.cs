@@ -83,11 +83,6 @@ public class LeverScript : MonoBehaviour
         MakeCoffee.startMachine();
 
         Debug.Log("Extraction du café.");
-
-        if (CoffeeMachineSounds != null)
-        {
-            CoffeeMachineSounds.PlaySoundMachine();
-        }
     }
 
     void OnDestroy()
