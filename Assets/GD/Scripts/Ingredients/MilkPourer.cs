@@ -1,13 +1,11 @@
-
-
-
 using UnityEngine;
 
 public class MilkPouring : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Milk References")]
     public Transform spoutPoint;
     public LineRenderer milkStream;
+    public Material milkMaterial;
 
     [Header("Pour Settings")]
     public float pourAngle = 50f;
@@ -15,30 +13,85 @@ public class MilkPouring : MonoBehaviour
     public int segments = 20;
 
     [Header("Milk Thickness")]
-    public float startWidth = 0.045f;
-    public float middleWidth = 0.035f;
-    public float endWidth = 0.020f;
+    public float streamThickness = 0.025f;
+
+    [Header("Milk Flow")]
+    public float textureScrollSpeed = 1.5f;
+
+    private Material runtimeMaterial;
+    private Texture2D milkTexture;
 
     void Start()
     {
-        milkStream.positionCount = segments;
+        SetupStream();
+        CreateMilkTexture();
+
         milkStream.enabled = false;
+    }
+
+    void OnValidate()
+    {
+        SetupStream();
+    }
+
+    void SetupStream()
+    {
+        if (milkStream == null)
+            return;
+
+        milkStream.positionCount = segments;
         milkStream.useWorldSpace = true;
+        milkStream.numCapVertices = 8;
+        milkStream.numCornerVertices = 8;
 
-        milkStream.numCapVertices = 12;
-        milkStream.numCornerVertices = 12;
+        milkStream.widthCurve = AnimationCurve.Constant(0f, 1f, 1f);
+        milkStream.widthMultiplier = streamThickness;
+        milkStream.textureMode = LineTextureMode.Tile;
+    }
 
-        milkStream.widthMultiplier = 1f;
+    void CreateMilkTexture()
+    {
+        if (milkStream == null || milkMaterial == null)
+            return;
 
-        milkStream.widthCurve = new AnimationCurve(
-            new Keyframe(0f, startWidth),
-            new Keyframe(0.5f, middleWidth),
-            new Keyframe(1f, endWidth)
-        );
+        runtimeMaterial = new Material(milkMaterial);
+        milkTexture = new Texture2D(128, 128);
+
+        milkTexture.wrapMode = TextureWrapMode.Repeat;
+        milkTexture.filterMode = FilterMode.Bilinear;
+
+        for (int x = 0; x < 128; x++)
+        {
+            for (int y = 0; y < 128; y++)
+            {
+                float noise = Mathf.PerlinNoise(x * 0.08f, y * 0.08f);
+
+                float brightness = Mathf.Lerp(0.85f, 1f, noise);
+
+                milkTexture.SetPixel(x, y, new Color(
+                    brightness, brightness, brightness, 1f));
+            }
+        }
+
+        milkTexture.Apply();
+
+        runtimeMaterial.mainTexture = milkTexture;
+        runtimeMaterial.mainTextureScale = new Vector2(1f, 3f);
+
+        milkStream.material = runtimeMaterial;
     }
 
     void Update()
     {
+        if (milkStream == null || spoutPoint == null)
+            return;
+
+        if (runtimeMaterial != null)
+        {
+            runtimeMaterial.mainTextureOffset +=
+                new Vector2(0f, -textureScrollSpeed * Time.deltaTime);
+        }
+
         float angle = Vector3.Angle(transform.up, Vector3.up);
 
         if (angle > pourAngle)
@@ -47,9 +100,7 @@ public class MilkPouring : MonoBehaviour
 
             Vector3 start = spoutPoint.position;
 
-            Vector3 end = start +
-                spoutPoint.forward * pourLength +
-                Vector3.down * pourLength;
+            Vector3 end = start + Vector3.down * pourLength;
 
             Vector3 middle = (start + end) / 2f
                 + Vector3.down * 0.12f;
@@ -70,5 +121,14 @@ public class MilkPouring : MonoBehaviour
         {
             milkStream.enabled = false;
         }
+    }
+
+    void OnDestroy()
+    {
+        if (runtimeMaterial != null)
+            Destroy(runtimeMaterial);
+
+        if (milkTexture != null)
+            Destroy(milkTexture);
     }
 }
