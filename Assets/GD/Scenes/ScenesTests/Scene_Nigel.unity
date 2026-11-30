@@ -4899,6 +4899,7 @@ MonoBehaviour:
   filterRef: {fileID: 1142475242}
   CoffeeMachineSounds: {fileID: 0}
   coffeeIsInPreparation: {fileID: 0}
+  tampSFX: {fileID: 0}
   slot: {fileID: 0}
   currentCup: {fileID: 0}
 --- !u!1001 &7722568454709119423
@@ -4961,6 +4962,10 @@ PrefabInstance:
       propertyPath: rbFilter
       value: 
       objectReference: {fileID: 1142475235}
+    - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: tampSFX
+      value: 
+      objectReference: {fileID: 1999853412}
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: filterRef
       value: 
