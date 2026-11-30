@@ -7,6 +7,9 @@ public class MilkPouring : MonoBehaviour
     public LineRenderer milkStream;
     public Material milkMaterial;
 
+    [Header("VR Grab")]
+    public InteractableObject interactableObject;
+
     [Header("Pour Settings")]
     public float pourAngle = 50f;
     public float pourLength = 0.5f;
@@ -31,6 +34,9 @@ public class MilkPouring : MonoBehaviour
         CreateMilkTexture();
 
         milkStream.enabled = false;
+
+        if (interactableObject == null)
+            interactableObject = GetComponent<InteractableObject>();
     }
 
     void OnValidate()
@@ -89,6 +95,13 @@ public class MilkPouring : MonoBehaviour
     {
         if (milkStream == null || spoutPoint == null)
             return;
+
+        // Milk only pours while the pot is grabbed
+        if (interactableObject == null || !interactableObject.IsGrabbed)
+        {
+            milkStream.enabled = false;
+            return;
+        }
 
         if (runtimeMaterial != null)
         {
