@@ -17,7 +17,11 @@ public class CrankVRController : MonoBehaviour
 
     private Vector3 initialGrabDirection;
     private Quaternion initialLeverRotation;
-    private float initialHingeAngle;
+
+    // Angle suivi par le script lui-même (0 = pose de départ dans la scène)
+    private float currentAngle;
+    // Valeur de currentAngle au moment de la saisie
+    private float initialAngle;
 
     void Awake()
     {
@@ -39,40 +43,26 @@ public class CrankVRController : MonoBehaviour
         interactor = args.interactorObject;
 
         Transform hand = interactor.GetAttachTransform(grab);
-        initialHingeAngle = hinge.angle;
 
         Vector3 axis = transform.TransformDirection(hinge.axis).normalized;
         Vector3 pivot = transform.TransformPoint(hinge.anchor);
 
-        // Ligne de la tige
-        Vector3 rod = rodEnd.position - rodStart.position;
-
-        // Point le plus proche sur la ligne
-        float t = Vector3.Dot(hand.position - rodStart.position, rod)
-                  / rod.sqrMagnitude;
-
-        t = Mathf.Clamp01(t);
-
-        Vector3 closestPoint = rodStart.position + t * rod;
-
         // Direction du point de grab depuis le pivot
-        initialGrabDirection = Vector3.ProjectOnPlane(
-        hand.position - pivot, axis
-        ).normalized;
+        initialGrabDirection = Vector3.ProjectOnPlane(hand.position - pivot, axis).normalized;
 
         initialLeverRotation = rb.rotation;
-        initialHingeAngle = hinge.angle;
+        initialAngle = currentAngle;
     }
-    
-public void TriggerHaptic(float amplitude, float duration)
-{
-    XRBaseInputInteractor inputInteractor =interactor as XRBaseInputInteractor;
 
-    if (inputInteractor != null)
+    public void TriggerHaptic(float amplitude, float duration)
     {
-        inputInteractor.SendHapticImpulse(amplitude, duration);
+        XRBaseInputInteractor inputInteractor = interactor as XRBaseInputInteractor;
+
+        if (inputInteractor != null)
+        {
+            inputInteractor.SendHapticImpulse(amplitude, duration);
+        }
     }
-}
 
     void FixedUpdate()
     {
@@ -85,36 +75,28 @@ public void TriggerHaptic(float amplitude, float duration)
         Vector3 pivot = transform.TransformPoint(hinge.anchor);
 
         // Direction actuelle entre pivot et main
-        Vector3 currentDirection = Vector3.ProjectOnPlane(
-            hand.position - pivot, axis
-        ).normalized;
+        Vector3 currentDirection = Vector3.ProjectOnPlane(hand.position - pivot, axis).normalized;
 
-        // Angle parcouru par la main
-        float deltaAngle = Vector3.SignedAngle(
-            initialGrabDirection,
-            currentDirection,
-            axis
-        );
+        // Angle parcouru par la main depuis la saisie
+        float deltaAngle = Vector3.SignedAngle(initialGrabDirection, currentDirection, axis);
 
         // Angle désiré
-        float targetAngle = initialHingeAngle + deltaAngle;
+        float targetAngle = initialAngle + deltaAngle;
 
         // Respect des limites
         if (hinge.useLimits)
-        {
-            targetAngle = Mathf.Clamp(
-                targetAngle,
-                hinge.limits.min,
-                hinge.limits.max
-            );
-        }
+            targetAngle = Mathf.Clamp(targetAngle, hinge.limits.min, hinge.limits.max);
 
-        float appliedAngle = targetAngle - initialHingeAngle;
+        currentAngle = targetAngle;
+        float appliedAngle = currentAngle - initialAngle;
 
         // Rotation autour de l'axe du Hinge
-        Quaternion targetRotation =
-            Quaternion.AngleAxis(appliedAngle, axis)
-            * initialLeverRotation;
+        Quaternion targetRotation = Quaternion.AngleAxis(appliedAngle, axis) * initialLeverRotation;
+
+        // Sécurité : on n'envoie jamais un NaN au Rigidbody
+        if (float.IsNaN(targetRotation.x) || float.IsNaN(targetRotation.y) ||
+            float.IsNaN(targetRotation.z) || float.IsNaN(targetRotation.w))
+            return;
 
         rb.MoveRotation(targetRotation);
     }
@@ -133,4 +115,3 @@ public void TriggerHaptic(float amplitude, float duration)
         }
     }
 }
-

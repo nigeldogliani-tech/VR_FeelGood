@@ -20,6 +20,7 @@ public class CrankScript : MonoBehaviour
     public float turns;
 
     private float previousAngle;
+    private bool hasPreviousAngle; // false tant qu'on n'a pas lu un angle valide
     private float totalAngle;
     private float movementTimer;
     private float hapticTimer;
@@ -32,7 +33,8 @@ public class CrankScript : MonoBehaviour
             return;
         }
 
-        previousAngle = CrankJoint.angle;
+        // On ne lit plus l'angle ici : il peut valoir NaN au démarrage.
+        // previousAngle sera initialisé au premier angle valide dans Update.
 
         if (crankAudioSource != null && crankSound != null)
         {
@@ -53,11 +55,25 @@ public class CrankScript : MonoBehaviour
 
         float currentAngle = CrankJoint.angle;
 
+        // Angle invalide : on ne calcule rien et on se resynchronisera plus tard
+        if (float.IsNaN(currentAngle))
+        {
+            hasPreviousAngle = false;
+            return;
+        }
+
+        // Premier angle valide : on le mémorise, le delta de ce frame vaut 0
+        if (!hasPreviousAngle)
+        {
+            previousAngle = currentAngle;
+            hasPreviousAngle = true;
+        }
+
         float delta = Mathf.DeltaAngle(previousAngle, currentAngle);
 
         previousAngle = currentAngle;
 
-        totalAngle += Mathf.Abs(delta);// Comptage de la rotation
+        totalAngle += Mathf.Abs(delta); // Comptage de la rotation
 
         if (totalAngle >= 360f)
         {
@@ -90,18 +106,19 @@ public class CrankScript : MonoBehaviour
             {
                 if (crankVRController != null)
                 {
-                    crankVRController.TriggerHaptic(hapticAmplitude,hapticDuration);
+                    crankVRController.TriggerHaptic(hapticAmplitude, hapticDuration);
                 }
                 hapticTimer = hapticInterval;
             }
-            if (crankAudioSource != null && crankSound != null && !crankAudioSource.isPlaying)// Lecture du son
+
+            if (crankAudioSource != null && crankSound != null && !crankAudioSource.isPlaying) // Lecture du son
             {
                 crankAudioSource.Play();
             }
         }
         else
         {
-            movementTimer -= Time.deltaTime;// Délai avant arrêt du son
+            movementTimer -= Time.deltaTime; // Délai avant arrêt du son
 
             if (movementTimer <= 0f)
             {
@@ -114,10 +131,10 @@ public class CrankScript : MonoBehaviour
             }
         }
     }
+
     private void OnDisable()
     {
-        if (crankAudioSource != null &&
-            crankAudioSource.isPlaying)
+        if (crankAudioSource != null && crankAudioSource.isPlaying)
         {
             crankAudioSource.Stop();
         }
