@@ -19,11 +19,7 @@ public class CupState : MonoBehaviour
             initialScale = liquidVisual.localScale;
             initialPosition = liquidVisual.localPosition;
 
-            liquidVisual.localScale = new Vector3(
-                initialScale.x,
-                0f,
-                initialScale.z
-            );
+            liquidVisual.localScale = new Vector3(initialScale.x,0f,initialScale.z);
         }
     }
 
@@ -34,14 +30,9 @@ public class CupState : MonoBehaviour
         if (liquidVisual == null)
             return;
 
-        liquidVisual.localScale = new Vector3(
-            initialScale.x,
-            initialScale.y * amount,
-            initialScale.z
-        );
+        liquidVisual.localScale = new Vector3(initialScale.x,initialScale.y * amount,initialScale.z);
 
-        liquidVisual.localPosition = initialPosition
-            + Vector3.up * (maxFillHeight * amount * 0.5f);
+        liquidVisual.localPosition = initialPosition+ Vector3.up * (maxFillHeight * amount * 0.5f);
     }
 
     public void ResetCup()

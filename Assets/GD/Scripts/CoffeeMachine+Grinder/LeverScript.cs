@@ -71,22 +71,19 @@ public class LeverScript : MonoBehaviour
 
             MakeCoffee.StartCoffeeFromLever();
         }
-
         // LEVER RELEASED
         if (angle < 5f && activated)
         {
             activated = false;
-
-            MakeCoffee.StopCoffeeFromLever();
         }
-    }
 
-    void OnDestroy()
-    {
-        if (grabInteractable != null)
-        {
-            grabInteractable.selectEntered.RemoveListener(OnGrab);
-            grabInteractable.selectExited.RemoveListener(OnRelease);
-        }
+        //void OnDestroy()
+        //{
+            //if (grabInteractable != null)
+            //{
+               // grabInteractable.selectEntered.RemoveListener(OnGrab);
+               // grabInteractable.selectExited.RemoveListener(OnRelease);
+            //}
+        //}
     }
 }

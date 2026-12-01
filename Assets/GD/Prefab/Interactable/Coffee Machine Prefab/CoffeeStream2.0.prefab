@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2886044153487995755}
+  - component: {fileID: 2949573153243785610}
   m_Layer: 0
   m_Name: CoffeeStream2.0
   m_TagString: Untagged
@@ -32,6 +33,18 @@ Transform:
   - {fileID: 2331850361960793894}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2949573153243785610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3201820056165136963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a96d234f5b5428140acbf890fa541b78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoffeeStreamEffect
 --- !u!1001 &844375428689019501
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42,27 +55,51 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1433348750434410523, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_Name
-      value: CoffeeStream
+      value: CoffeeJet
       objectReference: {fileID: 0}
     - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.5
+      value: 0.04766447
       objectReference: {fileID: 0}
     - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.5
+      value: 0.07347899
       objectReference: {fileID: 0}
     - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.5
+      value: 0.02752091
       objectReference: {fileID: 0}
     - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.013
+      value: 1.159
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2117451848103046895, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 3164824881164043595, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.04
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 3164824881164043595, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.y
@@ -70,7 +107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3164824881164043595, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.04
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 3164824881164043595, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -154,7 +191,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -391,7 +428,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 1
+      scalar: 3
       minScalar: 2
       maxCurve:
         serializedVersion: 2
@@ -769,10 +806,10 @@ ParticleSystem:
     serializedVersion: 6
     enabled: 1
     type: 4
-    angle: 25
+    angle: 10
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
-    radiusThickness: 1
+    radiusThickness: 0.0001
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
@@ -844,7 +881,7 @@ ParticleSystem:
     m_UseMeshMaterialIndex: 0
     m_UseMeshColors: 1
     alignToDirection: 0
-    m_Texture: {fileID: 2800000, guid: a29f4f5b95bfd427382ea80756238174, type: 3}
+    m_Texture: {fileID: 0}
     m_TextureClipChannel: 3
     m_TextureClipThreshold: 0
     m_TextureUVChannel: 0
@@ -855,7 +892,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 1
+      value: 0.0001
       mode: 0
       spread: 0
       speed:
@@ -974,7 +1011,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 10
+      scalar: 30
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -1404,7 +1441,7 @@ ParticleSystem:
         m_RotationOrder: 4
     separateAxes: 0
   ColorModule:
-    enabled: 0
+    enabled: 1
     gradient:
       serializedVersion: 2
       minMaxState: 1
@@ -1472,8 +1509,8 @@ ParticleSystem:
         m_NumAlphaKeys: 2
   UVModule:
     serializedVersion: 2
-    enabled: 0
-    mode: 0
+    enabled: 1
+    mode: 1
     timeMode: 0
     fps: 30
     frameOverTime:
@@ -1591,7 +1628,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 2828077047651648745, guid: a29f4f5b95bfd427382ea80756238174, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4886,7 +4923,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

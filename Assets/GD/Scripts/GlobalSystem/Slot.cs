@@ -105,11 +105,15 @@ public class Slot : MonoBehaviour
         currentObject = obj;
         if (makeCoffee != null)
         {
-            CupState cupState = obj.GetComponent<CupState>();
+            CupState cupState = obj.GetComponentInChildren<CupState>();
 
             if (cupState != null)
             {
                 makeCoffee.cupIsEmpty = cupState.cupIsEmpty;
+            }
+            else
+            {
+                Debug.LogWarning("[Slot] CupState introuvable dans la tasse !");
             }
 
             makeCoffee.cupIsPlaced = true;
@@ -199,15 +203,23 @@ public class Slot : MonoBehaviour
         Debug.Log("drink consommée : " + deliveredObject.itemID);
 
         ClearSlot(deliveredObject);
-        return true;
+        {
+            return true;
+        }
     }
-
     public void FillCup()
     {
-        gameObject1.GetComponent<CupState>().cupIsEmpty = makeCoffee.cupIsEmpty;
+        if (currentObject == null || makeCoffee == null)
+        {
+            return;
+        }
+        CupState cupState = currentObject.GetComponentInChildren<CupState>();
+
+        if (cupState != null)
+        {
+            cupState.cupIsEmpty = makeCoffee.cupIsEmpty;
+        }
     }
-
-
     public void ClearSlot(InteractableObject obj)
     {
         if (currentObject == obj)

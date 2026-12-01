@@ -20,7 +20,7 @@ public class MakeCoffee : MonoBehaviour
     [Header("Coffee Pouring")]
     [SerializeField] private Transform spoutPoint;
     [SerializeField] private GameObject coffeeStreamPrefab;
-    [SerializeField] private float pouringDuration = 4f;
+    [SerializeField] private float pouringDuration = 6f;
 
     private GameObject currentCoffeeStream;
     private bool isPouring = false;
@@ -67,9 +67,6 @@ public class MakeCoffee : MonoBehaviour
             }
         }
     }
-
-
-
     public void startGrind(float turnsRecept)
     {
         if (isInPlaced == true && isEmpty == true)
@@ -129,7 +126,7 @@ public class MakeCoffee : MonoBehaviour
             return;
         }
 
-        CupState cupState = currentCup.GetComponent<CupState>();
+        CupState cupState = currentCup.GetComponentInChildren<CupState>();
 
         if (cupState == null)
         {
@@ -161,49 +158,50 @@ public class MakeCoffee : MonoBehaviour
             spoutPoint
         );
 
+        CoffeeStreamEffect streamEffect =
+            currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
+
+        if (streamEffect != null)
+        {
+            streamEffect.PlayStream();
+        }
+
         Debug.Log("[Coffee] Jet instancié.");
 
         pouringCoroutine = StartCoroutine(FillCupOverTime(cupState));
     }
-
     private IEnumerator FillCupOverTime(CupState cupState)
     {
         float elapsedTime = 0f;
 
-        while (elapsedTime < pouringDuration && isPouring)
+        while (elapsedTime < pouringDuration)
         {
             elapsedTime += Time.deltaTime;
-
-            float fillAmount = elapsedTime / pouringDuration;
-
+            float fillAmount = Mathf.Clamp01(elapsedTime / pouringDuration);
             cupState.SetFillAmount(fillAmount);
-
             yield return null;
         }
 
-        // Si le versement est allé jusqu'au bout
-        if (isPouring)
+        cupState.SetFillAmount(1f); // Finalise le remplissage
+
+        cupState.cupIsEmpty = false;
+
+        cupIsEmpty = false;
+
+        if (currentCup != null)
         {
-            cupState.SetFillAmount(1f);
-
-            cupState.cupIsEmpty = false;
-
             currentCup.isFinalDrink = true;
             currentCup.itemID = "coffee";
-
-            Debug.Log("La tasse est remplie de café !");
         }
-
+        Debug.Log("[Coffee] Tasse remplie et final drink.");
         StopCoffeeFromLever();
     }
-
     public void StopCoffeeFromLever()
     {
         isPouring = false;
 
         if (pouringCoroutine != null)
         {
-            StopCoroutine(pouringCoroutine);
             pouringCoroutine = null;
         }
 
@@ -212,8 +210,9 @@ public class MakeCoffee : MonoBehaviour
             Destroy(currentCoffeeStream);
             currentCoffeeStream = null;
         }
-    }
 
+        Debug.Log("[Coffee] Cycle terminé. Jet supprimé.");
+    }
     public void Stamped()
     {
         if (isEmpty == false && isTamped == false)
