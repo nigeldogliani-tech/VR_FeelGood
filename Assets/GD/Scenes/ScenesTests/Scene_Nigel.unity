@@ -324,7 +324,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
   m_PrefabInstance: {fileID: 7722568454709119423}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1249476446}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e9e38bb9f491497429c59d89a943b437, type: 3}
@@ -1663,6 +1663,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DrinkSelector
   availableDrinks:
   - coffee
+--- !u!1 &1249476446 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6810330959664932251, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+  m_PrefabInstance: {fileID: 7722568454709119423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1249476448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249476446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df46641ba7f08ad469fcbb5903666a0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ForceSocketOnHover
+  socket: {fileID: 1249476449}
+--- !u!114 &1249476449 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5931965327183021950, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+  m_PrefabInstance: {fileID: 7722568454709119423}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249476446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60523e0647cc6ab43acc73cb266a32a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactors.XRSocketInteractor
 --- !u!1 &1284794006
 GameObject:
   m_ObjectHideFlags: 0
@@ -3880,7 +3909,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6810330959664932251, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1249476448}
   m_SourcePrefab: {fileID: 100100000, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
 --- !u!4 &7722568454709119424 stripped
 Transform:
