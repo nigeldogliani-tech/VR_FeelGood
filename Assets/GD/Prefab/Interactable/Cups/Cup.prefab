@@ -347,6 +347,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CupState
   cupIsEmpty: 1
   filledWithMilk: 0
+  liquidVisual: {fileID: 3164824881164043595, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+  maxFillHeight: 0.16
 --- !u!82 &3705479440112365868
 AudioSource:
   m_ObjectHideFlags: 0
