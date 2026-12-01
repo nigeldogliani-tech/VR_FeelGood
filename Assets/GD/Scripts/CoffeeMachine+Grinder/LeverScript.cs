@@ -1,5 +1,5 @@
+
 using UnityEngine;
-using System.Collections;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -46,43 +46,39 @@ public class LeverScript : MonoBehaviour
 
     void Update()
     {
-        if (leverJoint == null)
+        if (leverJoint == null || MakeCoffee == null)
             return;
 
         float angle = Mathf.Abs(leverJoint.angle);
 
+        // LEVER PULLED
         if (angle >= activationAngle && !activated)
         {
             activated = true;
 
-            // Vibration
             if (interactor != null)
             {
-                interactor.SendHapticImpulse(vibrationAmplitude,vibrationDuration);
+                interactor.SendHapticImpulse(
+                    vibrationAmplitude,
+                    vibrationDuration
+                );
             }
 
-            StartCoroutine(ActivationRoutine());
+            if (leverAudioSource != null && leverSound != null)
+            {
+                leverAudioSource.PlayOneShot(leverSound);
+            }
+
+            MakeCoffee.StartCoffeeFromLever();
         }
 
-        if (angle < 5f)
+        // LEVER RELEASED
+        if (angle < 5f && activated)
         {
             activated = false;
+
+            MakeCoffee.StopCoffeeFromLever();
         }
-    }
-
-    private IEnumerator ActivationRoutine()
-    {
-        Debug.Log("Levier tiré !");
-
-        if (leverAudioSource != null && leverSound != null)
-        {
-            leverAudioSource.PlayOneShot(leverSound);
-            yield return new WaitForSeconds(leverSound.length);
-        }
-
-        MakeCoffee.startMachine();
-
-        Debug.Log("Extraction du café.");
     }
 
     void OnDestroy()
