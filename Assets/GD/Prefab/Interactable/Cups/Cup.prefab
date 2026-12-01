@@ -458,6 +458,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CupHitSFX
   rb: {fileID: 6417973611393591392}
   audioSource: {fileID: 3705479440112365868}
+  ignoredLayers:
+    serializedVersion: 2
+    m_Bits: 64
+  minimumImpactSpeed: 0.5
+  soundCooldown: 0.15
 --- !u!114 &6241453013790051931
 MonoBehaviour:
   m_ObjectHideFlags: 0
