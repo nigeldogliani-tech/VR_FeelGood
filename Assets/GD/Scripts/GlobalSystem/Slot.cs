@@ -23,12 +23,19 @@ public class Slot : MonoBehaviour
     [SerializeField] private CustomerManager customerManager;
     [SerializeField] private CoffeeIsInPreparation coffeeIsInPreparation;
 
+    [Header("Recovery Settings")]
+    [SerializeField] private bool disableAutomaticPlacement = false;
+
     private GameObject gameObject1;
 
 
     private void OnTriggerStay(Collider other)
     {
+        if (disableAutomaticPlacement)
+            return;
+
         Debug.Log("OnTriggerStay : " + other.name);
+
         InteractableObject obj = other.GetComponentInParent<InteractableObject>();
         gameObject1 = other.gameObject;
 
@@ -38,7 +45,6 @@ public class Slot : MonoBehaviour
             return;
         }
 
-        // Demande au Slot de placer l'objet.
         TryPlaceObject(obj);
     }
 
@@ -108,6 +114,52 @@ public class Slot : MonoBehaviour
             makeCoffee.cupIsPlaced = true;
             makeCoffee.SetCurrentCup(obj);
         }
+        return true;
+    }
+    public bool TryRecoverObject(InteractableObject obj)
+    {
+        Debug.Log("[Slot Recovery] Tentative dans : " + name);
+
+        if (obj == null)
+            return false;
+
+        if (currentObject != null)
+        {
+            Debug.Log("[Slot Recovery] Slot occupé !");
+            return false;
+        }
+
+        if (obj.IsGrabbed)
+        {
+            Debug.Log("[Slot Recovery] Objet encore tenu !");
+            return false;
+        }
+
+        if (snapPoint == null)
+        {
+            Debug.LogWarning("[Slot Recovery] SnapPoint manquant !");
+            return false;
+        }
+
+        if (obj.IsSnapped)
+        {
+            Debug.Log("[Slot Recovery] Objet déjà snapped !");
+            return false;
+        }
+
+        obj.SnapToSlot(snapPoint, this, slotType);
+
+        // Vérifie que le snapping a réellement eu lieu
+        if (!obj.IsSnapped)
+        {
+            Debug.LogWarning("[Slot Recovery] Snap échoué !");
+            return false;
+        }
+
+        currentObject = obj;
+
+        Debug.Log("[Slot Recovery] Objet récupéré dans " + name);
+
         return true;
     }
 

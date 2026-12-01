@@ -1,49 +1,52 @@
-using System;
+
 using System.Collections.Generic;
 using UnityEngine;
 
 public class SlotRecoveryManager : MonoBehaviour
 {
-    [Serializable]
-    public class RecoveryMapping
-    {
-        public string itemID;
-        public Slot targetSlot;
-    }
-
-    [Header("Correspondance objets / slots")]
-    [SerializeField] private List<RecoveryMapping> recoveryMappings = new List<RecoveryMapping>();
+    [Header("Slots de récupération")]
+    [SerializeField] private List<Slot> recoverySlots = new List<Slot>();
 
     public bool TryRecoverObject(InteractableObject obj)
     {
         if (obj == null)
-            return false;
-
-        if (obj.IsGrabbed || obj.IsSnapped)
-            return false;
-
-        if (string.IsNullOrEmpty(obj.itemID))
         {
-            Debug.LogWarning("Cet objet n'a pas d'itemID !");
+            Debug.LogWarning("[RecoveryManager] Objet null !");
             return false;
         }
 
-        // Cherche le Slot correspondant à l'itemID
-        foreach (RecoveryMapping mapping in recoveryMappings)
+        if (obj.IsGrabbed)
         {
-            if (mapping.itemID == obj.itemID)
-            {
-                if (mapping.targetSlot == null)
-                {
-                    Debug.LogWarning("Le Slot de récupération est vide pour : " + mapping.itemID);
-                    return false;
-                }
+            Debug.Log("[RecoveryManager] Objet tenu !");
+            return false;
+        }
 
-                return mapping.targetSlot.TryPlaceObject(obj);
+        if (obj.IsSnapped)
+        {
+            Debug.Log("[RecoveryManager] Objet déjà placé !");
+            return false;
+        }
+
+        Debug.Log("[RecoveryManager] Récupération de " + obj.name);
+
+        foreach (Slot slot in recoverySlots)
+        {
+            if (slot == null)
+            {
+                Debug.LogWarning("[RecoveryManager] Slot non assigné !");
+                continue;
+            }
+
+            Debug.Log("[RecoveryManager] Test du slot : " + slot.name);
+
+            if (slot.TryRecoverObject(obj))
+            {
+                Debug.Log("[RecoveryManager] Récupération réussie dans " + slot.name);
+                return true;
             }
         }
 
-        Debug.LogWarning("Aucun Slot de récupération associé à : " + obj.itemID);
+        Debug.LogWarning("[RecoveryManager] Aucun slot libre !");
         return false;
     }
 }

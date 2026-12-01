@@ -1666,8 +1666,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.474869, y: 0.041287124, z: 10.520779}
-  m_Center: {x: 0.16746712, y: -0.47935614, z: 3.4660969}
+  m_Size: {x: 10.604367, y: 6.9379926, z: 20.148975}
+  m_Center: {x: 0.10271788, y: -2.0103595, z: 8.280195}
 --- !u!114 &1284794009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1848,15 +1848,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ca174ec3f0c52c4ba2156ea5a41cfd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotRecoveryManager
-  recoveryMappings:
-  - itemID: Tamper
-    targetSlot: {fileID: 1139772193}
-  - itemID: Filter
-    targetSlot: {fileID: 1626230108}
-  - itemID: Pen
-    targetSlot: {fileID: 1626230107}
-  - itemID: Sonnette
-    targetSlot: {fileID: 1626230106}
+  recoverySlots:
+  - {fileID: 1626230107}
+  - {fileID: 1626230108}
+  - {fileID: 1139772193}
 --- !u!4 &1624324742
 Transform:
   m_ObjectHideFlags: 0
@@ -1930,7 +1925,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 434766836116949112, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: acceptedItemID
-      value: Filter
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 434766836116949112, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: isDeliverySlot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 434766836116949112, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: disableAutomaticPlacement
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 455161122697818049, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: m_Name
+      value: SlotRecovery
       objectReference: {fileID: 0}
     - target: {fileID: 1080141117847199921, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: m_Name
@@ -1938,7 +1945,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1262272689834606727, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: acceptedItemID
-      value: Tamper
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262272689834606727, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: isDeliverySlot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1262272689834606727, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: disableAutomaticPlacement
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2442206025056671903, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1950,11 +1965,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4659417774355889920, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: acceptedItemID
-      value: Pen
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4659417774355889920, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: isDeliverySlot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4659417774355889920, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: disableAutomaticPlacement
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4679248001875056825, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: m_Name
+      value: SlotRecovery2
       objectReference: {fileID: 0}
     - target: {fileID: 6230491689241670760, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
       propertyPath: acceptedItemID
       value: Sonnette
+      objectReference: {fileID: 0}
+    - target: {fileID: 6230491689241670760, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: isDeliverySlot
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6304163393207259206, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: m_Name
+      value: SlotRecovery3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8480737522310234873, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1964,17 +2003,6 @@ PrefabInstance:
 --- !u!114 &1626230105 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 335013021349347705, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
-  m_PrefabInstance: {fileID: 1626230104}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9648b6497d466b3478bbba370e0f78f2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Slot
---- !u!114 &1626230106 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6230491689241670760, guid: b5fd82f3440082e448fe3f2fb39ab192, type: 3}
   m_PrefabInstance: {fileID: 1626230104}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -2132,7 +2160,7 @@ Transform:
   m_GameObject: {fileID: 1717265915}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.432, y: 0.497, z: 1.699}
+  m_LocalPosition: {x: -2.415, y: 1.388, z: 2.126}
   m_LocalScale: {x: 0.1, y: 1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3514,6 +3542,10 @@ PrefabInstance:
     - target: {fileID: 1446648742417843890, guid: 82369e627a08c474182d2d22170e27c0, type: 3}
       propertyPath: m_Name
       value: RecoverySlot
+      objectReference: {fileID: 0}
+    - target: {fileID: 1446648742417843890, guid: 82369e627a08c474182d2d22170e27c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5125886540041489580, guid: 82369e627a08c474182d2d22170e27c0, type: 3}
       propertyPath: m_LocalPosition.x

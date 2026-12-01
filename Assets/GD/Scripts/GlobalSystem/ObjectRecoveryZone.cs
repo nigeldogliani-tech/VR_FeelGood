@@ -13,11 +13,11 @@ public class ObjectRecoveryZone : MonoBehaviour
 
         if (obj == null)
         {
-            Debug.Log("[RecoveryZone] Aucun InteractableObject trouvé sur : " + other.name);
+            Debug.Log("[RecoveryZone] Aucun InteractableObject !");
             return;
         }
 
-        Debug.Log("[RecoveryZone] Objet trouvé : " + obj.name + " / ID : " + obj.itemID);
+        Debug.Log("[RecoveryZone] Objet : " + obj.name + " / ID : " + obj.itemID);
 
         if (obj.IsGrabbed)
         {
@@ -27,14 +27,10 @@ public class ObjectRecoveryZone : MonoBehaviour
 
         if (recoveryManager == null)
         {
-            Debug.LogWarning("[RecoveryZone] Aucun SlotRecoveryManager assigné !");
+            Debug.LogWarning("[RecoveryZone] Manager non assigné !");
             return;
         }
 
-        Debug.Log("[RecoveryZone] Appel du manager...");
-
-        bool recovered = recoveryManager.TryRecoverObject(obj);
-
-        Debug.Log("[RecoveryZone] Résultat de la récupération : " + recovered);
+        recoveryManager.TryRecoverObject(obj);
     }
 }
