@@ -19,10 +19,26 @@ public class MakeCoffee : MonoBehaviour
     [SerializeField] private Slot slot;
 
     [SerializeField] private InteractableObject currentCup;
+
     public void SetCurrentCup(InteractableObject cup)
     {
         currentCup = cup;
+
+        if (cup != null)
+        {
+            cupIsPlaced = true;
+            cupIsEmpty = true;
+
+            Debug.Log("Nouvelle tasse enregistrée : tasse vide et placée.");
+        }
+        else
+        {
+            cupIsPlaced = false;
+
+            Debug.Log("Tasse retirée.");
+        }
     }
+
 
     public void placedEnable()
     {
@@ -36,28 +52,41 @@ public class MakeCoffee : MonoBehaviour
         Debug.Log("is not place");
 
     }
+
     public void startMachine()
-{
-    if (isInPlaced == true && isTamped == true)
     {
-        if (cupIsPlaced == true && cupIsEmpty == true)
+        Debug.Log("Tentative extraction : " +
+            "isInPlaced=" + isInPlaced +
+            ", isTamped=" + isTamped +
+            ", cupIsPlaced=" + cupIsPlaced +
+            ", cupIsEmpty=" + cupIsEmpty);
+
+        if (isInPlaced && isTamped && cupIsPlaced && cupIsEmpty)
         {
-                if (CoffeeMachineSounds != null)
-                {
-                    CoffeeMachineSounds.PlaySoundMachine();
-                }
+            if (CoffeeMachineSounds != null)
+            {
+                CoffeeMachineSounds.PlaySoundMachine();
+            }
+
+            if (coffeeIsInPreparation != null)
+            {
                 coffeeIsInPreparation.DesableRigidbodyOfCupLeverAndFilter();
+            }
+
             cupIsEmpty = false;
             isEmpty = true;
             isTamped = false;
 
-            // Transforme la tasse en café
             CreateCoffee();
 
-            Debug.Log("is Start");
+            Debug.Log("Extraction lancée !");
+        }
+        else
+        {
+            Debug.LogWarning("Extraction refusée : une ou plusieurs conditions ne sont pas remplies.");
         }
     }
-}
+
     public void startGrind(float turnsRecept)
     {
         if (isInPlaced == true && isEmpty == true)

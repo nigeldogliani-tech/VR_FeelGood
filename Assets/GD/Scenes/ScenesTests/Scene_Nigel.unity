@@ -210,6 +210,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 41700405}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &83369361 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 759112752761007411, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+  m_PrefabInstance: {fileID: 1229330524771318844}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 966e195bdf69b3e448d80a111e1a6245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrankScript
 --- !u!1 &92280494
 GameObject:
   m_ObjectHideFlags: 0
@@ -1088,9 +1099,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1953749984}
-    - targetCorrespondingSourceObject: {fileID: 8473892148367573194, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1646278983}
     - targetCorrespondingSourceObject: {fileID: 1479944553216138837, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1847668243}
@@ -1350,6 +1358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1089762845}
   - component: {fileID: 1089762844}
+  - component: {fileID: 1089762846}
   m_Layer: 0
   m_Name: Directional Light
   m_TagString: Untagged
@@ -1437,6 +1446,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &1089762846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1089762843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1134675470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2042,24 +2080,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9648b6497d466b3478bbba370e0f78f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slot
---- !u!1 &1646278976 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8473892148367573194, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
-  m_PrefabInstance: {fileID: 823441004}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1646278983
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1646278976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f61f42ec7fb15744ca82a40d1cddce08, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WhoIsGrab
-  grabbedObject: {fileID: 0}
 --- !u!1 &1717265915
 GameObject:
   m_ObjectHideFlags: 0
@@ -2444,7 +2464,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1847668236}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f61f42ec7fb15744ca82a40d1cddce08, type: 3}
   m_Name: 
@@ -2923,7 +2943,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1953749976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc2f2da6c8a55c64e90a6bce3bd9b654, type: 3}
   m_Name: 
@@ -2946,12 +2966,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1953749976}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc2f2da6c8a55c64e90a6bce3bd9b654, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tutoriaux
-  ObjectGrab: {fileID: 1646278983}
+  ObjectGrab: {fileID: 0}
   makeCoffee: {fileID: 190731563}
   pointStart: {fileID: 665491115}
   pointEnd: {fileID: 658375055}
@@ -3532,6 +3552,14 @@ PrefabInstance:
       propertyPath: filterRef
       value: 
       objectReference: {fileID: 1142475242}
+    - target: {fileID: 6727568370432395290, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: MakeCoffee
+      value: 
+      objectReference: {fileID: 190731563}
+    - target: {fileID: 6727568370432395290, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: crankScript
+      value: 
+      objectReference: {fileID: 83369361}
     - target: {fileID: 6829151060526928963, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

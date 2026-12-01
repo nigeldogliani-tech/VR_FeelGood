@@ -1,5 +1,51 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2807227389999426590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8025627863296159400}
+  - component: {fileID: 2147610148740465079}
+  m_Layer: 0
+  m_Name: CrankResetManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8025627863296159400
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2807227389999426590}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3938887235619922791}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2147610148740465079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2807227389999426590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8356fc9c8766d7b4ebc4f4656fb691ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CrankResetManager
+  MakeCoffee: {fileID: 0}
+  crankScript: {fileID: 0}
 --- !u!1 &3450130684569644900
 GameObject:
   m_ObjectHideFlags: 0
@@ -217,6 +263,7 @@ Transform:
   - {fileID: 3609170358921701627}
   - {fileID: 3291206387823382271}
   - {fileID: 911176025676665652}
+  - {fileID: 8025627863296159400}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!33 &4830219962296184326
@@ -534,6 +581,10 @@ MonoBehaviour:
   crankSound: {fileID: 0}
   movementThreshold: 0.05
   stopDelay: 0.2
+  turnAudioSource: {fileID: 0}
+  firstTurnSound: {fileID: 0}
+  secondTurnSound: {fileID: 0}
+  thirdTurnSound: {fileID: 0}
   hapticAmplitude: 0.3
   hapticDuration: 0.08
   hapticInterval: 0.12

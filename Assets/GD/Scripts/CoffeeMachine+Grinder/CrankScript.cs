@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class CrankScript : MonoBehaviour
@@ -34,6 +35,7 @@ public class CrankScript : MonoBehaviour
     private float hapticTimer;
 
     private bool filterFull;
+    private bool wasReady;
 
     void Start()
     {
@@ -54,17 +56,27 @@ public class CrankScript : MonoBehaviour
         {
             Debug.LogError("Turn AudioSource non assigné !");
         }
-
-        if (turnAudioSource == crankAudioSource)
-        {
-            Debug.LogError("Les AudioSources doivent être différents !");
-        }
     }
 
     void Update()
     {
-        if (CrankJoint == null)
+        if (CrankJoint == null || MakeCoffee == null)
             return;
+
+        // Vérifie si un filtre vide est prêt
+        bool ready = MakeCoffee.isInPlaced && MakeCoffee.isEmpty;
+
+        // Détecte l'arrivée d'un nouveau filtre vide
+        if (ready && !wasReady)
+        {
+            turns = 0;
+            filterFull = false;
+            totalAngle = 0f;
+
+            Debug.Log("Nouveau filtre vide : manivelle réinitialisée !");
+        }
+
+        wasReady = ready;
 
         float currentAngle = CrankJoint.angle;
 
@@ -90,29 +102,23 @@ public class CrankScript : MonoBehaviour
         {
             totalAngle -= 360f;
 
-            if (!filterFull &&
-                MakeCoffee != null &&
-                MakeCoffee.isInPlaced &&
-                MakeCoffee.isEmpty)
+            if (!filterFull && ready)
             {
                 turns++;
 
                 Debug.Log("Tour détecté : " + turns);
 
-                // 1. Déclenche le son AVANT toute autre action
                 PlayTurnSound();
 
-                // 2. Lance le traitement du café
                 MakeCoffee.startGrind(turns);
 
-                // 3. Après le troisième tour, bloque les sons
-                // de rotation, mais ne coupe pas le son du tour.
+                // Filtre plein après 3 tours
                 if (turns >= 3)
                 {
                     turns = 3;
                     filterFull = true;
 
-                    Debug.Log("Filtre plein ! Fin des sons de rotation.");
+                    Debug.Log("Filtre plein !");
 
                     if (crankAudioSource != null)
                     {
@@ -143,7 +149,7 @@ public class CrankScript : MonoBehaviour
                 hapticTimer = hapticInterval;
             }
 
-            // Son continu uniquement avant le troisième tour
+            // Son continu uniquement si le filtre n'est pas plein
             if (!filterFull &&
                 crankAudioSource != null &&
                 crankSound != null &&
@@ -168,7 +174,7 @@ public class CrankScript : MonoBehaviour
             }
         }
 
-        // Sécurité : stoppe le son continu après le troisième tour
+        // Sécurité : stoppe le son continu si le filtre est plein
         if (filterFull &&
             crankAudioSource != null &&
             crankAudioSource.isPlaying)
@@ -180,10 +186,7 @@ public class CrankScript : MonoBehaviour
     private void PlayTurnSound()
     {
         if (turnAudioSource == null)
-        {
-            Debug.LogError("Turn AudioSource absent !");
             return;
-        }
 
         AudioClip clipToPlay = null;
 
@@ -202,23 +205,19 @@ public class CrankScript : MonoBehaviour
                 break;
         }
 
-        if (clipToPlay == null)
+        if (clipToPlay != null)
         {
-            Debug.LogError("Clip audio du tour " + turns + " non assigné !");
-            return;
+            turnAudioSource.Stop();
+            turnAudioSource.clip = clipToPlay;
+            turnAudioSource.loop = false;
+            turnAudioSource.Play();
+
+            Debug.Log("Son du tour " + turns + " déclenché !");
         }
-
-        // On arrête un éventuel son de tour précédent
-        turnAudioSource.Stop();
-
-        // On affecte directement le clip
-        turnAudioSource.clip = clipToPlay;
-        turnAudioSource.loop = false;
-
-        // On lance la lecture
-        turnAudioSource.Play();
-
-        Debug.Log("Lecture du son du tour " + turns + " : " + clipToPlay.name);
+        else
+        {
+            Debug.LogWarning("Son du tour " + turns + " non assigné !");
+        }
     }
 
     private void OnDisable()
@@ -228,9 +227,25 @@ public class CrankScript : MonoBehaviour
             crankAudioSource.Stop();
         }
 
-        // On n'arrête volontairement pas turnAudioSource ici.
-
         hapticTimer = 0f;
         movementTimer = 0f;
     }
+
+
+    public void ResetCrank()
+    {
+        turns = 0;
+        filterFull = false;
+        totalAngle = 0f;
+        movementTimer = 0f;
+        hapticTimer = 0f;
+
+        if (crankAudioSource != null)
+        {
+            crankAudioSource.Stop();
+        }
+
+        Debug.Log("Manivelle réinitialisée pour un nouveau filtre.");
+    }
+
 }
