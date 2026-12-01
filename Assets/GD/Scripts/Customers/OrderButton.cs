@@ -18,27 +18,35 @@ public class OrderButton : MonoBehaviour
 
         if (grabInteractable == null)
         {
-            Debug.LogError(" po de XRGrabInteractable sur bouton");
+            Debug.LogError("Pas de XRGrabInteractable sur bouton");
             return;
         }
-        if(audioSource == null)
+
+        if (audioSource == null)
         {
             audioSource = GetComponent<AudioSource>();
         }
 
-        //valide quand joueur attrape btn 
         grabInteractable.selectEntered.AddListener(OnButtonGrabbed);
     }
 
     private void OnButtonGrabbed(UnityEngine.XR.Interaction.Toolkit.SelectEnterEventArgs args)
     {
+        // Vérifie si le slot est assigné
         if (deliverySlot == null)
         {
-            Debug.LogWarning("no delivery slot assigned");
-            PlayErrorSound();
+            Debug.LogWarning("Delivery Slot non assigné !");
             return;
         }
-        Debug.Log("btn ok");
+
+        // Si aucun objet n'est présent, ne fait rien
+        if (!deliverySlot.HasObject)
+        {
+            Debug.Log("Aucun objet sur le slot : aucune réaction.");
+            return;
+        }
+
+        // Vérifie la commande uniquement si un objet est présent
         bool orderValidated = deliverySlot.ValidateCurrentOrder();
 
         if (orderValidated)
@@ -68,9 +76,10 @@ public class OrderButton : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("audiosource/successsound po la");
+            Debug.LogWarning("AudioSource ou SuccessSound manquant !");
         }
     }
+
     private void PlayErrorSound()
     {
         if (audioSource != null && errorSound != null)
@@ -79,9 +88,10 @@ public class OrderButton : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("audiosource/errorsound po la");
+            Debug.LogWarning("AudioSource ou ErrorSound manquant !");
         }
     }
+
     private void OnDestroy()
     {
         if (grabInteractable != null)
@@ -89,5 +99,4 @@ public class OrderButton : MonoBehaviour
             grabInteractable.selectEntered.RemoveListener(OnButtonGrabbed);
         }
     }
-
 }

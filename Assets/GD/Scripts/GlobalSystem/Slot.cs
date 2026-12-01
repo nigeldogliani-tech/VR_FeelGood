@@ -16,6 +16,7 @@ public class Slot : MonoBehaviour
     public Transform snapPoint;
 
     private InteractableObject currentObject;
+    public bool HasObject => currentObject != null;
 
     [Header("Delivery Settings")]
     [SerializeField] private bool isDeliverySlot;
