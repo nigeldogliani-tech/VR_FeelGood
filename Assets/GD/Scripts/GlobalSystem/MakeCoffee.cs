@@ -1,5 +1,5 @@
+using System.Collections;
 using UnityEngine;
-
 
 public class MakeCoffee : MonoBehaviour
 {
@@ -13,32 +13,24 @@ public class MakeCoffee : MonoBehaviour
     [SerializeField] private CoffeeMachineSFX CoffeeMachineSounds;
     [SerializeField] private CoffeeIsInPreparation coffeeIsInPreparation;
     [SerializeField] private TampSFX tampSFX;
-    
 
     //[SerializeField] private CrankScript crankScript;
     [SerializeField] private Slot slot;
+
+    [Header("Coffee Pouring")]
+    [SerializeField] private Transform spoutPoint;
+    [SerializeField] private GameObject coffeeStreamPrefab;
+    [SerializeField] private float pouringDuration = 4f;
+
+    private GameObject currentCoffeeStream;
+    private bool isPouring = false;
 
     [SerializeField] private InteractableObject currentCup;
 
     public void SetCurrentCup(InteractableObject cup)
     {
         currentCup = cup;
-
-        if (cup != null)
-        {
-            cupIsPlaced = true;
-            cupIsEmpty = true;
-
-            Debug.Log("Nouvelle tasse enregistrée : tasse vide et placée.");
-        }
-        else
-        {
-            cupIsPlaced = false;
-
-            Debug.Log("Tasse retirée.");
-        }
     }
-
 
     public void placedEnable()
     {
@@ -46,45 +38,85 @@ public class MakeCoffee : MonoBehaviour
         Debug.Log("is place");
         filterRef.PlaySoundClick();
     }
-    public void placedDisable() 
-    { 
+
+    public void placedDisable()
+    {
         isInPlaced = false;
         Debug.Log("is not place");
-
     }
 
     public void startMachine()
     {
-        Debug.Log("Tentative extraction : " +
-            "isInPlaced=" + isInPlaced +
-            ", isTamped=" + isTamped +
-            ", cupIsPlaced=" + cupIsPlaced +
-            ", cupIsEmpty=" + cupIsEmpty);
-
-        if (isInPlaced && isTamped && cupIsPlaced && cupIsEmpty)
+        if (isInPlaced == true && isTamped == true)
         {
-            if (CoffeeMachineSounds != null)
+            if (cupIsPlaced == true && cupIsEmpty == true)
             {
-                CoffeeMachineSounds.PlaySoundMachine();
-            }
+                if (CoffeeMachineSounds != null)
+                {
+                    CoffeeMachineSounds.PlaySoundMachine();
+                }
 
-            if (coffeeIsInPreparation != null)
-            {
                 coffeeIsInPreparation.DesableRigidbodyOfCupLeverAndFilter();
+
+                cupIsEmpty = false;
+                isEmpty = true;
+                isTamped = false;
+
+                CreateCoffee();
+
+                Debug.Log("is Start");
             }
-
-            cupIsEmpty = false;
-            isEmpty = true;
-            isTamped = false;
-
-            CreateCoffee();
-
-            Debug.Log("Extraction lancée !");
         }
-        else
+    }
+
+    // START COFFEE WHEN LEVER IS PULLED
+    public void StartCoffeeFromLever()
+    {
+        if (isPouring)
+            return;
+
+        if (!cupIsPlaced || currentCup == null)
+            return;
+
+        if (spoutPoint == null || coffeeStreamPrefab == null)
+            return;
+
+        CupState cupState = currentCup.GetComponent<CupState>();
+
+        if (cupState == null || !cupState.cupIsEmpty)
+            return;
+
+        isPouring = true;
+
+        if (CoffeeMachineSounds != null)
         {
-            Debug.LogWarning("Extraction refusée : une ou plusieurs conditions ne sont pas remplies.");
+            CoffeeMachineSounds.PlaySoundMachine();
         }
+
+        currentCoffeeStream = Instantiate(
+            coffeeStreamPrefab,
+            spoutPoint.position,
+            spoutPoint.rotation,
+            spoutPoint
+        );
+
+        // Start filling the cup
+        CreateCoffee();
+    }
+
+    // STOP COFFEE WHEN LEVER IS RELEASED
+    public void StopCoffeeFromLever()
+    {
+        if (!isPouring)
+            return;
+
+        if (currentCoffeeStream != null)
+        {
+            Destroy(currentCoffeeStream);
+        }
+
+        currentCoffeeStream = null;
+        isPouring = false;
     }
 
     public void startGrind(float turnsRecept)
@@ -106,9 +138,10 @@ public class MakeCoffee : MonoBehaviour
             }
         }
     }
+
     public void Stamped()
     {
-        if (isEmpty  == false && isTamped == false)
+        if (isEmpty == false && isTamped == false)
         {
             tampSFX.PlaySoundTamp();
             isTamped = true;
@@ -124,7 +157,6 @@ public class MakeCoffee : MonoBehaviour
             return;
         }
 
-        // Récupération du composant CupState
         CupState cupState = currentCup.GetComponent<CupState>();
 
         if (cupState != null)
@@ -132,7 +164,6 @@ public class MakeCoffee : MonoBehaviour
             cupState.cupIsEmpty = false;
         }
 
-        // Transformation en boisson finale
         currentCup.isFinalDrink = true;
         currentCup.itemID = "coffee";
 

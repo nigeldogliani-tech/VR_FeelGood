@@ -330,6 +330,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e38bb9f491497429c59d89a943b437, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MakeCoffee
+--- !u!114 &243956466 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3781894334498776891, guid: 10c6ac55ff1828a48b03fcf1e30f84c0, type: 3}
+  m_PrefabInstance: {fileID: 928184943}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c0543c6eb739c40975fcfc53d342eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
 --- !u!1 &249827440
 GameObject:
   m_ObjectHideFlags: 0
@@ -1779,7 +1790,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3851,6 +3862,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1142475242}
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: currentCup
+      value: 
+      objectReference: {fileID: 243956466}
+    - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: spoutPoint
+      value: 
+      objectReference: {fileID: 7722568454709119424}
+    - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: coffeeStreamPrefab
+      value: 
+      objectReference: {fileID: 1433348750434410523, guid: 43518335a3fe64422a349e35bd70992c, type: 3}
+    - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: CoffeeMachineSounds
       value: 
       objectReference: {fileID: 550237652}
@@ -3859,6 +3882,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+--- !u!4 &7722568454709119424 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2568528541940160806, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+  m_PrefabInstance: {fileID: 7722568454709119423}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8043444205283517972
 PrefabInstance:
   m_ObjectHideFlags: 0
