@@ -207,6 +207,7 @@ public class Slot : MonoBehaviour
         gameObject1.GetComponent<CupState>().cupIsEmpty = makeCoffee.cupIsEmpty;
     }
 
+
     public void ClearSlot(InteractableObject obj)
     {
         if (currentObject == obj)
@@ -218,6 +219,19 @@ public class Slot : MonoBehaviour
             }
 
             currentObject = null;
+
+            // Si ce slot est un slot recovery,
+            // on retente de récupérer les objets au sol.
+            if (disableAutomaticPlacement)
+            {
+                SlotRecoveryManager manager = FindFirstObjectByType<SlotRecoveryManager>();
+
+                if (manager != null)
+                {
+                    manager.TryRecoverPendingObjects();
+                }
+            }
         }
     }
+
 }
