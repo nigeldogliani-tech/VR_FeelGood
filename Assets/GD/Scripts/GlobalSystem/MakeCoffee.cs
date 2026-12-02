@@ -20,7 +20,6 @@ public class MakeCoffee : MonoBehaviour
     [Header("Coffee Pouring")]
     [SerializeField] private Transform spoutPoint;
     [SerializeField] private GameObject coffeeStreamPrefab;
-    [SerializeField] private float pouringDuration = 6f;
 
     private GameObject currentCoffeeStream;
     private bool isPouring = false;
@@ -86,6 +85,7 @@ public class MakeCoffee : MonoBehaviour
             }
         }
     }
+
     public void StartCoffeeFromLever()
     {
         Debug.Log("[Coffee] Tentative de démarrage.");
@@ -140,52 +140,63 @@ public class MakeCoffee : MonoBehaviour
             return;
         }
 
+        if (CoffeeMachineSounds == null)
+        {
+            Debug.LogError("[Coffee] CoffeeMachineSFX manquant !");
+            return;
+        }
+
         Debug.Log("[Coffee] Toutes les conditions sont validées !");
 
         isPouring = true;
         isTamped = false;
         isEmpty = true;
 
-        if (CoffeeMachineSounds != null)
-        {
-            CoffeeMachineSounds.PlaySoundMachine();
-        }
+        CoffeeMachineSounds.PlaySoundMachine();
 
-        currentCoffeeStream = Instantiate(
-            coffeeStreamPrefab,
-            spoutPoint.position,
-            spoutPoint.rotation,
-            spoutPoint
-        );
+        float cycleDuration = CoffeeMachineSounds.SoundDuration;
 
-        CoffeeStreamEffect streamEffect =
-            currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
+        Debug.Log("[Coffee] Durée du cycle : " + cycleDuration + " secondes.");
+
+        currentCoffeeStream = Instantiate(coffeeStreamPrefab,spoutPoint.position,spoutPoint.rotation,spoutPoint);
+
+        CoffeeStreamEffect streamEffect =currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
 
         if (streamEffect != null)
         {
             streamEffect.PlayStream();
         }
+        else
+        {
+            Debug.LogWarning("[Coffee] CoffeeStreamEffect absent du prefab !");
+        }
 
         Debug.Log("[Coffee] Jet instancié.");
 
-        pouringCoroutine = StartCoroutine(FillCupOverTime(cupState));
+        pouringCoroutine = StartCoroutine(
+            FillCupOverTime(cupState, cycleDuration)
+        );
     }
-    private IEnumerator FillCupOverTime(CupState cupState)
+private IEnumerator FillCupOverTime(CupState cupState, float cycleDuration)
+{
+    float elapsedTime = 0f;
+
+    while (elapsedTime < cycleDuration && isPouring)
     {
-        float elapsedTime = 0f;
+        elapsedTime += Time.deltaTime;
 
-        while (elapsedTime < pouringDuration)
-        {
-            elapsedTime += Time.deltaTime;
-            float fillAmount = Mathf.Clamp01(elapsedTime / pouringDuration);
-            cupState.SetFillAmount(fillAmount);
-            yield return null;
-        }
+        float fillAmount = Mathf.Clamp01(elapsedTime / cycleDuration);
 
-        cupState.SetFillAmount(1f); // Finalise le remplissage
+        cupState.SetFillAmount(fillAmount);
+
+        yield return null;
+    }
+
+    if (isPouring)
+    {
+        cupState.SetFillAmount(1f);
 
         cupState.cupIsEmpty = false;
-
         cupIsEmpty = false;
 
         if (currentCup != null)
@@ -193,27 +204,38 @@ public class MakeCoffee : MonoBehaviour
             currentCup.isFinalDrink = true;
             currentCup.itemID = "coffee";
         }
+
         Debug.Log("[Coffee] Tasse remplie et final drink.");
+
         StopCoffeeFromLever();
     }
-    public void StopCoffeeFromLever()
+}
+
+
+public void StopCoffeeFromLever()
+{
+    isPouring = false;
+
+    if (currentCoffeeStream != null)
     {
-        isPouring = false;
+        CoffeeStreamEffect streamEffect =
+            currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
 
-        if (pouringCoroutine != null)
+        if (streamEffect != null)
         {
-            pouringCoroutine = null;
+            streamEffect.StopStream();
         }
 
-        if (currentCoffeeStream != null)
-        {
-            Destroy(currentCoffeeStream);
-            currentCoffeeStream = null;
-        }
-
-        Debug.Log("[Coffee] Cycle terminé. Jet supprimé.");
+        Destroy(currentCoffeeStream);
+        currentCoffeeStream = null;
     }
-    public void Stamped()
+
+    pouringCoroutine = null;
+
+    Debug.Log("[Coffee] Cycle terminé. Jet supprimé.");
+}
+
+public void Stamped()
     {
         if (isEmpty == false && isTamped == false)
         {

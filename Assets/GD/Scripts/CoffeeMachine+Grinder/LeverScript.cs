@@ -76,14 +76,13 @@ public class LeverScript : MonoBehaviour
         {
             activated = false;
         }
-
-        //void OnDestroy()
-        //{
-            //if (grabInteractable != null)
-            //{
-               // grabInteractable.selectEntered.RemoveListener(OnGrab);
-               // grabInteractable.selectExited.RemoveListener(OnRelease);
-            //}
-        //}
+    }
+    private void OnDestroy()
+    {
+        if (grabInteractable != null)
+        {
+            grabInteractable.selectEntered.RemoveListener(OnGrab);
+            grabInteractable.selectExited.RemoveListener(OnRelease);
+        }
     }
 }
