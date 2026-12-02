@@ -63,21 +63,6 @@ public class CrankScript : MonoBehaviour
         if (CrankJoint == null || MakeCoffee == null)
             return;
 
-        // Vérifie si un filtre vide est prêt
-        bool ready = MakeCoffee.isInPlaced && MakeCoffee.isEmpty;
-
-        // Détecte l'arrivée d'un nouveau filtre vide
-        if (ready && !wasReady)
-        {
-            turns = 0;
-            filterFull = false;
-            totalAngle = 0f;
-
-            Debug.Log("Nouveau filtre vide : manivelle réinitialisée !");
-        }
-
-        wasReady = ready;
-
         float currentAngle = CrankJoint.angle;
 
         if (float.IsNaN(currentAngle))
@@ -102,7 +87,7 @@ public class CrankScript : MonoBehaviour
         {
             totalAngle -= 360f;
 
-            if (!filterFull && ready)
+            if (!filterFull)
             {
                 turns++;
 

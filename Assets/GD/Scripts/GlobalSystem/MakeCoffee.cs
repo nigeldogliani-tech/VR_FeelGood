@@ -8,6 +8,8 @@ public class MakeCoffee : MonoBehaviour
     public bool isTamped = false;
     public bool cupIsEmpty = true;
     public bool isEmpty = true;
+    public bool drawerIsEmpty = true;
+    public bool drawerIsInPlace = true;
 
     [SerializeField] private FilterClickSFX filterRef;
     [SerializeField] private CoffeeMachineSFX CoffeeMachineSounds;
@@ -30,6 +32,16 @@ public class MakeCoffee : MonoBehaviour
     public void SetCurrentCup(InteractableObject cup)
     {
         currentCup = cup;
+    }
+
+    public void DrowerIsTake()
+    {
+        drawerIsInPlace = false;
+    }
+
+    public void DrowerIsNotTake()
+    {
+        drawerIsInPlace = true;
     }
 
     public void placedEnable()
@@ -68,7 +80,7 @@ public class MakeCoffee : MonoBehaviour
     }
     public void startGrind(float turnsRecept)
     {
-        if (isInPlaced == true && isEmpty == true)
+        if (drawerIsInPlace = true && drawerIsEmpty == true)
         {
             if (turnsRecept == 1)
             {
@@ -81,8 +93,16 @@ public class MakeCoffee : MonoBehaviour
             else if (turnsRecept == 3)
             {
                 Debug.Log("is Start in 3");
-                isEmpty = false;
+                drawerIsEmpty = false;
             }
+        }
+    }
+
+    public void PutCoffeeInFilter()
+    {
+        if (drawerIsInPlace = false && drawerIsEmpty == false)
+        {
+            isEmpty = false;
         }
     }
 
@@ -173,9 +193,7 @@ public class MakeCoffee : MonoBehaviour
 
         Debug.Log("[Coffee] Jet instancié.");
 
-        pouringCoroutine = StartCoroutine(
-            FillCupOverTime(cupState, cycleDuration)
-        );
+        pouringCoroutine = StartCoroutine(FillCupOverTime(cupState, cycleDuration));
     }
 private IEnumerator FillCupOverTime(CupState cupState, float cycleDuration)
 {
@@ -218,8 +236,7 @@ public void StopCoffeeFromLever()
 
     if (currentCoffeeStream != null)
     {
-        CoffeeStreamEffect streamEffect =
-            currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
+        CoffeeStreamEffect streamEffect = currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
 
         if (streamEffect != null)
         {

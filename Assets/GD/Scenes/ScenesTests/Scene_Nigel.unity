@@ -762,6 +762,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1820686155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &584734298 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8473892148367573194, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+  m_PrefabInstance: {fileID: 823441004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &584734305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584734298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61f42ec7fb15744ca82a40d1cddce08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WhoIsGrab
+  grabbedObject: {fileID: 0}
+  makeCoffee: {fileID: 190731563}
 --- !u!4 &658375055 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 682257432332850150, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
@@ -897,6 +916,10 @@ PrefabInstance:
     - target: {fileID: 2696013438242442359, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3051491437750746931, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4750419573833148750, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1099,6 +1122,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1953749984}
+    - targetCorrespondingSourceObject: {fileID: 8473892148367573194, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 584734305}
     - targetCorrespondingSourceObject: {fileID: 1479944553216138837, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1847668243}
@@ -2493,12 +2519,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1847668236}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f61f42ec7fb15744ca82a40d1cddce08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WhoIsGrab
   grabbedObject: {fileID: 0}
+  makeCoffee: {fileID: 190731563}
 --- !u!1 &1865571418
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,6 +3653,14 @@ PrefabInstance:
       objectReference: {fileID: 190731563}
     - target: {fileID: 6829151060526928963, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 190731563}
+    - target: {fileID: 7712975069443772845, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: filter
+      value: 
+      objectReference: {fileID: 1142475235}
+    - target: {fileID: 7712975069443772845, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: makeCoffee
       value: 
       objectReference: {fileID: 190731563}
     - target: {fileID: 7840768219575281770, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}

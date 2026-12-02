@@ -7,6 +7,7 @@ public class WhoIsGrab : MonoBehaviour
 {
     private NearFarInteractor interactor;
     public GameObject grabbedObject;
+    [SerializeField] private MakeCoffee makeCoffee;
 
     private void Awake()
     {
@@ -35,12 +36,20 @@ public class WhoIsGrab : MonoBehaviour
     {
         grabbedObject = args.interactableObject.transform.gameObject;
         Debug.Log("Objet attrapé : " + grabbedObject.name);
+        if (grabbedObject.name == "socle")
+        {
+            makeCoffee.DrowerIsTake();
+        }
     }
 
     private void OnObjectReleased(SelectExitEventArgs args)
     {
         if (grabbedObject == args.interactableObject.transform.gameObject)
         {
+            if (grabbedObject.name == "socle")
+            {
+                makeCoffee.DrowerIsNotTake();
+            }
             Debug.Log("Objet relâché : " + grabbedObject.name);
             grabbedObject = null;
         }
