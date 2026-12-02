@@ -3807,6 +3807,14 @@ PrefabInstance:
       propertyPath: customerManager
       value: 
       objectReference: {fileID: 1209817921}
+    - target: {fileID: 7601139845306570773, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7601139845306570773, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 65af6b413494f45b682ab951686fd237, type: 3}
     - target: {fileID: 8220182039677894548, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
       propertyPath: m_Name
       value: sonette
@@ -3815,10 +3823,50 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8220182039677894548, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2651539024767479027}
     - targetCorrespondingSourceObject: {fileID: 712404412535620498, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 870478647}
   m_SourcePrefab: {fileID: 100100000, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+--- !u!1 &2651539024767479024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8220182039677894548, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+  m_PrefabInstance: {fileID: 2651539024767479023}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &2651539024767479025 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 7601139845306570773, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+  m_PrefabInstance: {fileID: 2651539024767479023}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2651539024767479026 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2851179212976573187, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+  m_PrefabInstance: {fileID: 2651539024767479023}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2651539024767479024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c0543c6eb739c40975fcfc53d342eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+--- !u!114 &2651539024767479027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2651539024767479024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a5abdabd48f24593a5cf2edb5478e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandbellSound
+  audioSource: {fileID: 2651539024767479025}
+  grabInteractable: {fileID: 2651539024767479026}
+  shakeThreshold: 180
+  stopDelay: 0.15
 --- !u!1001 &6073295358183519242
 PrefabInstance:
   m_ObjectHideFlags: 0
