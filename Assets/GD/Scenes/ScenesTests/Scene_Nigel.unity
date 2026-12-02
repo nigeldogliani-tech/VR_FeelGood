@@ -781,11 +781,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WhoIsGrab
   grabbedObject: {fileID: 0}
   makeCoffee: {fileID: 190731563}
---- !u!4 &658375055 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 682257432332850150, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
-  m_PrefabInstance: {fileID: 1229330524771318844}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &665491115 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7917674758919744168, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
@@ -3007,7 +3002,7 @@ MonoBehaviour:
   ObjectGrab: {fileID: 1847668243}
   makeCoffee: {fileID: 190731563}
   pointStart: {fileID: 700874303}
-  pointEnd: {fileID: 658375055}
+  pointEnd: {fileID: 0}
   deltaTime: 2
   crankMachinePosition: {fileID: 854524653}
   stampedTimePosition: {fileID: 957430750}
@@ -3030,7 +3025,7 @@ MonoBehaviour:
   ObjectGrab: {fileID: 0}
   makeCoffee: {fileID: 190731563}
   pointStart: {fileID: 665491115}
-  pointEnd: {fileID: 658375055}
+  pointEnd: {fileID: 0}
   deltaTime: 2
   crankMachinePosition: {fileID: 854524653}
   stampedTimePosition: {fileID: 957430750}
@@ -3597,7 +3592,7 @@ PrefabInstance:
       objectReference: {fileID: 1887087512}
     - target: {fileID: 2863726347300282151, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.723
+      value: -3.9007
       objectReference: {fileID: 0}
     - target: {fileID: 2863726347300282151, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_LocalPosition.y
