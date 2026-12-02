@@ -3584,7 +3584,7 @@ PrefabInstance:
       objectReference: {fileID: 190731563}
     - target: {fileID: 444203073139042118, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 759112752761007411, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: MakeCoffee
@@ -4088,12 +4088,29 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6810330959664932251, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1249476448}
+    - targetCorrespondingSourceObject: {fileID: 6810330959664932251, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7722568454709119428}
   m_SourcePrefab: {fileID: 100100000, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
 --- !u!4 &7722568454709119424 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1253264212543661522, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
   m_PrefabInstance: {fileID: 7722568454709119423}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7722568454709119428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249476446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61786525594657e4ea4797f7b54d5c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FilterSocketDetection
+  socket: {fileID: 1249476449}
+  makeCoffee: {fileID: 190731563}
 --- !u!1001 &8043444205283517972
 PrefabInstance:
   m_ObjectHideFlags: 0

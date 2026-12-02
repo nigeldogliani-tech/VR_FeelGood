@@ -10,40 +10,42 @@ public class CoffeeGroundTransfer : MonoBehaviour
     [Header("Gestion du café")]
     [SerializeField] private MakeCoffee makeCoffee;
 
-    private bool transferDone = false;
-
     private void OnTriggerStay(Collider other)
     {
-        Debug.Log("[Transfer] Un objet touche la zone.");
-
-        if (transferDone)
-            return;
-
         if (socle == null || filter == null || makeCoffee == null)
-        {
-            Debug.LogWarning("[Transfer] Une référence manque dans l'Inspector !");
             return;
-        }
 
-        // Recherche le XRGrabInteractable sur l'objet touché
+        // Vérifie que le filtre est bien l'objet qui touche la zone.
         XRGrabInteractable touchedFilter =
             other.GetComponentInParent<XRGrabInteractable>();
 
         if (touchedFilter != filter)
             return;
 
-        Debug.Log("[Transfer] Le filtre touche le socle.");
-
-        // Vérifie que les deux objets sont attrapés
+        // Les deux objets doivent être tenus.
         if (!socle.IsGrabbed || !filter.isSelected)
+            return;
+
+        // Vérifie les états avant de tenter le transfert.
+        if (makeCoffee.drawerIsEmpty)
         {
-            Debug.Log("[Transfer] Les deux objets doivent être tenus !");
+            Debug.Log("[Transfer] Le socle est vide.");
             return;
         }
 
-        Debug.Log("[Transfer] Les deux objets sont tenus.");
+        if (!makeCoffee.isEmpty)
+        {
+            Debug.Log("[Transfer] Le filtre contient déjà du marc.");
+            return;
+        }
 
-        // Tente le transfert du marc
+        if (makeCoffee.drawerIsInPlace)
+        {
+            Debug.Log("[Transfer] Le socle est encore dans la machine.");
+            return;
+        }
+
+        // Transfert du marc.
         bool success = makeCoffee.TryTransferCoffeeToFilter(
             socle,
             filter
@@ -51,13 +53,7 @@ public class CoffeeGroundTransfer : MonoBehaviour
 
         if (success)
         {
-            transferDone = true;
             Debug.Log("[Transfer] MARC TRANSFÉRÉ AVEC SUCCÈS !");
         }
-    }
-
-    public void ResetTransfer()
-    {
-        transferDone = false;
     }
 }
