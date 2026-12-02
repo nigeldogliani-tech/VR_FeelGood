@@ -9,12 +9,12 @@ public class CoffeeMachineSFX : MonoBehaviour
         get
         {
             if (audioSource == null || audioSource.clip == null)
+            {
                 return 6f;
-
+            }
             return audioSource.clip.length / Mathf.Abs(audioSource.pitch);
         }
     }
-
     public void PlaySoundMachine()
     {
         if (audioSource != null)

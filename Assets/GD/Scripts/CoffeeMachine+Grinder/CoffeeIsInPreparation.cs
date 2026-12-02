@@ -1,96 +1,151 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class CoffeeIsInPreparation : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private GameObject rbFilter;
-    public GameObject rbCup;
     [SerializeField] private GameObject rbLever;
 
-    // Nom EXACT de l'Interaction Layer (Project Settings > XR Plug-in Management > XR Interaction Toolkit)
+    [Header("Settings")]
     [SerializeField] private string lockLayerName = "locker";
-    [SerializeField] private float lockDuration = 5f;
 
     private XRGrabInteractable filterGrab;
     private InteractableObject leverInteractable;
-    private InteractableObject cupInteractable;
 
-    private InteractionLayerMask originalMask; // masque d'origine du filtre
-    private Coroutine lockRoutine;             // non nul = verrouillage déjà en cours
+    private XRGrabInteractable[] cupGrabs;
+    private InteractionLayerMask[] originalCupMasks;
 
-    void Awake()
+    private InteractionLayerMask originalFilterMask;
+    private InteractionLayerMask originalLeverMask;
+
+    private InteractionLayerMask lockMask;
+
+    private bool isPreparing;
+
+    private void Awake()
     {
-        // On récupère chaque composant UNE fois, et on signale tout de suite ce qui manque.
         if (rbFilter != null)
             filterGrab = rbFilter.GetComponentInChildren<XRGrabInteractable>();
 
         if (rbLever != null)
-            leverInteractable = rbLever.GetComponentInChildren<InteractableObject>();
+            leverInteractable =
+                rbLever.GetComponentInChildren<InteractableObject>();
 
-        // GetComponentInParent cherche sur l'objet lui-même PUIS sur ses parents :
-        // ça couvre le cas où rbCup désigne un enfant (comme "Collider").
-        if (rbCup != null)
-            cupInteractable = rbCup.GetComponentInParent<InteractableObject>();
+        lockMask = InteractionLayerMask.GetMask(lockLayerName);
 
         if (filterGrab == null)
-            Debug.LogError("CoffeeIsInPreparation : XRGrabInteractable introuvable sur rbFilter.", this);
+            Debug.LogError("[CoffeePreparation] Filtre introuvable !", this);
+
         if (leverInteractable == null)
-            Debug.LogError("CoffeeIsInPreparation : InteractableObject introuvable sur rbLever.", this);
-        if (cupInteractable == null)
-            Debug.LogError("CoffeeIsInPreparation : InteractableObject introuvable sur rbCup (ni sur ses parents).", this);
+            Debug.LogError("[CoffeePreparation] Levier introuvable !", this);
+
+        if (lockMask == 0)
+            Debug.LogError(
+                "[CoffeePreparation] Interaction Layer locker introuvable !",
+                this
+            );
     }
 
-    public void DesableRigidbodyOfCupLeverAndFilter()
+    // Reçoit la tasse depuis le Slot.
+    public void SetCup(InteractableObject cup)
     {
-        // Déjà verrouillé : on ne relance pas une deuxième coroutine
-        if (lockRoutine != null)
+        if (isPreparing)
             return;
 
-        if (leverInteractable != null)
-            leverInteractable.enabled = false;
-
-        if (cupInteractable != null)
-            cupInteractable.enabled = false;
-
-        if (filterGrab != null)
+        if (cup == null)
         {
-            originalMask = filterGrab.interactionLayers; // sauvegarde AVANT de modifier
-            filterGrab.interactionLayers = InteractionLayerMask.GetMask(lockLayerName);
+            cupGrabs = null;
+            originalCupMasks = null;
+            return;
         }
 
-        lockRoutine = StartCoroutine(DelayToMakeCoffee());
-    }
+        // Récupère tous les XRGrabInteractable de la tasse
+        // et de ses enfants.
+        cupGrabs = cup.GetComponentsInChildren<XRGrabInteractable>(true);
 
-    IEnumerator DelayToMakeCoffee()
-    {
-        yield return new WaitForSeconds(lockDuration);
-        Unlock();
-    }
+        originalCupMasks = new InteractionLayerMask[cupGrabs.Length];
 
-    private void Unlock()
-    {
-        if (leverInteractable != null)
-            leverInteractable.enabled = true;
-
-        if (cupInteractable != null)
-            cupInteractable.enabled = true;
-
-        if (filterGrab != null)
-            filterGrab.interactionLayers = originalMask; // on remet le masque d'origine
-
-        lockRoutine = null;
-    }
-
-    // Si ce GameObject est désactivé pendant le délai, la coroutine s'arrête :
-    // on déverrouille pour ne pas laisser les objets bloqués.
-    void OnDisable()
-    {
-        if (lockRoutine != null)
+        for (int i = 0; i < cupGrabs.Length; i++)
         {
-            StopCoroutine(lockRoutine);
-            Unlock();
+            originalCupMasks[i] = cupGrabs[i].interactionLayers;
         }
+
+        Debug.Log("[CoffeePreparation] Tasse enregistrée : " + cup.name);
+    }
+
+    // Appelée au début de la préparation.
+    public bool BeginPreparation()
+    {
+        if (isPreparing)
+            return false;
+
+        if (cupGrabs == null || cupGrabs.Length == 0)
+        {
+            Debug.LogWarning("[CoffeePreparation] Aucune tasse enregistrée !");
+            return false;
+        }
+
+        isPreparing = true;
+
+        // Verrouille tous les composants de saisie de la tasse.
+        for (int i = 0; i < cupGrabs.Length; i++)
+        {
+            if (cupGrabs[i] != null)
+                cupGrabs[i].interactionLayers = lockMask;
+        }
+
+        // Verrouille le filtre.
+        if (filterGrab != null)
+        {
+            originalFilterMask = filterGrab.interactionLayers;
+            filterGrab.interactionLayers = lockMask;
+        }
+
+        // Verrouille le levier sans désactiver son composant.
+        if (leverInteractable != null)
+        {
+            originalLeverMask = leverInteractable.interactionLayers;
+            leverInteractable.interactionLayers = lockMask;
+        }
+
+        Debug.Log("[CoffeePreparation] Tasse, filtre et levier verrouillés.");
+
+        return true;
+    }
+
+    // Appelée lorsque le café est complètement préparé.
+    public void EndPreparation()
+    {
+        if (!isPreparing)
+            return;
+
+        // Restaure les Interaction Layers de la tasse.
+        if (cupGrabs != null && originalCupMasks != null)
+        {
+            for (int i = 0; i < cupGrabs.Length; i++)
+            {
+                if (cupGrabs[i] != null)
+                    cupGrabs[i].interactionLayers = originalCupMasks[i];
+            }
+        }
+
+        // Restaure le filtre.
+        if (filterGrab != null)
+            filterGrab.interactionLayers = originalFilterMask;
+
+        // Restaure le levier.
+        if (leverInteractable != null)
+            leverInteractable.interactionLayers = originalLeverMask;
+
+        isPreparing = false;
+
+        Debug.Log("[CoffeePreparation] Tasse déverrouillée !");
+    }
+
+    private void OnDisable()
+    {
+        EndPreparation();
     }
 }

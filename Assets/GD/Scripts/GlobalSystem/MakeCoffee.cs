@@ -28,6 +28,56 @@ public class MakeCoffee : MonoBehaviour
     private Coroutine pouringCoroutine;
 
     [SerializeField] private InteractableObject currentCup;
+    public bool TryTransferCoffeeToFilter(
+        InteractableObject socle,
+        UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable filter)
+    {
+        if (socle == null || filter == null)
+        {
+            Debug.LogWarning("[Coffee] Socle ou filtre manquant !");
+            return false;
+        }
+
+        // Les deux objets doivent être tenus.
+        if (!socle.IsGrabbed || !filter.isSelected)
+        {
+            Debug.Log("[Coffee] Les deux objets ne sont pas attrapés.");
+            return false;
+        }
+
+        // Le socle doit contenir du marc.
+        if (drawerIsEmpty)
+        {
+            Debug.Log("[Coffee] Le socle est vide !");
+            return false;
+        }
+
+        // Le filtre doit être vide.
+        if (!isEmpty)
+        {
+            Debug.Log("[Coffee] Le filtre contient déjà du marc !");
+            return false;
+        }
+
+        // Le socle doit avoir été retiré de la machine.
+        if (drawerIsInPlace)
+        {
+            Debug.Log("[Coffee] Le socle est encore dans la machine !");
+            return false;
+        }
+
+        // Transfert du marc.
+        isEmpty = false;
+        drawerIsEmpty = true;
+
+        Debug.Log("[Coffee] Transfert du marc réussi !");
+        Debug.Log("[Coffee] isEmpty = " + isEmpty);
+        Debug.Log("[Coffee] drawerIsEmpty = " + drawerIsEmpty);
+
+        return true;
+    }
+
+
 
     public void SetCurrentCup(InteractableObject cup)
     {
@@ -59,28 +109,11 @@ public class MakeCoffee : MonoBehaviour
 
     public void startMachine()
     {
-        if (isInPlaced == true && isTamped == true)
-        {
-            if (cupIsPlaced == true && cupIsEmpty == true)
-            {
-                if (CoffeeMachineSounds != null)
-                {
-                    CoffeeMachineSounds.PlaySoundMachine();
-                }
-
-                coffeeIsInPreparation.DesableRigidbodyOfCupLeverAndFilter();
-
-                cupIsEmpty = false;
-                isEmpty = true;
-                isTamped = false;
-
-                Debug.Log("is Start");
-            }
-        }
+        StartCoffeeFromLever();
     }
     public void startGrind(float turnsRecept)
     {
-        if (drawerIsInPlace = true && drawerIsEmpty == true)
+        if (drawerIsInPlace == true && drawerIsEmpty == true)
         {
             if (turnsRecept == 1)
             {
@@ -100,65 +133,42 @@ public class MakeCoffee : MonoBehaviour
 
     public void PutCoffeeInFilter()
     {
-        if (drawerIsInPlace = false && drawerIsEmpty == false)
+        if (drawerIsInPlace == false && drawerIsEmpty == false)
         {
             isEmpty = false;
         }
     }
+
 
     public void StartCoffeeFromLever()
     {
         Debug.Log("[Coffee] Tentative de démarrage.");
 
         if (isPouring)
-        {
-            Debug.Log("[Coffee] Bloqué : déjà en train de verser.");
             return;
-        }
 
         if (!isInPlaced)
-        {
-            Debug.Log("[Coffee] Bloqué : porte-filtre non installé.");
             return;
-        }
 
         if (!isTamped)
-        {
-            Debug.Log("[Coffee] Bloqué : café non tassé.");
             return;
-        }
 
         if (!cupIsPlaced || currentCup == null)
-        {
-            Debug.Log("[Coffee] Bloqué : aucune tasse détectée.");
             return;
-        }
 
-        if (spoutPoint == null)
-        {
-            Debug.Log("[Coffee] Bloqué : SpoutPoint manquant.");
+        if (spoutPoint == null || coffeeStreamPrefab == null)
             return;
-        }
-
-        if (coffeeStreamPrefab == null)
-        {
-            Debug.Log("[Coffee] Bloqué : CoffeeStreamPrefab manquant.");
-            return;
-        }
 
         CupState cupState = currentCup.GetComponentInChildren<CupState>();
 
         if (cupState == null)
         {
-            Debug.Log("[Coffee] Bloqué : CupState absent de la tasse.");
+            Debug.LogWarning("[Coffee] CupState absent !");
             return;
         }
 
         if (!cupState.cupIsEmpty)
-        {
-            Debug.Log("[Coffee] Bloqué : la tasse n'est pas vide.");
             return;
-        }
 
         if (CoffeeMachineSounds == null)
         {
@@ -166,8 +176,20 @@ public class MakeCoffee : MonoBehaviour
             return;
         }
 
-        Debug.Log("[Coffee] Toutes les conditions sont validées !");
+        if (coffeeIsInPreparation == null)
+        {
+            Debug.LogError("[Coffee] CoffeeIsInPreparation manquant !");
+            return;
+        }
 
+        // 1. VERROUILLAGE AVANT LE DÉBUT DU CAFÉ
+        if (!coffeeIsInPreparation.BeginPreparation())
+        {
+            Debug.LogWarning("[Coffee] Impossible de verrouiller les objets !");
+            return;
+        }
+
+        // 2. DÉMARRAGE DE LA PRÉPARATION
         isPouring = true;
         isTamped = false;
         isEmpty = true;
@@ -176,61 +198,69 @@ public class MakeCoffee : MonoBehaviour
 
         float cycleDuration = CoffeeMachineSounds.SoundDuration;
 
-        Debug.Log("[Coffee] Durée du cycle : " + cycleDuration + " secondes.");
+        Debug.Log("[Coffee] Durée : " + cycleDuration);
 
-        currentCoffeeStream = Instantiate(coffeeStreamPrefab,spoutPoint.position,spoutPoint.rotation,spoutPoint);
+        // 3. CRÉATION DU JET DE CAFÉ
+        currentCoffeeStream = Instantiate(
+            coffeeStreamPrefab,
+            spoutPoint.position,
+            spoutPoint.rotation,
+            spoutPoint
+        );
 
-        CoffeeStreamEffect streamEffect =currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
+        CoffeeStreamEffect streamEffect =
+            currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
 
         if (streamEffect != null)
-        {
             streamEffect.PlayStream();
-        }
-        else
-        {
-            Debug.LogWarning("[Coffee] CoffeeStreamEffect absent du prefab !");
-        }
 
-        Debug.Log("[Coffee] Jet instancié.");
-
-        pouringCoroutine = StartCoroutine(FillCupOverTime(cupState, cycleDuration));
+        // 4. REMPLISSAGE PROGRESSIF
+        pouringCoroutine = StartCoroutine(
+            FillCupOverTime(cupState, cycleDuration)
+        );
     }
-private IEnumerator FillCupOverTime(CupState cupState, float cycleDuration)
-{
-    float elapsedTime = 0f;
 
-    while (elapsedTime < cycleDuration && isPouring)
+
+    private IEnumerator FillCupOverTime(CupState cupState, float cycleDuration)
     {
-        elapsedTime += Time.deltaTime;
+        float elapsedTime = 0f;
 
-        float fillAmount = Mathf.Clamp01(elapsedTime / cycleDuration);
-
-        cupState.SetFillAmount(fillAmount);
-
-        yield return null;
-    }
-
-    if (isPouring)
-    {
-        cupState.SetFillAmount(1f);
-
-        cupState.cupIsEmpty = false;
-        cupIsEmpty = false;
-
-        if (currentCup != null)
+        while (elapsedTime < cycleDuration && isPouring)
         {
-            currentCup.isFinalDrink = true;
-            currentCup.itemID = "coffee";
+            elapsedTime += Time.deltaTime;
+
+            float fillAmount = Mathf.Clamp01(elapsedTime / cycleDuration);
+
+            cupState.SetFillAmount(fillAmount);
+
+            yield return null;
         }
 
-        Debug.Log("[Coffee] Tasse remplie et final drink.");
+        if (isPouring)
+        {
+            cupState.SetFillAmount(1f);
 
-        StopCoffeeFromLever();
+            cupState.cupIsEmpty = false;
+            cupIsEmpty = false;
+
+            if (currentCup != null)
+            {
+                currentCup.isFinalDrink = true;
+                currentCup.itemID = "coffee";
+            }
+
+            Debug.Log("[Coffee] Tasse remplie et final drink.");
+
+            StopCoffeeFromLever();
+
+            // 5. DÉVERROUILLAGE À LA FIN DU REMPLISSAGE
+            coffeeIsInPreparation.EndPreparation();
+        }
     }
-}
 
 
-public void StopCoffeeFromLever()
+
+    public void StopCoffeeFromLever()
 {
     isPouring = false;
 

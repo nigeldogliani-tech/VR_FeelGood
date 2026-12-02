@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public enum SlotType
 {
     FreePlacement,
@@ -27,8 +26,6 @@ public class Slot : MonoBehaviour
     [Header("Recovery Settings")]
     [SerializeField] private bool disableAutomaticPlacement = false;
 
-    private GameObject gameObject1;
-
 
     private void OnTriggerStay(Collider other)
     {
@@ -38,7 +35,6 @@ public class Slot : MonoBehaviour
         Debug.Log("OnTriggerStay : " + other.name);
 
         InteractableObject obj = other.GetComponentInParent<InteractableObject>();
-        gameObject1 = other.gameObject;
 
         if (obj == null)
         {
@@ -96,25 +92,20 @@ public class Slot : MonoBehaviour
 
         // Place l'objet selon le type de Slot.
         obj.SnapToSlot(snapPoint, this, slotType);
+
         if (coffeeIsInPreparation != null)
         {
-            coffeeIsInPreparation.rbCup = gameObject1;
+            coffeeIsInPreparation.SetCup(obj);
         }
 
-        // Mémorise l'objet placé.
         currentObject = obj;
+
         if (makeCoffee != null)
         {
             CupState cupState = obj.GetComponentInChildren<CupState>();
 
             if (cupState != null)
-            {
                 makeCoffee.cupIsEmpty = cupState.cupIsEmpty;
-            }
-            else
-            {
-                Debug.LogWarning("[Slot] CupState introuvable dans la tasse !");
-            }
 
             makeCoffee.cupIsPlaced = true;
             makeCoffee.SetCurrentCup(obj);

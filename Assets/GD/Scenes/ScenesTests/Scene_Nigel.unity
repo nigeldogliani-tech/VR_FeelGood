@@ -1829,7 +1829,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3575,9 +3575,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1142475235}
     - target: {fileID: 202456730542197400, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202456730542197400, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: makeCoffee
       value: 
       objectReference: {fileID: 190731563}
+    - target: {fileID: 444203073139042118, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 759112752761007411, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: MakeCoffee
       value: 
@@ -3598,6 +3606,18 @@ PrefabInstance:
       propertyPath: turnAudioSource
       value: 
       objectReference: {fileID: 1887087512}
+    - target: {fileID: 1324827122354569503, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324827122354569503, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1324827122354569503, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2863726347300282151, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.9007
@@ -3676,8 +3696,42 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2863726347300282151, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1887087511}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7186174415686371378, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1229330524771318847}
   m_SourcePrefab: {fileID: 100100000, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+--- !u!1 &1229330524771318845 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7186174415686371378, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+  m_PrefabInstance: {fileID: 1229330524771318844}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1229330524771318846 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5331191619425675874, guid: ce4765ceb9c0f1844985cf37c1ae0711, type: 3}
+  m_PrefabInstance: {fileID: 1229330524771318844}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c0543c6eb739c40975fcfc53d342eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
+--- !u!114 &1229330524771318847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1229330524771318845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbb5c4aeb00c5b94d88b64100369d6de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoffeeGroundTransfer
+  socle: {fileID: 1229330524771318846}
+  filter: {fileID: 8043444205283517973}
+  makeCoffee: {fileID: 190731563}
 --- !u!1001 &2041621311914867683
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4109,6 +4163,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+--- !u!114 &8043444205283517973 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6889329739322721595, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+  m_PrefabInstance: {fileID: 8043444205283517972}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1142475235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
