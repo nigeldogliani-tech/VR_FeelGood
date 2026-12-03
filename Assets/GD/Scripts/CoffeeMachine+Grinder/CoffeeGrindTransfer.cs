@@ -1,19 +1,18 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
+// GÃ¨re le transfert de mouture du socle vers le porte-filtre.
 public class CoffeeGroundTransfer : MonoBehaviour
 {
     [Header("Objets")]
     [SerializeField] private InteractableObject socle;
     [SerializeField] private XRGrabInteractable filter;
 
-    [Header("Gestion du café")]
+    [Header("Gestion du cafÃ©")]
     [SerializeField] private MakeCoffee makeCoffee;
 
     [Header("Son du transfert")]
     [SerializeField] private AudioSource transferSound;
-
-    private bool soundPlayed = false;
 
     private void OnTriggerStay(Collider other)
     {
@@ -26,7 +25,7 @@ public class CoffeeGroundTransfer : MonoBehaviour
         if (touchedFilter != filter)
             return;
 
-        // Les deux objets doivent être tenus.
+        // Les deux objets doivent Ãªtre tenus.
         if (!socle.IsGrabbed || !filter.isSelected)
             return;
 
@@ -34,11 +33,11 @@ public class CoffeeGroundTransfer : MonoBehaviour
         if (makeCoffee.drawerIsEmpty)
             return;
 
-        // Le filtre doit être vide.
+        // Le filtre doit Ãªtre vide.
         if (!makeCoffee.isEmpty)
             return;
 
-        // Le socle ne doit pas être dans la machine.
+        // Le socle ne doit pas Ãªtre dans la machine.
         if (makeCoffee.drawerIsInPlace)
             return;
 
@@ -50,14 +49,13 @@ public class CoffeeGroundTransfer : MonoBehaviour
 
         if (success)
         {
-            // Jouer le son une seule fois.
-            if (!soundPlayed && transferSound != null)
+            // Le transfert vide le socle, ce qui empÃªche le son de se rÃ©pÃ©ter tant que le contact dure.
+            if (transferSound != null)
             {
                 transferSound.Play();
-                soundPlayed = true;
             }
 
-            Debug.Log("[Transfer] MARC TRANSFÉRÉ AVEC SUCCÈS !");
+            Debug.Log("[Transfer] Marc transfÃ©rÃ© avec succÃ¨s !");
         }
     }
 }
