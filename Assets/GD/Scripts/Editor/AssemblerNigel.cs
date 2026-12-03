@@ -2,7 +2,6 @@ using System.Linq;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 // Assemble les références dans Nigel en utilisant les dimensions importées par Unity.
 public static class AssemblerNigel
@@ -45,16 +44,7 @@ public static class AssemblerNigel
         PrefabUtility.SaveAsPrefabAsset(prefab,chemin);
         PrefabUtility.UnloadPrefabContents(prefab);
 
-        var levier = GameObject.Find("pivot 1").GetComponent<HingeJoint>();
-        var butees = levier.limits;
-        butees.max = 75;
-        levier.limits = butees;
-        var prise = levier.GetComponent<XRGrabInteractable>();
-        prise.trackPosition = false;
-        prise.trackRotation = false;
-        prise.trackScale = false;
-        foreach(var composant in new Object[]{levier,prise,meuble.transform})
-            PrefabUtility.RecordPrefabInstancePropertyModifications(composant);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(meuble.transform);
         if (!EditorSceneManager.SaveScene(scene)) throw new System.Exception("Sauvegarde impossible");
         Debug.Log("Nigel assemble");
     }

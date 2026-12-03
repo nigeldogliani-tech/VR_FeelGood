@@ -4029,14 +4029,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: macineCoffee
       objectReference: {fileID: 0}
-    - target: {fileID: 5405409767000823564, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
-      propertyPath: m_TrackScale
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5405409767000823564, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
-      propertyPath: m_TrackPosition
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6128730916357653447, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: rbCup
       value: 
@@ -4045,10 +4037,6 @@ PrefabInstance:
       propertyPath: rbFilter
       value: 
       objectReference: {fileID: 1142475235}
-    - target: {fileID: 7661037153640794157, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
-      propertyPath: m_Limits.max
-      value: 75
-      objectReference: {fileID: 0}
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: tampSFX
       value: 
