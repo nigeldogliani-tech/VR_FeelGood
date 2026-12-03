@@ -7,12 +7,15 @@ public class ForceSocketOnHover : MonoBehaviour
 {
     [SerializeField] private XRSocketInteractor socket;
 
+    private FilterSocketDetection filtre;
+
     void Awake()
     {
         if (socket == null)
         {
             socket = GetComponent<XRSocketInteractor>();
         }
+        filtre = GetComponent<FilterSocketDetection>();
         socket.hoverEntered.AddListener(OnSocketHover);
     }
 
@@ -24,6 +27,10 @@ public class ForceSocketOnHover : MonoBehaviour
         {
             return;
         }
+
+        // La main garde le manche tant que le socket refuse la recette.
+        if (filtre && !filtre.Process(socket, interactable))
+            return;
 
         XRInteractionManager manager = socket.interactionManager;
 

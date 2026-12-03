@@ -5,9 +5,19 @@ public class ObjectRecoveryZone : MonoBehaviour
     [Header("Recovery Settings")]
     [SerializeField] private SlotRecoveryManager recoveryManager;
 
+    [SerializeField] private Slot slotCafe;
+
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("[RecoveryZone] Collider dÈtectÈ : " + other.name);
+        Debug.Log("[RecoveryZone] Collider d√©tect√© : " + other.name);
+
+        // Une boisson termin√©e garde son contenu et sa peinture pendant le retour.
+        var boisson = other.GetComponentInParent<InteractableObject>();
+        if (slotCafe && boisson && boisson.isFinalDrink && boisson.GetComponent<CupState>())
+        {
+            slotCafe.RecupererBoisson(boisson);
+            return;
+        }
 
         // Les objets ranges retrouvent leur propre emplacement.
         var origine = other.GetComponentInParent<RetourOrigine>();
@@ -24,13 +34,13 @@ public class ObjectRecoveryZone : MonoBehaviour
 
         if (obj.IsGrabbed)
         {
-            Debug.Log("[RecoveryZone] Objet tenu, rÈcupÈration annulÈe.");
+            Debug.Log("[RecoveryZone] Objet tenu, r√©cup√©ration annul√©e.");
             return;
         }
 
         if (recoveryManager == null)
         {
-            Debug.LogWarning("[RecoveryZone] Manager non assignÈ !");
+            Debug.LogWarning("[RecoveryZone] Manager non assign√© !");
             return;
         }
 

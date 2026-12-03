@@ -40,10 +40,10 @@ public class MakeCoffee : MonoBehaviour
             return false;
         }
 
-        // Les deux objets doivent être tenus.
+        // Les deux objets doivent Ãªtre tenus.
         if (!socle.IsGrabbed || !filter.isSelected)
         {
-            Debug.Log("[Coffee] Les deux objets ne sont pas attrapés.");
+            Debug.Log("[Coffee] Les deux objets ne sont pas attrapÃ©s.");
             return false;
         }
 
@@ -54,14 +54,14 @@ public class MakeCoffee : MonoBehaviour
             return false;
         }
 
-        // Le filtre doit être vide.
+        // Le filtre doit Ãªtre vide.
         if (!isEmpty)
         {
-            Debug.Log("[Coffee] Le filtre contient déjà du marc !");
+            Debug.Log("[Coffee] Le filtre contient dÃ©jÃ  du marc !");
             return false;
         }
 
-        // Le socle doit avoir été retiré de la machine.
+        // Le socle doit avoir Ã©tÃ© retirÃ© de la machine.
         if (drawerIsInPlace)
         {
             Debug.Log("[Coffee] Le socle est encore dans la machine !");
@@ -73,7 +73,7 @@ public class MakeCoffee : MonoBehaviour
         if (mouture) mouture.SetActive(true);
         drawerIsEmpty = true;
 
-        Debug.Log("[Coffee] Transfert du marc réussi !");
+        Debug.Log("[Coffee] Transfert du marc rÃ©ussi !");
         Debug.Log("[Coffee] isEmpty = " + isEmpty);
         Debug.Log("[Coffee] drawerIsEmpty = " + drawerIsEmpty);
 
@@ -84,7 +84,7 @@ public class MakeCoffee : MonoBehaviour
 
     public void SetCurrentCup(InteractableObject cup)
     {
-        // La perte de la tasse interrompt la coulée et libère la machine.
+        // La perte de la tasse interrompt la coulÃ©e et libÃ¨re la machine.
         if (isPouring && currentCup != cup)
             StopCoffeeFromLever();
         currentCup = cup;
@@ -150,54 +150,60 @@ public class MakeCoffee : MonoBehaviour
 
     public void StartCoffeeFromLever()
     {
-        Debug.Log("[Coffee] Tentative de démarrage.");
+        TryStartCoffeeFromLever();
+    }
+
+    // Le levier confirme la manÅ“uvre uniquement si la machine a acceptÃ© la recette.
+    public bool TryStartCoffeeFromLever()
+    {
+        Debug.Log("[Coffee] Tentative de dÃ©marrage.");
 
         if (isPouring)
-            return;
+            return false;
 
         if (!isInPlaced)
-            return;
+            return false;
 
-        if (!isTamped)
-            return;
+        if (isEmpty || !isTamped)
+            return false;
 
         if (!cupIsPlaced || currentCup == null)
-            return;
+            return false;
 
         if (spoutPoint == null || coffeeStreamPrefab == null)
-            return;
+            return false;
 
         CupState cupState = currentCup.GetComponentInChildren<CupState>();
 
         if (cupState == null)
         {
             Debug.LogWarning("[Coffee] CupState absent !");
-            return;
+            return false;
         }
 
         if (!cupState.cupIsEmpty)
-            return;
+            return false;
 
         if (CoffeeMachineSounds == null)
         {
             Debug.LogError("[Coffee] CoffeeMachineSFX manquant !");
-            return;
+            return false;
         }
 
         if (coffeeIsInPreparation == null)
         {
             Debug.LogError("[Coffee] CoffeeIsInPreparation manquant !");
-            return;
+            return false;
         }
 
-        // 1. VERROUILLAGE AVANT LE DÉBUT DU CAFÉ
+        // 1. VERROUILLAGE AVANT LE DÃ‰BUT DU CAFÃ‰
         if (!coffeeIsInPreparation.BeginPreparation())
         {
             Debug.LogWarning("[Coffee] Impossible de verrouiller les objets !");
-            return;
+            return false;
         }
 
-        // 2. DÉMARRAGE DE LA PRÉPARATION
+        // 2. DÃ‰MARRAGE DE LA PRÃ‰PARATION
         isPouring = true;
         isTamped = false;
         isEmpty = true;
@@ -210,9 +216,9 @@ public class MakeCoffee : MonoBehaviour
         if (float.IsInfinity(cycleDuration) || float.IsNaN(cycleDuration) || cycleDuration <= 0f)
             cycleDuration = 6f;
 
-        Debug.Log("[Coffee] Durée : " + cycleDuration);
+        Debug.Log("[Coffee] DurÃ©e : " + cycleDuration);
 
-        // 3. CRÉATION DU JET DE CAFÉ
+        // 3. CRÃ‰ATION DU JET DE CAFÃ‰
         currentCoffeeStream = Instantiate(
             coffeeStreamPrefab,
             spoutPoint.position,
@@ -227,9 +233,8 @@ public class MakeCoffee : MonoBehaviour
             streamEffect.PlayStream();
 
         // 4. REMPLISSAGE PROGRESSIF
-        pouringCoroutine = StartCoroutine(
-            FillCupOverTime(cupState, cycleDuration)
-        );
+        pouringCoroutine = StartCoroutine(FillCupOverTime(cupState, cycleDuration));
+        return true;
     }
 
 
@@ -248,7 +253,7 @@ public class MakeCoffee : MonoBehaviour
             yield return null;
         }
 
-        // La machine est libérée avant le rendu de la vapeur, même si la tasse a disparu.
+        // La machine est libÃ©rÃ©e avant le rendu de la vapeur, mÃªme si la tasse a disparu.
         pouringCoroutine = null;
         StopCoffeeFromLever();
         if (!cupState)
@@ -266,7 +271,7 @@ public class MakeCoffee : MonoBehaviour
         cupState.MontrerVapeur();
     }
 
-    // Une annulation et une fin normale rendent les mêmes prises XR.
+    // Une annulation et une fin normale rendent les mÃªmes prises XR.
     public void StopCoffeeFromLever()
     {
         if (pouringCoroutine != null)

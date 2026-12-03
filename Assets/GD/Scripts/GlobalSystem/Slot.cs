@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 public enum SlotType
 {
     FreePlacement,
@@ -38,42 +40,45 @@ public class Slot : MonoBehaviour
 
         if (obj == null)
         {
-            Debug.Log("Pas d'InteractableObject trouvÈ !");
+            Debug.Log("Pas d'InteractableObject trouv√© !");
             return;
         }
 
-        TryPlaceObject(obj);
+        if (boissonsEnAttente.Count == 0)
+            TryPlaceObject(obj);
     }
 
 
-    // MÈthode utilisable par le Slot et par d'autres scripts.
-    public bool TryPlaceObject(InteractableObject obj)
+    // M√©thode utilisable par le Slot et par d'autres scripts.
+    public bool TryPlaceObject(InteractableObject obj) => TryPlaceObject(obj, false);
+
+    private bool TryPlaceObject(InteractableObject obj, bool boissonRecuperee)
     {
         if (obj == null)
         {
             return false;
         }
 
-        // VÈrifie que le Slot est libre.
+        // V√©rifie que le Slot est libre.
         if (currentObject != null)
         {
             return false;
         }
 
-        // VÈrifie que l'objet n'est pas dÈj‡ placÈ.
+        // V√©rifie que l'objet n'est pas d√©j√† plac√©.
         if (obj.IsSnapped)
         {
             return false;
         }
 
-        // VÈrifie que le joueur ne tient pas l'objet.
+        // V√©rifie que le joueur ne tient pas l'objet.
         if (obj.IsGrabbed)
         {
             return false;
         }
 
-        // VÈrifie l'ID si renseignÈ(rien = libre)
-        if (!string.IsNullOrEmpty(acceptedItemID) && obj.itemID != acceptedItemID)
+        // V√©rifie l'ID si renseign√©(rien = libre)
+        if (!boissonRecuperee && !string.IsNullOrEmpty(acceptedItemID) && obj.itemID != acceptedItemID)
         {
             return false;
         }
@@ -86,7 +91,7 @@ public class Slot : MonoBehaviour
 
         if (snapPoint == null)
         {
-            Debug.LogWarning("Le SnapPoint du Slot n'est pas renseignÈ !");
+            Debug.LogWarning("Le SnapPoint du Slot n'est pas renseign√© !");
             return false;
         }
 
@@ -112,6 +117,36 @@ public class Slot : MonoBehaviour
         }
         return true;
     }
+    private readonly Queue<InteractableObject> boissonsEnAttente = new();
+
+    // Le slot r√©serve la priorit√© aux boissons tomb√©es sans √©jecter la tasse d√©j√† en place.
+    public void RecupererBoisson(InteractableObject boisson)
+    {
+        if (currentObject == boisson || boissonsEnAttente.Contains(boisson))
+            return;
+
+        if (boisson.IsGrabbed)
+            boisson.interactionManager.CancelInteractableSelection((IXRSelectInteractable)boisson);
+        boisson.ReleaseSlot();
+        if (TryPlaceObject(boisson, true))
+            return;
+
+        boissonsEnAttente.Enqueue(boisson);
+        boisson.gameObject.SetActive(false);
+    }
+
+    private void LateUpdate()
+    {
+        if (HasObject || boissonsEnAttente.Count == 0)
+            return;
+
+        var boisson = boissonsEnAttente.Dequeue();
+        if (!boisson)
+            return;
+        boisson.gameObject.SetActive(true);
+        TryPlaceObject(boisson, true);
+    }
+
     public bool TryRecoverObject(InteractableObject obj)
     {
         Debug.Log("[Slot Recovery] Tentative dans : " + name);
@@ -121,7 +156,7 @@ public class Slot : MonoBehaviour
 
         if (currentObject != null)
         {
-            Debug.Log("[Slot Recovery] Slot occupÈ !");
+            Debug.Log("[Slot Recovery] Slot occup√© !");
             return false;
         }
 
@@ -139,22 +174,22 @@ public class Slot : MonoBehaviour
 
         if (obj.IsSnapped)
         {
-            Debug.Log("[Slot Recovery] Objet dÈj‡ snapped !");
+            Debug.Log("[Slot Recovery] Objet d√©j√† snapped !");
             return false;
         }
 
         obj.SnapToSlot(snapPoint, this, slotType);
 
-        // VÈrifie que le snapping a rÈellement eu lieu
+        // V√©rifie que le snapping a r√©ellement eu lieu
         if (!obj.IsSnapped)
         {
-            Debug.LogWarning("[Slot Recovery] Snap ÈchouÈ !");
+            Debug.LogWarning("[Slot Recovery] Snap √©chou√© !");
             return false;
         }
 
         currentObject = obj;
 
-        Debug.Log("[Slot Recovery] Objet rÈcupÈrÈ dans " + name);
+        Debug.Log("[Slot Recovery] Objet r√©cup√©r√© dans " + name);
 
         return true;
     }
@@ -183,7 +218,7 @@ public class Slot : MonoBehaviour
         }
 
         InteractableObject deliveredObject = currentObject;//ref boisson 
-        // Les tasses de l'armoire sont rÈutilisables aprËs la livraison.
+        // Les tasses de l'armoire sont r√©utilisables apr√®s la livraison.
         var rangement = deliveredObject.GetComponent<RetourOrigine>();
         bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID,
             rangement ? null : deliveredObject.gameObject);
@@ -194,7 +229,7 @@ public class Slot : MonoBehaviour
             return false;
         }
 
-        Debug.Log("drink consommÈe : " + deliveredObject.itemID);
+        Debug.Log("drink consomm√©e : " + deliveredObject.itemID);
 
         if (rangement) rangement.Replacer();
         else ClearSlot(deliveredObject);
@@ -228,7 +263,7 @@ public class Slot : MonoBehaviour
             currentObject = null;
 
             // Si ce slot est un slot recovery,
-            // on retente de rÈcupÈrer les objets au sol.
+            // on retente de r√©cup√©rer les objets au sol.
             if (disableAutomaticPlacement)
             {
                 SlotRecoveryManager manager = FindFirstObjectByType<SlotRecoveryManager>();

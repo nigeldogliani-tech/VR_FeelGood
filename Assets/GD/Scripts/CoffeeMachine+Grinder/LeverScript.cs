@@ -51,10 +51,15 @@ public class LeverScript : MonoBehaviour
 
         float angle = Mathf.Abs(leverJoint.angle);
 
-        // LEVER PULLED
-        if (angle >= activationAngle && !activated)
+        // À la butée, PhysX peut s'arrêter à quelques dixièmes de degré de la valeur nominale.
+        float seuil = leverJoint.useLimits && activationAngle >= leverJoint.limits.max
+            ? activationAngle - 0.5f
+            : activationAngle;
+        if (angle >= seuil && !activated)
         {
             activated = true;
+            if (!MakeCoffee.TryStartCoffeeFromLever())
+                return;
 
             if (interactor != null)
             {
@@ -69,9 +74,8 @@ public class LeverScript : MonoBehaviour
                 leverAudioSource.PlayOneShot(leverSound);
             }
 
-            MakeCoffee.StartCoffeeFromLever();
         }
-        // R�arme le levier d�s qu'il revient sous la zone de d�clenchement.
+        // Réarme le levier dès qu'il revient sous la zone de déclenchement.
         if (angle <= Mathf.Max(0f, activationAngle - 8f) && activated)
         {
             activated = false;

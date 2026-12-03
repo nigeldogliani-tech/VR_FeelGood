@@ -1798,6 +1798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectRecoveryZone
   recoveryManager: {fileID: 1624324741}
+  slotCafe: {fileID: 7722568454709119425}
 --- !u!1 &1341062496
 GameObject:
   m_ObjectHideFlags: 0
@@ -4139,6 +4140,10 @@ PrefabInstance:
       propertyPath: rbFilter
       value: 
       objectReference: {fileID: 1142475235}
+    - target: {fileID: 7117078055907689048, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: activationAngle
+      value: 90
+      objectReference: {fileID: 0}
     - target: {fileID: 7661037153640794157, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_Limits.max
       value: 90
@@ -4194,6 +4199,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1253264212543661522, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
   m_PrefabInstance: {fileID: 7722568454709119423}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7722568454709119425 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7712768678894833388, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+  m_PrefabInstance: {fileID: 7722568454709119423}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9648b6497d466b3478bbba370e0f78f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slot
 --- !u!114 &7722568454709119428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4208,6 +4224,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FilterSocketDetection
   socket: {fileID: 1249476449}
   makeCoffee: {fileID: 190731563}
+  manche: {fileID: 8043444205283517973}
 --- !u!1001 &8043444205283517972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4284,6 +4301,10 @@ PrefabInstance:
       propertyPath: MakeCoffee
       value: 
       objectReference: {fileID: 190731563}
+    - target: {fileID: 6889329739322721595, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+      propertyPath: m_AttachEaseInTime
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

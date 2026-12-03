@@ -172,10 +172,10 @@ public class CupTexturePainter : MonoBehaviour
 
         Vector2 scale = material.GetTextureScale(map);
         Vector2 offset = material.GetTextureOffset(map);
-        Vector2Int end = ToPixel(texture, Vector2.Scale(current.UV, scale) + offset);
+        Vector2 end = ToPixel(texture, Vector2.Scale(current.UV, scale) + offset);
         if (previous.HasValue && previous.Value.MaterialIndex == slot)
         {
-            Vector2Int start = ToPixel(texture, Vector2.Scale(previous.Value.UV, scale) + offset);
+            Vector2 start = ToPixel(texture, Vector2.Scale(previous.Value.UV, scale) + offset);
             if (start == end)
                 return;
 
@@ -185,7 +185,7 @@ public class CupTexturePainter : MonoBehaviour
             {
                 int steps = Mathf.CeilToInt(distance / Mathf.Max(1f, brushSize * 0.5f));
                 for (int i = 0; i < steps; i++)
-                    Stamp(texture, Vector2Int.RoundToInt(Vector2.Lerp(start, end, (float)i / steps)), ink ?? brushColor);
+                    Stamp(texture, Vector2.Lerp(start, end, (float)i / steps), ink ?? brushColor);
             }
         }
 
@@ -251,11 +251,11 @@ public class CupTexturePainter : MonoBehaviour
         return texture;
     }
 
-    private static Vector2Int ToPixel(Texture2D texture, Vector2 uv)
+    private static Vector2 ToPixel(Texture2D texture, Vector2 uv)
     {
-        return new Vector2Int(
-            Mathf.RoundToInt(WrapUV(uv.x, texture.wrapModeU) * (texture.width - 1)),
-            Mathf.RoundToInt(WrapUV(uv.y, texture.wrapModeV) * (texture.height - 1)));
+        return new Vector2(
+            WrapUV(uv.x, texture.wrapModeU) * (texture.width - 1),
+            WrapUV(uv.y, texture.wrapModeV) * (texture.height - 1));
     }
 
     private static float WrapUV(float value, TextureWrapMode wrap)
@@ -269,21 +269,25 @@ public class CupTexturePainter : MonoBehaviour
         }
     }
 
-    private void Stamp(Texture2D texture, Vector2Int center, Color color)
+    // La couverture partielle des pixels adoucit le bord du trait et préserve le geste sous-pixel.
+    private void Stamp(Texture2D texture, Vector2 center, Color color)
     {
         int radius = Mathf.Max(1, brushSize);
-        int minX = Mathf.Max(0, center.x - radius);
-        int maxX = Mathf.Min(texture.width - 1, center.x + radius);
-        int minY = Mathf.Max(0, center.y - radius);
-        int maxY = Mathf.Min(texture.height - 1, center.y + radius);
+        int minX = Mathf.Max(0, Mathf.FloorToInt(center.x - radius - .5f));
+        int maxX = Mathf.Min(texture.width - 1, Mathf.CeilToInt(center.x + radius + .5f));
+        int minY = Mathf.Max(0, Mathf.FloorToInt(center.y - radius - .5f));
+        int maxY = Mathf.Min(texture.height - 1, Mathf.CeilToInt(center.y + radius + .5f));
         for (int y = minY; y <= maxY; y++)
         {
             for (int x = minX; x <= maxX; x++)
             {
-                int dx = x - center.x;
-                int dy = y - center.y;
-                if (dx * dx + dy * dy <= radius * radius)
+                float dx = x - center.x;
+                float dy = y - center.y;
+                float couverture = Mathf.Clamp01(radius + .5f - Mathf.Sqrt(dx * dx + dy * dy));
+                if (couverture >= 1f)
                     texture.SetPixel(x, y, color);
+                else if (couverture > 0f)
+                    texture.SetPixel(x, y, Color.Lerp(texture.GetPixel(x, y), color, couverture));
             }
         }
     }

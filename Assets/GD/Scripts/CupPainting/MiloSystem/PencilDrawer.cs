@@ -21,7 +21,7 @@ public class PencilDrawer : MonoBehaviour
 
         laser.positionCount = 2;
         laser.useWorldSpace = true;
-        laser.startWidth = laser.endWidth = 0.003f;
+        laser.startWidth = laser.endWidth = 0.0012f;
     }
 
     private void LateUpdate()
@@ -119,7 +119,10 @@ public class PencilDrawer : MonoBehaviour
         {
             Vector3 start = surface.TransformPoint(previousLocalOrigin);
             Vector3 startDirection = surface.TransformDirection(previousLocalDirection);
-            int steps = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(start, ray.origin) / 0.001f), 1, 64);
+            // Le point visé peut se déplacer même si la pointe reste au même endroit.
+            float translation = Vector3.Distance(start, ray.origin);
+            float rotation = Vector3.Angle(startDirection, ray.direction) * Mathf.Deg2Rad * drawingDistance;
+            int steps = Mathf.Clamp(Mathf.CeilToInt((translation + rotation) / 0.0007f), 1, 64);
             last = previousContact;
             for (int i = 1; i < steps; i++)
             {
