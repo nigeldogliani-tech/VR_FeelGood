@@ -19,6 +19,7 @@ public class CustomerManager : MonoBehaviour
 
 
     private List<Customer> activeCustomers = new List<Customer>();
+    public ArmoireTasses armoire;
     private int totalCustomersToday;
     private int spawnedCustomers;
     private int nextOrderID = 1;
@@ -60,6 +61,8 @@ public class CustomerManager : MonoBehaviour
         dayActive = true;
 
         totalCustomersToday = Random.Range(minCustomers,maxCustomers + 1);
+        // Le stock reprend le tirage du jour.
+        if (armoire) armoire.Remplir(totalCustomersToday);
         spawnedCustomers = 0;
         drinkSelector.ResetSelector();
         Debug.Log("Nb clients 2day : " + totalCustomersToday);

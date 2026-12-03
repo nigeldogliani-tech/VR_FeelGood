@@ -9,6 +9,25 @@ public class CupState : MonoBehaviour
     [SerializeField] private Transform liquidVisual;
     [SerializeField] private float maxFillHeight = 0.1f;
 
+    public GameObject vapeur;
+    private GameObject vapeurVisible;
+
+    // Place le modele Blender sur le liquide et le fait suivre par la tasse.
+    public void MontrerVapeur()
+    {
+        if (!vapeur || !liquidVisual || vapeurVisible) return;
+        var surface = liquidVisual.GetComponent<Renderer>().bounds;
+        var point = surface.center + transform.up * surface.extents.y;
+        vapeurVisible = Instantiate(vapeur, point, transform.rotation);
+        vapeurVisible.transform.SetParent(transform, true);
+    }
+    // Une légère oscillation donne du mouvement aux filets de vapeur Blender.
+    private void LateUpdate()
+    {
+        if (vapeurVisible)
+            vapeurVisible.transform.localRotation = Quaternion.Euler(0f, 0f, 6f * Mathf.Sin(Time.time * 2f));
+    }
+
     private Vector3 initialScale;
     private Vector3 initialPosition;
 
@@ -38,6 +57,7 @@ public class CupState : MonoBehaviour
     public void ResetCup()
     {
         cupIsEmpty = true;
+        if (vapeurVisible) Destroy(vapeurVisible);
         SetFillAmount(0f);
     }
 }

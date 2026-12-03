@@ -238,7 +238,9 @@ public class MakeCoffee : MonoBehaviour
 
         if (isPouring)
         {
+            // Le cycle termine declenche la vapeur.
             cupState.SetFillAmount(1f);
+            cupState.MontrerVapeur();
 
             cupState.cupIsEmpty = false;
             cupIsEmpty = false;

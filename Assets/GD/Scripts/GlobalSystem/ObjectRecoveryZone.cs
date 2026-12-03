@@ -9,6 +9,9 @@ public class ObjectRecoveryZone : MonoBehaviour
     {
         Debug.Log("[RecoveryZone] Collider détecté : " + other.name);
 
+        // Les objets ranges retrouvent leur propre emplacement.
+        var origine = other.GetComponentInParent<RetourOrigine>();
+        if (origine) { origine.Replacer(); return; }
         InteractableObject obj = other.GetComponentInParent<InteractableObject>();
 
         if (obj == null)
