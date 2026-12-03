@@ -10,12 +10,16 @@ public class CoffeeGroundTransfer : MonoBehaviour
     [Header("Gestion du café")]
     [SerializeField] private MakeCoffee makeCoffee;
 
+    [Header("Son du transfert")]
+    [SerializeField] private AudioSource transferSound;
+
+    private bool soundPlayed = false;
+
     private void OnTriggerStay(Collider other)
     {
         if (socle == null || filter == null || makeCoffee == null)
             return;
 
-        // Vérifie que le filtre est bien l'objet qui touche la zone.
         XRGrabInteractable touchedFilter =
             other.GetComponentInParent<XRGrabInteractable>();
 
@@ -26,24 +30,17 @@ public class CoffeeGroundTransfer : MonoBehaviour
         if (!socle.IsGrabbed || !filter.isSelected)
             return;
 
-        // Vérifie les états avant de tenter le transfert.
+        // Le socle doit contenir du marc.
         if (makeCoffee.drawerIsEmpty)
-        {
-            Debug.Log("[Transfer] Le socle est vide.");
             return;
-        }
 
+        // Le filtre doit être vide.
         if (!makeCoffee.isEmpty)
-        {
-            Debug.Log("[Transfer] Le filtre contient déjà du marc.");
             return;
-        }
 
+        // Le socle ne doit pas être dans la machine.
         if (makeCoffee.drawerIsInPlace)
-        {
-            Debug.Log("[Transfer] Le socle est encore dans la machine.");
             return;
-        }
 
         // Transfert du marc.
         bool success = makeCoffee.TryTransferCoffeeToFilter(
@@ -53,6 +50,13 @@ public class CoffeeGroundTransfer : MonoBehaviour
 
         if (success)
         {
+            // Jouer le son une seule fois.
+            if (!soundPlayed && transferSound != null)
+            {
+                transferSound.Play();
+                soundPlayed = true;
+            }
+
             Debug.Log("[Transfer] MARC TRANSFÉRÉ AVEC SUCCÈS !");
         }
     }
