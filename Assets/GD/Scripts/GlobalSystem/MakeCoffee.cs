@@ -6,6 +6,8 @@ public class MakeCoffee : MonoBehaviour
     public bool isInPlaced = false;
     public bool cupIsPlaced = false;
     public bool isTamped = false;
+    // Le disque de mouture suit le contenu du filtre pendant le service.
+    public GameObject mouture;
     public bool cupIsEmpty = true;
     public bool isEmpty = true;
     public bool drawerIsEmpty = true;
@@ -68,6 +70,7 @@ public class MakeCoffee : MonoBehaviour
 
         // Transfert du marc.
         isEmpty = false;
+        if (mouture) mouture.SetActive(true);
         drawerIsEmpty = true;
 
         Debug.Log("[Coffee] Transfert du marc réussi !");
@@ -136,6 +139,7 @@ public class MakeCoffee : MonoBehaviour
         if (drawerIsInPlace == false && drawerIsEmpty == false)
         {
             isEmpty = false;
+        if (mouture) mouture.SetActive(true);
         }
     }
 
@@ -193,6 +197,7 @@ public class MakeCoffee : MonoBehaviour
         isPouring = true;
         isTamped = false;
         isEmpty = true;
+        if (mouture) mouture.SetActive(false);
 
         CoffeeMachineSounds.PlaySoundMachine();
 

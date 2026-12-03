@@ -349,7 +349,7 @@ MonoBehaviour:
   filledWithMilk: 0
   liquidVisual: {fileID: 1322120801354378974}
   maxFillHeight: 2.835
-  vapeur: {fileID: 919132149155446097, guid: 5bdbf8c66993838469ca20aba392691d, type: 3}
+  vapeur: {fileID: 1273915125232972, guid: 73767e07adddc394d82b994801f89bbb, type: 3}
 --- !u!82 &3705479440112365868
 AudioSource:
   m_ObjectHideFlags: 0

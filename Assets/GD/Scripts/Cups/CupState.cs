@@ -12,22 +12,24 @@ public class CupState : MonoBehaviour
     public GameObject vapeur;
     private GameObject vapeurVisible;
 
-    // Place le modele Blender sur le liquide et le fait suivre par la tasse.
+    // Le diamètre du liquide règle la largeur du panache du prefab SmokeEffect.
     public void MontrerVapeur()
     {
         if (!vapeur || !liquidVisual || vapeurVisible) return;
-        var surface = liquidVisual.GetComponent<Renderer>().bounds;
-        var point = surface.center + transform.up * surface.extents.y;
-        vapeurVisible = Instantiate(vapeur, point, transform.rotation);
+        var surface = liquidVisual.GetComponent<Renderer>();
+        var forme = surface.localBounds;
+        var point = liquidVisual.TransformPoint(forme.center + Vector3.up * forme.extents.y);
+        float diametre = liquidVisual.TransformVector(Vector3.right * forme.size.x).magnitude;
+        vapeurVisible = Instantiate(vapeur, point, Quaternion.LookRotation(liquidVisual.up, liquidVisual.forward));
+        vapeurVisible.transform.localScale = Vector3.one * (diametre * .10f);
         vapeurVisible.transform.SetParent(transform, true);
+        var fumee = vapeurVisible.GetComponent<ParticleSystem>();
+        var principal = fumee.main;
+        principal.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        principal.startColor = new Color(.95f, .95f, .95f, .42f);
+        var emission = fumee.emission;
+        emission.rateOverTime = 9f;
     }
-    // Une légère oscillation donne du mouvement aux filets de vapeur Blender.
-    private void LateUpdate()
-    {
-        if (vapeurVisible)
-            vapeurVisible.transform.localRotation = Quaternion.Euler(0f, 0f, 6f * Mathf.Sin(Time.time * 2f));
-    }
-
     private Vector3 initialScale;
     private Vector3 initialPosition;
 

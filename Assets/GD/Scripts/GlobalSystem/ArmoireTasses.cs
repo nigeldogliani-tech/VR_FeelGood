@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -15,19 +16,13 @@ public class ArmoireTasses : MonoBehaviour
         {
             float x = ((i % colonnes + .5f) / colonnes - .5f) * .60f;
             var place = transform.TransformPoint(new Vector3(x, i < colonnes ? .021f : .251f, 0));
-            var objet = Instantiate(tasse, place, transform.rotation);
-            Physics.SyncTransforms();
-            // Le centre du collider peut être décalé par rapport au pivot du prefab.
-            Bounds empreinte = default;
-            bool premier = true;
-            foreach (var c in objet.GetComponentsInChildren<Collider>())
-            {
-                if (c.isTrigger || !c.enabled) continue;
-                if (premier) empreinte = c.bounds;
-                else empreinte.Encapsulate(c.bounds);
-                premier = false;
-            }
-            if (!premier) objet.transform.position += place - new Vector3(empreinte.center.x, empreinte.min.y, empreinte.center.z);
+            var objet = Instantiate(tasse, place, Quaternion.LookRotation(Vector3.ProjectOnPlane(transform.forward, Vector3.up), Vector3.up));
+            // Le rendu donne le vrai fond de la tasse. Les colliders du liquide dépassent sous le modèle.
+            var corps = objet.GetComponent<Rigidbody>();
+            corps.isKinematic = true; // La prise XR réactive la physique dès la première saisie.
+            var forme = objet.GetComponentsInChildren<MeshRenderer>()
+                .Where(r => r.enabled).Select(r => r.bounds).Aggregate((a,b) => { a.Encapsulate(b); return a; });
+            objet.transform.position += place - new Vector3(forme.center.x, forme.min.y, forme.center.z);
             objet.AddComponent<RetourOrigine>();
             stock.Add(objet);
         }
