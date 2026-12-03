@@ -478,7 +478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1677445701221096019, guid: 10c6ac55ff1828a48b03fcf1e30f84c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.7719
+      value: -2.85
       objectReference: {fileID: 0}
     - target: {fileID: 1677445701221096019, guid: 10c6ac55ff1828a48b03fcf1e30f84c0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -807,7 +807,7 @@ Transform:
   m_GameObject: {fileID: 147745225}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.472, y: 0.381, z: -6.28}
+  m_LocalPosition: {x: -1.472, y: 0.381, z: -3.6364923}
   m_LocalScale: {x: 0.054244, y: 0.054244, z: 0.054244}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1491,6 +1491,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Interaction Simulator
       objectReference: {fileID: 0}
+    - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.24044
@@ -1722,7 +1726,7 @@ Transform:
   m_GameObject: {fileID: 594970008}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.296, y: 0.73362, z: -6.723}
+  m_LocalPosition: {x: 0.296, y: 0.73362, z: -4.24}
   m_LocalScale: {x: 0.059868675, y: 0.14489202, z: 0.059868675}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8899,7 +8903,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1677445701221096019, guid: 372cb5c5d4cec1a4280385bf04543ecf, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.753508
+      value: -4.11
       objectReference: {fileID: 0}
     - target: {fileID: 1677445701221096019, guid: 372cb5c5d4cec1a4280385bf04543ecf, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9476,7 +9480,7 @@ Transform:
   m_GameObject: {fileID: 1827906780}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.96, y: 0.61, z: -6.43}
+  m_LocalPosition: {x: 0.51, y: 0.61, z: -3.58}
   m_LocalScale: {x: 0.59341, y: 0.59341, z: 0.59341}
   m_ConstrainProportionsScale: 0
   m_Children:
