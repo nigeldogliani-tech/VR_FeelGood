@@ -4128,9 +4128,17 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 2594697427085485422, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3228837761078204405, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_Name
       value: macineCoffee
+      objectReference: {fileID: 0}
+    - target: {fileID: 5405409767000823564, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_TrackPosition
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6128730916357653447, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: rbCup

@@ -22,10 +22,12 @@ public class LeverScript : MonoBehaviour
     private XRBaseInputInteractor interactor;
 
     private XRGrabInteractable grabInteractable;
+    private LeverVRController controleur;
 
     void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
+        controleur = GetComponent<LeverVRController>();
 
         if (grabInteractable != null)
         {
@@ -49,13 +51,14 @@ public class LeverScript : MonoBehaviour
         if (leverJoint == null || MakeCoffee == null)
             return;
 
-        float angle = Mathf.Abs(leverJoint.angle);
+        bool piloteParLaMain = controleur && controleur.isActiveAndEnabled;
+        float? angleMain = piloteParLaMain ? controleur.AngleDemande : null;
+        float angle = Mathf.Abs(angleMain ?? leverJoint.angle);
 
-        // À la butée, PhysX peut s'arrêter à quelques dixièmes de degré de la valeur nominale.
-        float seuil = leverJoint.useLimits && activationAngle >= leverJoint.limits.max
-            ? activationAngle - 0.5f
-            : activationAngle;
-        if (angle >= seuil && !activated)
+        // À 90°, on valide la consigne bornée de la main. Le ressort peut retenir le corps
+        // quelques degrés en retrait même quand la main lui demande toute la course.
+        bool aLaButee = angle + .05f >= activationAngle;
+        if (aLaButee && !activated && (!piloteParLaMain || angleMain.HasValue))
         {
             activated = true;
             if (!MakeCoffee.TryStartCoffeeFromLever())

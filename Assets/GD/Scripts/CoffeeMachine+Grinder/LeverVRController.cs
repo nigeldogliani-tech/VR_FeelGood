@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+// Convertit la traction de la main en un angle limité par la charnière.
 public class LeverVRController : MonoBehaviour
 {
 
@@ -15,9 +16,14 @@ public class LeverVRController : MonoBehaviour
 
     private IXRSelectInteractor interactor;
 
+    public float? AngleDemande { get; private set; }
+
     private Vector3 initialGrabDirection;
     private Quaternion initialLeverRotation;
+    private Quaternion rotationRepos;
     private float initialHingeAngle;
+    private Vector3 axe;
+    private Vector3 pivot;
 
     void Awake()
     {
@@ -30,6 +36,7 @@ public class LeverVRController : MonoBehaviour
         if (rb == null)
             rb = GetComponent<Rigidbody>();
 
+        rotationRepos = transform.rotation;
         grab.selectEntered.AddListener(OnGrab);
         grab.selectExited.AddListener(OnRelease);
     }
@@ -39,29 +46,17 @@ public class LeverVRController : MonoBehaviour
         interactor = args.interactorObject;
 
         Transform hand = interactor.GetAttachTransform(grab);
-        initialHingeAngle = hinge.angle;
-
-        Vector3 axis = transform.TransformDirection(hinge.axis).normalized;
-        Vector3 pivot = transform.TransformPoint(hinge.anchor);
-
-        // Ligne de la tige
-        Vector3 rod = rodEnd.position - rodStart.position;
-
-        // Point le plus proche sur la ligne
-        float t = Vector3.Dot(hand.position - rodStart.position, rod)
-                  / rod.sqrMagnitude;
-
-        t = Mathf.Clamp01(t);
-
-        Vector3 closestPoint = rodStart.position + t * rod;
-
-        // Direction du point de grab depuis le pivot
-        initialGrabDirection = Vector3.ProjectOnPlane(
-        hand.position - pivot, axis
-        ).normalized;
+        // Le repère de la charnière reste fixe pendant la traction, même si le solveur corrige le corps.
+        axe = transform.TransformDirection(hinge.axis).normalized;
+        pivot = hinge.connectedBody
+            ? hinge.connectedBody.transform.TransformPoint(hinge.connectedAnchor)
+            : hinge.connectedAnchor;
+        initialGrabDirection = Vector3.ProjectOnPlane(hand.position - pivot, axe).normalized;
 
         initialLeverRotation = rb.rotation;
-        initialHingeAngle = hinge.angle;
+        // La rotation réelle au départ reste mesurable même si HingeJoint.angle est indéfini.
+        Vector3 radialLocal = Vector3.Cross(hinge.axis, Mathf.Abs(hinge.axis.y) > .9f ? Vector3.forward : Vector3.up);
+        initialHingeAngle = Vector3.SignedAngle(rotationRepos * radialLocal, initialLeverRotation * radialLocal, axe);
     }
 
     void FixedUpdate()
@@ -71,19 +66,16 @@ public class LeverVRController : MonoBehaviour
 
         Transform hand = interactor.GetAttachTransform(grab);
 
-        Vector3 axis = transform.TransformDirection(hinge.axis).normalized;
-        Vector3 pivot = transform.TransformPoint(hinge.anchor);
-
         // Direction actuelle entre pivot et main
         Vector3 currentDirection = Vector3.ProjectOnPlane(
-            hand.position - pivot, axis
+            hand.position - pivot, axe
         ).normalized;
 
         // Angle parcouru par la main
         float deltaAngle = Vector3.SignedAngle(
             initialGrabDirection,
             currentDirection,
-            axis
+            axe
         );
 
         // Angle désiré
@@ -99,11 +91,12 @@ public class LeverVRController : MonoBehaviour
             );
         }
 
+        AngleDemande = targetAngle;
         float appliedAngle = targetAngle - initialHingeAngle;
 
         // Rotation autour de l'axe du Hinge
         Quaternion targetRotation =
-            Quaternion.AngleAxis(appliedAngle, axis)
+            Quaternion.AngleAxis(appliedAngle, axe)
             * initialLeverRotation;
 
         rb.MoveRotation(targetRotation);
@@ -112,6 +105,7 @@ public class LeverVRController : MonoBehaviour
     void OnRelease(SelectExitEventArgs args)
     {
         interactor = null;
+        AngleDemande = null;
     }
 
     void OnDestroy()
