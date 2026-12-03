@@ -33,6 +33,7 @@ public class CustomerInteraction : MonoBehaviour
 
     private Customer customer;
     private bool drinkReceived;
+    private GameObject boissonServie;
 
     private void Awake()
     {
@@ -48,7 +49,7 @@ public class CustomerInteraction : MonoBehaviour
         }
     }
 
-    public void SetDrinkBubble(string drinkID)//sprite boisson demandée dans la bulle 
+    public void SetDrinkBubble(string drinkID)//sprite boisson demandÃ©e dans la bulle 
     {
         if (drinkIconRenderer == null)
         {
@@ -64,7 +65,7 @@ public class CustomerInteraction : MonoBehaviour
                 return;
             }
         }
-        Debug.LogWarning("Sprite non trouvé pour : " + drinkID);
+        Debug.LogWarning("Sprite non trouvÃ© pour : " + drinkID);
     }
 
     public void ShowWrongDrinkFeedback()
@@ -91,7 +92,7 @@ public class CustomerInteraction : MonoBehaviour
         wrongDrinkCoroutine = null;
     }
 
-    public bool ReceiveDrink(GameObject drinkVisual)//bulle passe verte, boisson ciao +1pt 
+    public bool ReceiveDrink(GameObject drinkVisual) 
     {
         if (drinkReceived)
         {
@@ -103,12 +104,12 @@ public class CustomerInteraction : MonoBehaviour
         {
             bubbleBackgroundRenderer.color = receivedDrinkColor;
         }
-        if (drinkVisual != null) // La boisson livrée disparaît
-        {
-            Destroy(drinkVisual);
-        }
+        // Le client garde la tasse sur le comptoir pendant qu'il boit.
+        boissonServie = drinkVisual;
+        if (boissonServie && boissonServie.TryGetComponent(out InteractableObject tasse))
+            tasse.interactionLayers = 0;
         
-        if (ScoreManager.Instance != null)// Le score augmente à la réception
+        if (ScoreManager.Instance != null)// Le score augmente Ã  la rÃ©ception
         {
             ScoreManager.Instance.AddPoint();
         }
@@ -148,9 +149,26 @@ public class CustomerInteraction : MonoBehaviour
 
         yield return new WaitForSeconds(remainingTime);
 
+        RetirerTasseServie();
         if (customer != null)
         {
             customer.CompleteOrder();
         }
+    }
+
+    // LibÃ¨re le slot mÃªme si le client est retirÃ© avant la fin de son animation.
+    private void RetirerTasseServie()
+    {
+        if (!boissonServie)
+            return;
+        if (boissonServie.TryGetComponent(out InteractableObject tasse))
+            tasse.ReleaseSlot();
+        Destroy(boissonServie);
+        boissonServie = null;
+    }
+
+    private void OnDestroy()
+    {
+        RetirerTasseServie();
     }
 }

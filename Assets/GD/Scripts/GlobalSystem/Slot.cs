@@ -17,6 +17,7 @@ public class Slot : MonoBehaviour
     public Transform snapPoint;
 
     private InteractableObject currentObject;
+    private bool livraisonAcceptee;
     public bool HasObject => currentObject != null;
 
     [Header("Delivery Settings")]
@@ -203,8 +204,8 @@ public class Slot : MonoBehaviour
             return false;
         }
 
-        // y'a une boisson ouuu? 
-        if (currentObject == null)
+        // La même tasse ne peut pas valider une deuxième commande pendant la consommation.
+        if (!currentObject || !currentObject.isFinalDrink || livraisonAcceptee)
         {
             Debug.Log("po de boisson !");
             return false;
@@ -218,10 +219,7 @@ public class Slot : MonoBehaviour
         }
 
         InteractableObject deliveredObject = currentObject;//ref boisson 
-        // Les tasses de l'armoire sont réutilisables après la livraison.
-        var rangement = deliveredObject.GetComponent<RetourOrigine>();
-        bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID,
-            rangement ? null : deliveredObject.gameObject);
+        bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID, deliveredObject.gameObject);
 
         if (!orderValidated)
         {
@@ -229,13 +227,8 @@ public class Slot : MonoBehaviour
             return false;
         }
 
-        Debug.Log("drink consommée : " + deliveredObject.itemID);
-
-        if (rangement) rangement.Replacer();
-        else ClearSlot(deliveredObject);
-        {
-            return true;
-        }
+        livraisonAcceptee = true;
+        return true;
     }
     public void FillCup()
     {
@@ -261,6 +254,7 @@ public class Slot : MonoBehaviour
             }
 
             currentObject = null;
+            livraisonAcceptee = false;
 
             // Si ce slot est un slot recovery,
             // on retente de récupérer les objets au sol.
