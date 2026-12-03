@@ -350,6 +350,7 @@ MonoBehaviour:
   liquidVisual: {fileID: 1322120801354378974}
   maxFillHeight: 2.835
   vapeur: {fileID: 1273915125232972, guid: 73767e07adddc394d82b994801f89bbb, type: 3}
+  steamMaterial: {fileID: 2100000, guid: 6a13e98b006d48d4991fcd229bcac4da, type: 2}
 --- !u!82 &3705479440112365868
 AudioSource:
   m_ObjectHideFlags: 0

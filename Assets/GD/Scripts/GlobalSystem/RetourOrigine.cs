@@ -13,6 +13,11 @@ public class RetourOrigine : MonoBehaviour
         // Libère la prise avant la téléportation pour éviter que la main rappelle l'objet.
         var prise = GetComponent<XRGrabInteractable>();
         if (prise && prise.isSelected) prise.interactionManager.CancelInteractableSelection((IXRSelectInteractable)prise);
+        // Une tasse rangee est videe et stabilisee pour le prochain service.
+        var objet = GetComponent<InteractableObject>();
+        if (objet) objet.ReleaseSlot();
+        var tasse = GetComponent<CupState>();
+        if (tasse) tasse.ResetCup();
         var corps = GetComponent<Rigidbody>();
         if (corps && !corps.isKinematic)
         {
@@ -20,6 +25,11 @@ public class RetourOrigine : MonoBehaviour
             corps.angularVelocity = Vector3.zero;
         }
         transform.SetPositionAndRotation(position, rotation);
-        if (corps) { corps.position = position; corps.rotation = rotation; }
+        if (corps)
+        {
+            corps.position = position;
+            corps.rotation = rotation;
+            if (tasse) corps.isKinematic = true;
+        }
     }
 }

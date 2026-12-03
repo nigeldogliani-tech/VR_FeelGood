@@ -12,10 +12,10 @@ public class CrankResetManager : MonoBehaviour
         if (MakeCoffee == null || crankScript == null)
             return;
 
-        // Un filtre est prêt si placé et vide
-        bool isReady = MakeCoffee.isInPlaced && MakeCoffee.isEmpty;
+        // Le socle vide remis dans le moulin est prêt si placé et vide
+        bool isReady = MakeCoffee.drawerIsInPlace && MakeCoffee.drawerIsEmpty;
 
-        // Détecte le retour à l'état filtre placé et vide
+        // Détecte le retour à l'état socle en place et vide
         if (isReady && !wasReady)
         {
             crankScript.ResetCrank();

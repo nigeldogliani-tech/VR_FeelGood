@@ -71,8 +71,8 @@ public class LeverScript : MonoBehaviour
 
             MakeCoffee.StartCoffeeFromLever();
         }
-        // LEVER RELEASED
-        if (angle < 5f && activated)
+        // Réarme le levier dès qu'il revient sous la zone de déclenchement.
+        if (angle <= Mathf.Max(0f, activationAngle - 8f) && activated)
         {
             activated = false;
         }

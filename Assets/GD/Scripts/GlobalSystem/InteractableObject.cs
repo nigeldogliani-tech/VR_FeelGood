@@ -54,6 +54,16 @@ public class InteractableObject : XRGrabInteractable
     }
 
 
+    // Détache aussi une tasse que la scène range sans passer par une main XR.
+    public void ReleaseSlot()
+    {
+        IsSnapped = false;
+        currentSnapPoint = null;
+        var slot = currentSlot;
+        currentSlot = null;
+        if (slot) slot.ClearSlot(this);
+    }
+
     private void OnReleased()
     {
         if (IsSnapped)

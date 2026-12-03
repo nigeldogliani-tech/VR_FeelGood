@@ -183,7 +183,10 @@ public class Slot : MonoBehaviour
         }
 
         InteractableObject deliveredObject = currentObject;//ref boisson 
-        bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID,deliveredObject.gameObject);//essaye de valider
+        // Les tasses de l'armoire sont réutilisables après la livraison.
+        var rangement = deliveredObject.GetComponent<RetourOrigine>();
+        bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID,
+            rangement ? null : deliveredObject.gameObject);
 
         if (!orderValidated)
         {
@@ -193,7 +196,8 @@ public class Slot : MonoBehaviour
 
         Debug.Log("drink consommée : " + deliveredObject.itemID);
 
-        ClearSlot(deliveredObject);
+        if (rangement) rangement.Replacer();
+        else ClearSlot(deliveredObject);
         {
             return true;
         }

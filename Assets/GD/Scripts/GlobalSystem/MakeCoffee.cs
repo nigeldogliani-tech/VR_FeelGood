@@ -84,6 +84,9 @@ public class MakeCoffee : MonoBehaviour
 
     public void SetCurrentCup(InteractableObject cup)
     {
+        // La perte de la tasse interrompt la coulée et libère la machine.
+        if (isPouring && currentCup != cup)
+            StopCoffeeFromLever();
         currentCup = cup;
     }
 
@@ -101,7 +104,7 @@ public class MakeCoffee : MonoBehaviour
     {
         isInPlaced = true;
         Debug.Log("is place");
-        filterRef.PlaySoundClick();
+        if (filterRef) filterRef.PlaySoundClick();
     }
 
     public void placedDisable()
@@ -139,7 +142,8 @@ public class MakeCoffee : MonoBehaviour
         if (drawerIsInPlace == false && drawerIsEmpty == false)
         {
             isEmpty = false;
-        if (mouture) mouture.SetActive(true);
+            drawerIsEmpty = true;
+            if (mouture) mouture.SetActive(true);
         }
     }
 
@@ -202,6 +206,9 @@ public class MakeCoffee : MonoBehaviour
         CoffeeMachineSounds.PlaySoundMachine();
 
         float cycleDuration = CoffeeMachineSounds.SoundDuration;
+        // Un pitch audio nul ne doit jamais bloquer la machine.
+        if (float.IsInfinity(cycleDuration) || float.IsNaN(cycleDuration) || cycleDuration <= 0f)
+            cycleDuration = 6f;
 
         Debug.Log("[Coffee] Durée : " + cycleDuration);
 
@@ -230,7 +237,7 @@ public class MakeCoffee : MonoBehaviour
     {
         float elapsedTime = 0f;
 
-        while (elapsedTime < cycleDuration && isPouring)
+        while (elapsedTime < cycleDuration && isPouring && cupState)
         {
             elapsedTime += Time.deltaTime;
 
@@ -241,59 +248,58 @@ public class MakeCoffee : MonoBehaviour
             yield return null;
         }
 
-        if (isPouring)
+        // La machine est libérée avant le rendu de la vapeur, même si la tasse a disparu.
+        pouringCoroutine = null;
+        StopCoffeeFromLever();
+        if (!cupState)
+            yield break;
+
+        cupState.SetFillAmount(1f);
+        cupState.cupIsEmpty = false;
+        cupIsEmpty = false;
+        if (currentCup)
         {
-            // Le cycle termine declenche la vapeur.
-            cupState.SetFillAmount(1f);
-            cupState.MontrerVapeur();
-
-            cupState.cupIsEmpty = false;
-            cupIsEmpty = false;
-
-            if (currentCup != null)
-            {
-                currentCup.isFinalDrink = true;
-                currentCup.itemID = "coffee";
-            }
-
-            Debug.Log("[Coffee] Tasse remplie et final drink.");
-
-            StopCoffeeFromLever();
-
-            // 5. DÉVERROUILLAGE À LA FIN DU REMPLISSAGE
-            coffeeIsInPreparation.EndPreparation();
+            currentCup.isFinalDrink = true;
+            currentCup.itemID = "coffee";
         }
+
+        cupState.MontrerVapeur();
     }
 
-
-
+    // Une annulation et une fin normale rendent les mêmes prises XR.
     public void StopCoffeeFromLever()
-{
-    isPouring = false;
-
-    if (currentCoffeeStream != null)
     {
-        CoffeeStreamEffect streamEffect = currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
-
-        if (streamEffect != null)
+        if (pouringCoroutine != null)
         {
-            streamEffect.StopStream();
+            StopCoroutine(pouringCoroutine);
+            pouringCoroutine = null;
+            if (currentCup && currentCup.TryGetComponent(out CupState tasse))
+                tasse.SetFillAmount(0f);
         }
 
-        Destroy(currentCoffeeStream);
-        currentCoffeeStream = null;
+        isPouring = false;
+        if (coffeeIsInPreparation)
+            coffeeIsInPreparation.EndPreparation();
+
+        if (currentCoffeeStream)
+        {
+            var stream = currentCoffeeStream.GetComponent<CoffeeStreamEffect>();
+            if (stream) stream.StopStream();
+            Destroy(currentCoffeeStream);
+            currentCoffeeStream = null;
+        }
     }
 
-    pouringCoroutine = null;
+    private void OnDisable()
+    {
+        StopCoffeeFromLever();
+    }
 
-    Debug.Log("[Coffee] Cycle terminé. Jet supprimé.");
-}
-
-public void Stamped()
+    public void Stamped()
     {
         if (isEmpty == false && isTamped == false)
         {
-            tampSFX.PlaySoundTamp();
+            if (tampSFX) tampSFX.PlaySoundTamp();
             isTamped = true;
             Debug.Log("is Stamped");
         }
