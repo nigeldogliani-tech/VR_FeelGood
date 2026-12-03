@@ -2,37 +2,49 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// Valide la pression sur le marc à partir de la semelle et du centre réel du panier.
+// Le tassage valide le contact entre les volumes de collision existants.
+[RequireComponent(typeof(BoxCollider))]
 public class TamperScript : MonoBehaviour
 {
     [SerializeField] private GameObject tamper;
     [SerializeField] private MakeCoffee MakeCoffee;
-    [SerializeField] private Transform semelle;
-    [SerializeField] private Transform panier;
 
     private XRGrabInteractable priseTamper;
     private XRGrabInteractable priseManche;
-    private float tempsEnAppui;
+    private BoxCollider zoneManche;
+    private BoxCollider[] zonesTamper;
 
     private void Awake()
     {
-        priseTamper = tamper ? tamper.GetComponent<XRGrabInteractable>() : null;
+        if (tamper)
+        {
+            priseTamper = tamper.GetComponent<XRGrabInteractable>();
+            zonesTamper = tamper.GetComponentsInChildren<BoxCollider>();
+        }
         priseManche = GetComponentInParent<XRGrabInteractable>();
+        zoneManche = GetComponent<BoxCollider>();
     }
 
     private void LateUpdate()
     {
-        if (!MakeCoffee || MakeCoffee.isEmpty || MakeCoffee.isTamped || !semelle || !panier
-            || !DeuxMainsOpposees() || !SemelleEnAppui())
-        {
-            tempsEnAppui = 0f;
+        if (!MakeCoffee || MakeCoffee.isEmpty || MakeCoffee.isTamped || !zoneManche.enabled || !DeuxMainsOpposees())
             return;
-        }
 
-        // Un contact bref ou une traversée accidentelle ne tasse pas le marc.
-        tempsEnAppui += Time.deltaTime;
-        if (tempsEnAppui >= .08f)
-            MakeCoffee.Stamped();
+        // Teste les boîtes dans leur orientation réelle, même pendant une saisie cinématique.
+        Transform manche = zoneManche.transform;
+        foreach (var zone in zonesTamper)
+        {
+            if (!zone.enabled || !zone.gameObject.activeInHierarchy)
+                continue;
+
+            Transform outil = zone.transform;
+            if (Physics.ComputePenetration(zoneManche, manche.position, manche.rotation,
+                    zone, outil.position, outil.rotation, out _, out _))
+            {
+                MakeCoffee.Stamped();
+                return;
+            }
+        }
     }
 
     private bool DeuxMainsOpposees()
@@ -40,21 +52,10 @@ public class TamperScript : MonoBehaviour
         if (!priseTamper || !priseManche || !priseTamper.isSelected || !priseManche.isSelected)
             return false;
 
-        // Un socket et deux interacteurs de la même main ne comptent pas comme deux prises.
+        // Un socket ou deux interacteurs de la même main ne comptent pas comme deux prises.
         var mainTamper = priseTamper.interactorsSelecting[0].handedness;
         var mainManche = priseManche.interactorsSelecting[0].handedness;
         return mainTamper != InteractorHandedness.None && mainManche != InteractorHandedness.None
             && mainTamper != mainManche;
-    }
-
-    private bool SemelleEnAppui()
-    {
-        Vector3 decalage = semelle.position - panier.position;
-        float hauteur = Vector3.Dot(decalage, panier.up);
-        Vector3 radial = decalage - panier.up * hauteur;
-
-        // Le bord de la semelle doit rester à l'intérieur du panier, à plat sur le marc.
-        return hauteur >= -.007f && hauteur <= .004f && radial.sqrMagnitude <= .007f * .007f
-            && Vector3.Dot(semelle.up, panier.up) >= .966f;
     }
 }
