@@ -11,14 +11,11 @@ public class FilterSocketDetection : MonoBehaviour, IXRSelectFilter
 
     [SerializeField] private XRGrabInteractable manche;
     public bool canProcess => isActiveAndEnabled;
-
-    // Un panier déjà clipsé reste en place pendant l'extraction, même une fois la mouture consommée.
-    public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
+    public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)// Un panier déjà clipsé reste en place pendant l'extraction, même une fois la mouture consommée.
     {
         if (!manche)
             return true;
-        return ReferenceEquals(interactable, manche)
-            && (socket.IsSelecting(interactable) || (makeCoffee && !makeCoffee.isEmpty && makeCoffee.isTamped));
+        return ReferenceEquals(interactable, manche) && (socket.IsSelecting(interactable) || (makeCoffee && !makeCoffee.isEmpty && makeCoffee.isTamped));
     }
 
     private void Awake()
@@ -33,18 +30,15 @@ public class FilterSocketDetection : MonoBehaviour, IXRSelectFilter
 
     private void OnFilterPlaced(SelectEnterEventArgs args)
     {
-        // Le manche du projet utilise directement XRGrabInteractable.
-        if (manche && !ReferenceEquals(args.interactableObject, manche))
+        if (manche && !ReferenceEquals(args.interactableObject, manche))// Le manche du projet utilise directement XRGrabInteractable.
             return;
 
         makeCoffee.placedEnable();
-        Debug.Log("[Filter] Filtre placé dans la machine !");
     }
 
     private void OnFilterRemoved(SelectExitEventArgs args)
     {
         makeCoffee.placedDisable();
-        Debug.Log("[Filter] Filtre retiré de la machine !");
     }
 
     private void OnDestroy()
