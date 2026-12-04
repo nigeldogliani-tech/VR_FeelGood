@@ -9,6 +9,7 @@ public class OrderButton : MonoBehaviour
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip successSound;
     [SerializeField] private AudioClip errorSound;
+    [SerializeField] private TutorialManager tutorialManager;
 
     private XRGrabInteractable grabInteractable;
 
@@ -52,6 +53,7 @@ public class OrderButton : MonoBehaviour
         if (orderValidated)
         {
             PlaySuccessSound();
+            tutorialManager.CompleteStep(8);
         }
         else
         {

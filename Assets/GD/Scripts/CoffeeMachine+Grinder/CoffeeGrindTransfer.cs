@@ -13,6 +13,7 @@ public class CoffeeGroundTransfer : MonoBehaviour
 
     [Header("Son du transfert")]
     [SerializeField] private AudioSource transferSound;
+    [SerializeField] private TutorialManager tutorialManager;
 
     private void OnTriggerStay(Collider other)
     {
@@ -49,13 +50,14 @@ public class CoffeeGroundTransfer : MonoBehaviour
 
         if (success)
         {
+            tutorialManager.CompleteStep(2);
             // Le transfert vide le socle, ce qui empêche le son de se répéter tant que le contact dure.
             if (transferSound != null)
             {
                 transferSound.Play();
             }
 
-            Debug.Log("[Transfer] Marc transféré avec succès !");
+            Debug.Log("[Transfer] Marc transféré avec succès !", this);
         }
     }
 }

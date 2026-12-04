@@ -28,6 +28,7 @@ public class Slot : MonoBehaviour
 
     [Header("Recovery Settings")]
     [SerializeField] private bool disableAutomaticPlacement = false;
+    [SerializeField] private TutorialManager tutorialManager;
 
 
     private void OnTriggerStay(Collider other)
@@ -85,6 +86,8 @@ public class Slot : MonoBehaviour
         }
 
         obj.SnapToSlot(snapPoint, this, slotType);// Place l'objet selon le type de Slot.
+       
+
 
         if (coffeeIsInPreparation != null)
         {
@@ -162,6 +165,10 @@ public class Slot : MonoBehaviour
 
         obj.SnapToSlot(snapPoint, this, slotType);
 
+        {
+            tutorialManager.CompleteStep(7);
+        }
+
         if (!obj.IsSnapped)// Vérifie que le snapping a réellement eu lieu
         {
             return false;
@@ -177,11 +184,14 @@ public class Slot : MonoBehaviour
         {
             return false;
         }
+       
 
         if (!currentObject || !currentObject.isFinalDrink || livraisonAcceptee)// La même tasse ne peut pas valider une deuxième commande pendant la consommation.
         {
             return false;
         }
+
+       
 
         if (customerManager == null)//est ce que ya un customer manager?
         {
@@ -191,12 +201,15 @@ public class Slot : MonoBehaviour
         InteractableObject deliveredObject = currentObject;//ref boisson 
         bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID, deliveredObject.gameObject);
 
+       
+
         if (!orderValidated)
         {
             return false;
         }
 
         livraisonAcceptee = true;
+        
         return true;
     }
     public void FillCup()

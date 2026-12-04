@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class MakeCoffee : MonoBehaviour
 {
@@ -69,6 +70,9 @@ public class MakeCoffee : MonoBehaviour
         if (isPouring && currentCup != cup)// La perte de la tasse interrompt la coulée et libère la machine.
             StopCoffeeFromLever();
         currentCup = cup;
+
+        if (cup != null)
+            tutorialManager.CompleteStep(5);
     }
 
     public void DrowerIsTake()
@@ -85,6 +89,7 @@ public class MakeCoffee : MonoBehaviour
     {
         isInPlaced = true;
         if (filterRef) filterRef.PlaySoundClick();
+        tutorialManager.CompleteStep(4);
     }
 
     public void placedDisable()
@@ -95,6 +100,8 @@ public class MakeCoffee : MonoBehaviour
     public void startMachine()
     {
         StartCoffeeFromLever();
+
+
     }
     public void startGrind(float turnsRecept)
     {
@@ -114,6 +121,7 @@ public class MakeCoffee : MonoBehaviour
             isEmpty = false;
             drawerIsEmpty = true;
             if (mouture) mouture.SetActive(true);
+            Debug.Log("Complete");
             tutorialManager.CompleteStep(2);
         }
     }
@@ -164,7 +172,9 @@ public class MakeCoffee : MonoBehaviour
         {
             return false;
         }
-        
+
+        tutorialManager.CompleteStep(6);
+
         isPouring = true;// 2. DÉMARRAGE DE LA PRÉPARATION
         isTamped = false;
         isEmpty = true;
@@ -253,6 +263,7 @@ public class MakeCoffee : MonoBehaviour
         {
             if (tampSFX) tampSFX.PlaySoundTamp();
             isTamped = true;
+            tutorialManager.CompleteStep(3);
         }
     }
 }
