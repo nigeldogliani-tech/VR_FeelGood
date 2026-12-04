@@ -41,7 +41,7 @@ public class CrankScript : MonoBehaviour
     {
         if (CrankJoint == null)
         {
-            Debug.LogError("CrankJoint non assigné !");
+            
             return;
         }
 
@@ -54,7 +54,7 @@ public class CrankScript : MonoBehaviour
 
         if (turnAudioSource == null)
         {
-            Debug.LogError("Turn AudioSource non assigné !");
+            
         }
     }
 
@@ -91,7 +91,7 @@ public class CrankScript : MonoBehaviour
             {
                 turns++;
 
-                Debug.Log("Tour détecté : " + turns);
+                
 
                 PlayTurnSound();
 
@@ -104,7 +104,7 @@ public class CrankScript : MonoBehaviour
                     filterFull = true;
                     tutorialManager.CompleteStep(0);
 
-                    Debug.Log("Filtre plein !");
+                    
 
                     if (crankAudioSource != null)
                     {
@@ -198,11 +198,11 @@ public class CrankScript : MonoBehaviour
             turnAudioSource.loop = false;
             turnAudioSource.Play();
 
-            Debug.Log("Son du tour " + turns + " déclenché !");
+            
         }
         else
         {
-            Debug.LogWarning("Son du tour " + turns + " non assigné !");
+            
         }
     }
 
@@ -231,7 +231,7 @@ public class CrankScript : MonoBehaviour
             crankAudioSource.Stop();
         }
 
-        Debug.Log("Manivelle réinitialisée pour un nouveau filtre.");
+        
     }
 
 }
