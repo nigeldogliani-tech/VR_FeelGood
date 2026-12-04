@@ -2,19 +2,6 @@ using UnityEngine;
 
 public class TutorialManager : MonoBehaviour
 {
-    public enum TutorialStep
-    {
-        GrindCoffee,
-        GrabFilter,
-        PutFilterInGrinder,
-        TampCoffee,
-        PutFilterInMachine,
-        PutCupInMachine,
-        ActivateLever,
-        ServeCoffee,
-        RingBell
-    }
-
     [Header("Progression")]
     public int currentStep = 0;
 
@@ -25,10 +12,9 @@ public class TutorialManager : MonoBehaviour
         UpdateTutorial();
     }
 
-    public void CompleteStep(TutorialStep step)
+    public void CompleteStep(int step)
     {
-        // Vérifie que c'est bien l'étape actuelle
-        if ((int)step != currentStep)
+        if (step != currentStep)
             return;
 
         currentStep++;
@@ -38,13 +24,11 @@ public class TutorialManager : MonoBehaviour
 
     private void UpdateTutorial()
     {
-        // Désactive tous les tooltips
         foreach (GameObject tooltip in tooltips)
         {
             tooltip.SetActive(false);
         }
 
-        // Active le tooltip de l'étape actuelle
         if (currentStep < tooltips.Length)
         {
             tooltips[currentStep].SetActive(true);

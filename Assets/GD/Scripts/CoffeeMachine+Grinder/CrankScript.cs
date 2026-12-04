@@ -36,7 +36,7 @@ public class CrankScript : MonoBehaviour
 
     private bool filterFull;
     private bool wasReady;
-
+    [SerializeField] private TutorialManager tutorialManager;
     void Start()
     {
         if (CrankJoint == null)
@@ -102,6 +102,7 @@ public class CrankScript : MonoBehaviour
                 {
                     turns = 3;
                     filterFull = true;
+                    tutorialManager.CompleteStep(0);
 
                     Debug.Log("Filtre plein !");
 
