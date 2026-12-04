@@ -4916,7 +4916,7 @@ PrefabInstance:
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: mouture
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8043444205283517975}
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: tampSFX
       value: 
@@ -5097,6 +5097,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76077f15715094441ae247792fd1eccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RetourOrigine
+--- !u!1 &8043444205283517975 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8512254324027805232, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+  m_PrefabInstance: {fileID: 8043444205283517972}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
