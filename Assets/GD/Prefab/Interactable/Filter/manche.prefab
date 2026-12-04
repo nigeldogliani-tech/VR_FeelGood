@@ -286,6 +286,7 @@ GameObject:
   - component: {fileID: 6889329739322721595}
   - component: {fileID: 4095411216403316347}
   - component: {fileID: 847603884189283107}
+  - component: {fileID: 6716831733570834857}
   m_Layer: 0
   m_Name: manche
   m_TagString: Untagged
@@ -655,6 +656,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FilterClickSFX
   audioSource: {fileID: 4095411216403316347}
+--- !u!114 &6716831733570834857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3503920152664524533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 264d02fa17617384c84ec6609a1e28ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FilterTuto
+  tutorialManager: {fileID: 0}
 --- !u!1 &4039590421860241018
 GameObject:
   m_ObjectHideFlags: 0

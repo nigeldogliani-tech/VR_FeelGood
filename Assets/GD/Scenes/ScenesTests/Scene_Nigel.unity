@@ -5325,6 +5325,10 @@ PrefabInstance:
       propertyPath: MakeCoffee
       value: 
       objectReference: {fileID: 190731563}
+    - target: {fileID: 6716831733570834857, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+      propertyPath: tutorialManager
+      value: 
+      objectReference: {fileID: 1963944910}
     - target: {fileID: 6889329739322721595, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
       propertyPath: m_AttachEaseInTime
       value: 0

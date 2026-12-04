@@ -29,6 +29,8 @@ public class MakeCoffee : MonoBehaviour
     private Coroutine pouringCoroutine;
 
     [SerializeField] private InteractableObject currentCup;
+    [SerializeField] private TutorialManager tutorialManager;
+
     public bool TryTransferCoffeeToFilter(InteractableObject socle,UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable filter)
     {
         if (socle == null || filter == null)
@@ -112,6 +114,7 @@ public class MakeCoffee : MonoBehaviour
             isEmpty = false;
             drawerIsEmpty = true;
             if (mouture) mouture.SetActive(true);
+            tutorialManager.CompleteStep(2);
         }
     }
 
