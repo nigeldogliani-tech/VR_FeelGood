@@ -13,8 +13,7 @@ public class ScoreManager : MonoBehaviour
 
     private void Awake()
     {
-        // Singleton : accès au ScoreManager depuis les autres scripts.
-        if (Instance != null && Instance != this)
+        if (Instance != null && Instance != this)// Singleton : accès au ScoreManager depuis les autres scripts.
         {
             Destroy(gameObject);
             return;
@@ -30,8 +29,6 @@ public class ScoreManager : MonoBehaviour
         score++;
 
         UpdateScoreUI();
-
-        Debug.Log("Score actuel : " + score);
     }
 
     private void UpdateScoreUI()
