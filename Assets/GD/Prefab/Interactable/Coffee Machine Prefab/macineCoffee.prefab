@@ -356,10 +356,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoffeeIsInPreparation
   rbFilter: {fileID: 0}
-  rbCup: {fileID: 0}
   rbLever: {fileID: 7680462470409525517}
   lockLayerName: locker
-  lockDuration: 5
 --- !u!1 &4922114400452498442
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,6 +802,7 @@ MonoBehaviour:
   isInPlaced: 0
   cupIsPlaced: 0
   isTamped: 0
+  mouture: {fileID: 0}
   cupIsEmpty: 1
   isEmpty: 1
   drawerIsEmpty: 1
@@ -894,7 +893,7 @@ Transform:
   m_GameObject: {fileID: 7861097665413568007}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: -0.6, z: 1.8}
+  m_LocalPosition: {x: 0, y: -0.35, z: 1.78}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
