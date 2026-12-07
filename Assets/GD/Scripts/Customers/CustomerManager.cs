@@ -17,6 +17,9 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private DrinkSelector drinkSelector;
     [SerializeField] private SpawnPointManager spawnPointManager;
 
+    [Header("Customer Limit")]
+    [SerializeField] private int maxActiveCustomers = 1;
+
 
     private List<Customer> activeCustomers = new List<Customer>();
     public ArmoireTasses armoire;
@@ -82,16 +85,14 @@ public class CustomerManager : MonoBehaviour
     {
         while (spawnedCustomers < totalCustomersToday && dayActive)
         {
-            if (spawnPointManager.GetFreeSpawnPoint() != -1)
+            if (activeCustomers.Count < maxActiveCustomers && spawnPointManager.GetFreeSpawnPoint() != -1)
             {
                 TrySpawnCustomer();
 
-                // pause avant apparition client 
                 yield return new WaitForSeconds(spawnInterval);
             }
             else
             {
-                // po de Sp libre donc check reguliers au cas ou un client est parti
                 yield return new WaitForSeconds(spawnCheckInterval);
             }
         }

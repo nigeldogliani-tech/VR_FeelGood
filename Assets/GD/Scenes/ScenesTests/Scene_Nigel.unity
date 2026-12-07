@@ -2245,6 +2245,7 @@ MonoBehaviour:
   spawnInterval: 3
   drinkSelector: {fileID: 1209817924}
   spawnPointManager: {fileID: 1209817923}
+  maxActiveCustomers: 1
   armoire: {fileID: 1532391886}
 --- !u!4 &1209817922
 Transform:
@@ -2449,7 +2450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
