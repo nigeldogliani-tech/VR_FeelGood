@@ -1,11 +1,11 @@
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.Events;
 
-public class ButtonSound : MonoBehaviour,
-    IPointerEnterHandler, IPointerClickHandler
+public class ButtonSound : MonoBehaviour, IPointerEnterHandler
 {
     [Header("Audio Settings")]
     public AudioSource audioSource;
@@ -13,6 +13,10 @@ public class ButtonSound : MonoBehaviour,
     [Header("Button Sounds")]
     public AudioClip hoverSound;
     public AudioClip clickSound;
+
+    [Header("Credits Writing Sound")]
+    public CreditsButtonSound creditsSound;
+    public bool playWritingSoundOnClick = false;
 
     [Header("Button Action")]
     public Button button;
@@ -26,23 +30,22 @@ public class ButtonSound : MonoBehaviour,
             button = GetComponent<Button>();
 
         if (button != null)
-        {
-            // On remplace l'action immédiate par notre propre système
-            button.onClick.RemoveAllListeners();
             button.onClick.AddListener(PlayClickSound);
-        }
     }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (audioSource != null && hoverSound != null)
-        {
             audioSource.PlayOneShot(hoverSound);
-        }
     }
+
     public void PlayClickSound()
     {
         if (isPlaying)
             return;
+
+        if (playWritingSoundOnClick && creditsSound != null)
+            creditsSound.PlayWritingSound();
 
         StartCoroutine(PlaySoundThenAction());
     }
@@ -54,17 +57,11 @@ public class ButtonSound : MonoBehaviour,
         if (audioSource != null && clickSound != null)
         {
             audioSource.PlayOneShot(clickSound);
-
             yield return new WaitForSeconds(clickSound.length);
         }
 
-        // Exécuter l'action après le son
         actionAfterSound.Invoke();
 
         isPlaying = false;
-    }
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        // L'action est gérée par Button.onClick
     }
 }

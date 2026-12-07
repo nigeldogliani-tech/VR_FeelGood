@@ -302,6 +302,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 0}
+  playWritingSoundOnClick: 0
   button: {fileID: 30525051}
   actionAfterSound:
     m_PersistentCalls:
@@ -994,6 +996,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 1900713374}
+  playWritingSoundOnClick: 1
   button: {fileID: 422094827}
   actionAfterSound:
     m_PersistentCalls:
@@ -1854,6 +1858,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 0}
+  playWritingSoundOnClick: 0
   button: {fileID: 834480816}
   actionAfterSound:
     m_PersistentCalls:
@@ -1861,6 +1867,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1664698511}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: BackToMainMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1900713374}
+        m_TargetAssemblyTypeName: CreditsButtonSound, Assembly-CSharp
+        m_MethodName: StopWritingSound
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2525,6 +2543,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 0}
+  playWritingSoundOnClick: 0
   button: {fileID: 1119743343}
   actionAfterSound:
     m_PersistentCalls:
@@ -3105,6 +3125,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 0}
+  playWritingSoundOnClick: 0
   button: {fileID: 1446074766}
   actionAfterSound:
     m_PersistentCalls:
@@ -8469,6 +8491,8 @@ MonoBehaviour:
   audioSource: {fileID: 1900713371}
   hoverSound: {fileID: 8300000, guid: eeeda5dce5e1d344f8e2f6195f16cb38, type: 3}
   clickSound: {fileID: 8300000, guid: fd5bc78ec087b92418e0181ca35eca24, type: 3}
+  creditsSound: {fileID: 0}
+  playWritingSoundOnClick: 0
   button: {fileID: 1555190273}
   actionAfterSound:
     m_PersistentCalls:
@@ -9134,6 +9158,7 @@ GameObject:
   - component: {fileID: 1900713372}
   - component: {fileID: 1900713371}
   - component: {fileID: 1900713373}
+  - component: {fileID: 1900713374}
   m_Layer: 0
   m_Name: Audio Manager
   m_TagString: Untagged
@@ -9264,7 +9289,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: c9d58a9e94b794d36acb57823e97051f, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -9350,6 +9375,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1900713374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900713370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd40c6f984c04985b58e82a6ec495f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsButtonSound
+  audioSource: {fileID: 1900713373}
 --- !u!1 &1908790461
 GameObject:
   m_ObjectHideFlags: 0
