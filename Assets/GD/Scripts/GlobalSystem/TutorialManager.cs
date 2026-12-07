@@ -17,7 +17,15 @@ public class TutorialManager : MonoBehaviour
         if (step != currentStep)
             return;
 
-        currentStep++;
+        if (currentStep == 8)
+        {
+            currentStep = 0;
+            Debug.Log("Tutoriel recommencé !");
+        }
+        else
+        {
+            currentStep++;
+        }
 
         UpdateTutorial();
     }
