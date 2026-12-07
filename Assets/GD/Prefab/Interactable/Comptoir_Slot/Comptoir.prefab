@@ -109,6 +109,10 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: af14222f0d6da534185a4da44995744a, type: 2}
     - target: {fileID: 281855664364225751, guid: e7f5345545be8404ba8b2eaf62e29108, type: 3}
       propertyPath: m_Name
       value: Floor

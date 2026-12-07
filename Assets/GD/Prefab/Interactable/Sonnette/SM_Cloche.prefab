@@ -60,6 +60,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5601785192577278373, guid: 82a388d7815bd2041ab5b2dd55e70fc9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6bd8e48cb665d3e4489aea19e101c444, type: 2}
+    - target: {fileID: -2928412419244398593, guid: 82a388d7815bd2041ab5b2dd55e70fc9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0b880ab9c79fb3247a21222b8d495c31, type: 2}
     - target: {fileID: 919132149155446097, guid: 82a388d7815bd2041ab5b2dd55e70fc9, type: 3}
       propertyPath: m_Name
       value: SM_Cloche

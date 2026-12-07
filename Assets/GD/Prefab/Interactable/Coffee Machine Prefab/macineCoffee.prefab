@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -4962522243946027037, guid: 719856808bdd6ad4494cf61c70b411e2, type: 3}
+  - {fileID: 2100000, guid: 2868fed3b39fcba46a7fe9861970633a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -547,6 +547,7 @@ MonoBehaviour:
   customerManager: {fileID: 0}
   coffeeIsInPreparation: {fileID: 6128730916357653447}
   disableAutomaticPlacement: 0
+  tutorialManager: {fileID: 0}
 --- !u!1 &6653384951979546601
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,6 +816,7 @@ MonoBehaviour:
   spoutPoint: {fileID: 0}
   coffeeStreamPrefab: {fileID: 0}
   currentCup: {fileID: 0}
+  tutorialManager: {fileID: 0}
 --- !u!1 &7790603473559165387
 GameObject:
   m_ObjectHideFlags: 0
@@ -1107,7 +1109,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -646563495205490355, guid: 719856808bdd6ad4494cf61c70b411e2, type: 3}
+  - {fileID: 2100000, guid: 3604c0078a0e9c7418f9244bba2a24bf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1189,15 +1191,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2909694647721620898, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.233
+      value: -2.1
       objectReference: {fileID: 0}
     - target: {fileID: 2909694647721620898, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.37261844
+      value: -0.6000006
       objectReference: {fileID: 0}
     - target: {fileID: 2909694647721620898, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.9636012
+      value: -0.6999999
       objectReference: {fileID: 0}
     - target: {fileID: 2909694647721620898, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1227,6 +1229,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 3954104713284050517, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 3878d2bd9014c6e48912ba0635f1db97, type: 2}
     - target: {fileID: 7322231287802293128, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: MakeCoffee
       value: 
@@ -1261,11 +1267,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8023364122739904641, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.02
+      value: 0.02000006
       objectReference: {fileID: 0}
     - target: {fileID: 8023364122739904641, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.95
+      value: 0.18657666
       objectReference: {fileID: 0}
     - target: {fileID: 8023364122739904641, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1306,7 +1312,7 @@ PrefabInstance:
     - target: {fileID: 8650662168541054576, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -646563495205490355, guid: 719856808bdd6ad4494cf61c70b411e2, type: 3}
+      objectReference: {fileID: 2100000, guid: 3878d2bd9014c6e48912ba0635f1db97, type: 2}
     m_RemovedComponents:
     - {fileID: 1179309736169055015, guid: 4ca07789b24d23d45a6e601a1c6cb67a, type: 3}
     m_RemovedGameObjects: []

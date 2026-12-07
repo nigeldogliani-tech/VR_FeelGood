@@ -127,7 +127,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a2e4fb1f4fef215478ae43156bad01d8, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -588,7 +588,7 @@ PrefabInstance:
     - target: {fileID: -6549226297267787746, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 266c988096ac3490f95fd6635c58a53a, type: 2}
+      objectReference: {fileID: 2100000, guid: 764077fca3789b74b9b1e53770cc71d1, type: 2}
     - target: {fileID: 919132149155446097, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: m_Name
       value: SM_Tasse_Classique
@@ -600,7 +600,7 @@ PrefabInstance:
     - target: {fileID: 4453929302678569854, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 266c988096ac3490f95fd6635c58a53a, type: 2}
+      objectReference: {fileID: 2100000, guid: 764077fca3789b74b9b1e53770cc71d1, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -3081655167673175198, guid: d24a17547d252914e9580011c72f2323, type: 3}
