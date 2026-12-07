@@ -11,13 +11,15 @@ public class InteractableObject : XRGrabInteractable
     public bool IsSnapped { get; private set; }
 
     private Rigidbody rb;
+
+    // Références aux deux types de Slots
     private Slot currentSlot;
+    private SlotSecondaire currentSlotSecondaire;
 
     private Transform currentSnapPoint;
 
     private Vector3 localPosition;
     private Quaternion localRotation;
-
 
     protected override void Awake()
     {
@@ -25,43 +27,47 @@ public class InteractableObject : XRGrabInteractable
 
         rb = GetComponent<Rigidbody>();
 
-        // Détect joueur attrappe obj 
         selectEntered.AddListener(_ => OnGrabbed());
-
-        // Détection lorsque le joueur relâche l'objet.
         selectExited.AddListener(_ => OnReleased());
     }
 
-
     private void OnGrabbed()
     {
-        // Si objet dans slot = libère slot.
         if (currentSlot != null)
         {
             currentSlot.ClearSlot(this);
             currentSlot = null;
         }
 
-        IsSnapped = false;
+        if (currentSlotSecondaire != null)
+        {
+            currentSlotSecondaire.ClearSlot(this);
+            currentSlotSecondaire = null;
+        }
 
-        // Arrête le suivi du SnapPoint.
+        IsSnapped = false;
         currentSnapPoint = null;
 
-        // Réactive la physique de l'objet.
         rb.isKinematic = false;
-
         rb.constraints = RigidbodyConstraints.None;
     }
 
-
-    // Détache aussi une tasse que la scène range sans passer par une main XR.
     public void ReleaseSlot()
     {
         IsSnapped = false;
         currentSnapPoint = null;
+
         var slot = currentSlot;
+        var slotSecondaire = currentSlotSecondaire;
+
         currentSlot = null;
-        if (slot) slot.ClearSlot(this);
+        currentSlotSecondaire = null;
+
+        if (slot != null)
+            slot.ClearSlot(this);
+
+        if (slotSecondaire != null)
+            slotSecondaire.ClearSlot(this);
     }
 
     private void OnReleased()
@@ -69,7 +75,6 @@ public class InteractableObject : XRGrabInteractable
         if (IsSnapped)
             return;
 
-        // Active la physique lorsque le joueur lâche l'objet.
         rb.isKinematic = false;
     }
 
@@ -78,85 +83,90 @@ public class InteractableObject : XRGrabInteractable
         if (!IsSnapped || currentSnapPoint == null)
             return;
 
-        // Suit la position sans hériter de la scale.
-        transform.position = currentSnapPoint.position + currentSnapPoint.rotation * localPosition;
+        transform.position = currentSnapPoint.position
+            + currentSnapPoint.rotation * localPosition;
 
-        // Suit la rotation.
         transform.rotation = currentSnapPoint.rotation * localRotation;
     }
 
-
+    // Placement dans un Slot classique
     public void SnapToSlot(Transform snapPoint, Slot slot, SlotType slotType)
     {
-        // Empêche de placer un objet déjà attrapé ou placé.
+        currentSlot = slot;
+        currentSlotSecondaire = null;
+
+        SnapToSlotInternal(snapPoint, slotType == SlotType.FreePlacement);
+    }
+
+    // Placement dans un Slot secondaire
+    public void SnapToSlot(Transform snapPoint, SlotSecondaire slot, SlotSecondaireType slotType)
+    {
+        currentSlotSecondaire = slot;
+        currentSlot = null;
+
+        SnapToSlotInternal(snapPoint, slotType == SlotSecondaireType.FreePlacement);
+    }
+
+    // Fonction commune aux deux types de Slots
+    private void SnapToSlotInternal(Transform snapPoint, bool freePlacement)
+    {
         if (IsGrabbed || IsSnapped)
-        {
             return;
-        }
+
+        if (snapPoint == null || rb == null)
+            return;
 
         IsSnapped = true;
-        currentSlot = slot;
 
-        // Mémorise la position et la rotation avant le placement.
         Vector3 savedPosition = transform.position;
         float savedYRotation = transform.eulerAngles.y;
 
-        // Arrête les mouvements physiques.
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
-
-        // Désactive la simulation physique pendant le placement.
         rb.isKinematic = true;
 
-
-        if (slotType == SlotType.FreePlacement)
+        if (freePlacement)
         {
-            transform.position = new Vector3(savedPosition.x,snapPoint.position.y,savedPosition.z);
+            transform.position = new Vector3(
+                savedPosition.x,
+                snapPoint.position.y,
+                savedPosition.z
+            );
 
-            // Conserve la rotation horizontale du joueur.
-            transform.rotation = Quaternion.Euler(0f, savedYRotation,0f);
+            transform.rotation = Quaternion.Euler(0f, savedYRotation, 0f);
         }
-
-        else if (slotType == SlotType.FixedPlacement)
+        else
         {
-            // Aligne l'objet sur le SnapPoint.
             transform.position = snapPoint.position;
             transform.rotation = Quaternion.Euler(0f, savedYRotation, 0f);
         }
 
-        // Actualise les positions des Colliders.
         Physics.SyncTransforms();
 
-        // Récupère tous les Colliders de l'objet et de ses enfants.
         Collider[] objectColliders = GetComponentsInChildren<Collider>();
 
-        // Recherche le point le plus bas de l'objet.
         float lowestPoint = float.PositiveInfinity;
 
-       foreach (Collider objectCollider in objectColliders)
+        foreach (Collider objectCollider in objectColliders)
         {
-           if (!objectCollider.enabled)
-            {
+            if (!objectCollider.enabled)
                 continue;
-            }
 
-            lowestPoint = Mathf.Min(lowestPoint,objectCollider.bounds.min.y);
+            lowestPoint = Mathf.Min(lowestPoint, objectCollider.bounds.min.y);
         }
 
-        // Si un Collider existe, pose sa base sur la surface.
         if (!float.IsPositiveInfinity(lowestPoint))
         {
             float heightCorrection = snapPoint.position.y - lowestPoint;
-
             transform.position += Vector3.up * heightCorrection;
         }
-        // Enregistre le SnapPoint à suivre.
+
         currentSnapPoint = snapPoint;
 
-        // Mémorise la position relative sans prendre en compte la scale.
-        localPosition = Quaternion.Inverse(snapPoint.rotation) * (transform.position - snapPoint.position);
+        localPosition = Quaternion.Inverse(snapPoint.rotation)
+            * (transform.position - snapPoint.position);
 
-        // Mémorise la rotation relative.
-        localRotation = Quaternion.Inverse(snapPoint.rotation) * transform.rotation;
+        localRotation = Quaternion.Inverse(snapPoint.rotation)
+            * transform.rotation;
     }
 }

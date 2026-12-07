@@ -31,6 +31,7 @@ public class Slot : MonoBehaviour
     [SerializeField] private TutorialManager tutorialManager;
 
 
+
     private void OnTriggerStay(Collider other)
     {
         if (disableAutomaticPlacement)
@@ -86,7 +87,11 @@ public class Slot : MonoBehaviour
         }
 
         obj.SnapToSlot(snapPoint, this, slotType);// Place l'objet selon le type de Slot.
-       
+        if (isDeliverySlot && tutorialManager != null)
+        {
+            tutorialManager.CompleteStep(7);
+        }
+
 
 
         if (coffeeIsInPreparation != null)
@@ -166,7 +171,8 @@ public class Slot : MonoBehaviour
         obj.SnapToSlot(snapPoint, this, slotType);
 
         {
-            tutorialManager.CompleteStep(7);
+            Debug.Log("blilililili");
+           
         }
 
         if (!obj.IsSnapped)// Vérifie que le snapping a réellement eu lieu
