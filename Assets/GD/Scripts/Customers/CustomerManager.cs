@@ -16,6 +16,7 @@ public class CustomerManager : MonoBehaviour
     [Header("Managers")]
     [SerializeField] private DrinkSelector drinkSelector;
     [SerializeField] private SpawnPointManager spawnPointManager;
+    [SerializeField] private CustomerTableSpawnManager tableSpawnManager;
 
     [Header("Customer Limit")]
     [SerializeField] private int maxActiveCustomers = 1;
@@ -40,6 +41,11 @@ public class CustomerManager : MonoBehaviour
         if (spawnPointManager == null)
         {
             Debug.LogError("spawnPointManager po assigné ");
+        }
+
+        if (tableSpawnManager == null)
+        {
+            Debug.LogError("CustomerTableSpawnManager non assigné !");
         }
     }
     public void StartDay()
@@ -190,38 +196,66 @@ public class CustomerManager : MonoBehaviour
     {
         activeCustomers.Remove(customer);
     }
-    public bool TryValidateOrder(string drinkID, GameObject drinkVisual = null)// qui veut quoi ?
+
+    public bool TryValidateOrder(string drinkID, GameObject drinkVisual = null)
     {
-        foreach (Customer customer in activeCustomers)// qui veut la boisson
+        foreach (Customer customer in activeCustomers)
         {
             if (customer == null)
-            {
                 continue;
-            }
 
             if (customer.requestedDrinkID != drinkID)
-            {
                 continue;
-            }
 
-            CustomerInteraction interaction = customer.GetComponent<CustomerInteraction>();
+            CustomerInteraction interaction =
+                customer.GetComponent<CustomerInteraction>();
 
             if (interaction == null)
             {
-                Debug.LogError("pas de custointerac sur client");
+                Debug.LogError("CustomerInteraction manquant !");
                 return false;
             }
 
-            bool received = interaction.ReceiveDrink(drinkVisual);
+            if (tableSpawnManager == null)
+            {
+                Debug.LogError("CustomerTableSpawnManager manquant !");
+                return false;
+            }
+
+            // Réserve une table avant d'accepter la boisson.
+            if (!tableSpawnManager.TryReserveTable(
+                out int tableIndex,
+                out Transform tablePoint))
+            {
+                Debug.LogWarning("Aucune table disponible !");
+                return false;
+            }
+
+            // Transmet les informations au client.
+            bool received = interaction.ReceiveDrink(
+                drinkVisual,
+                tablePoint,
+                tableSpawnManager,
+                tableIndex
+            );
+
             if (!received)
             {
+                // Si la réception échoue, on libère la table.
+                tableSpawnManager.ReleaseTable(tableIndex);
                 return false;
             }
-            Debug.Log("Commande reçut : " + customer.orderID);
-            return true;
 
+            Debug.Log(
+                "Commande reçue : " + customer.orderID +
+                " | Table : " + tableIndex
+            );
+
+            return true;
         }
-        Debug.Log("tié pas invité : " + drinkID);
+
+        Debug.Log("Aucun client ne demande cette boisson : " + drinkID);
+
         return false;
     }
 }

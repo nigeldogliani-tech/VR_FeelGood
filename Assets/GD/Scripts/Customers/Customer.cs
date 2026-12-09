@@ -7,23 +7,45 @@ public class Customer : MonoBehaviour
     public string requestedDrinkID;
 
     private CustomerManager customerManager;
-    private int spawnPointIndex;
-    public void Initialize( string drinkID,string newOrderID, CustomerManager manager,int pointIndex)// clients + demande
+    private int spawnPointIndex = -1;
+
+    public void Initialize(
+        string drinkID,
+        string newOrderID,
+        CustomerManager manager,
+        int pointIndex)
     {
         requestedDrinkID = drinkID;
         orderID = newOrderID;
         customerManager = manager;
         spawnPointIndex = pointIndex;
     }
-    public void CompleteOrder()// plu commande bye bye client
+
+    public void ReleaseWaitingSpawnPoint()
+    {
+        if (spawnPointIndex < 0)
+            return;
+
+        if (customerManager != null)
+        {
+            customerManager.ReleaseSpawnPoint(spawnPointIndex);
+        }
+
+        spawnPointIndex = -1;
+    }
+
+    public void CompleteOrder()
     {
         Debug.Log("Client servi : " + orderID);
-        if(customerManager != null)
+
+        // Sécurité : libère le point initial s'il est encore occupé.
+        ReleaseWaitingSpawnPoint();
+
+        if (customerManager != null)
         {
-            customerManager.RemoveCustomer(this);// retire client liste
-            customerManager.ReleaseSpawnPoint(spawnPointIndex);// libère sp
+            customerManager.RemoveCustomer(this);
         }
-        // client
+
         Destroy(gameObject);
     }
 }
