@@ -13447,6 +13447,7 @@ MonoBehaviour:
   spawnInterval: 3
   drinkSelector: {fileID: 1820604140}
   spawnPointManager: {fileID: 1820604139}
+  tableSpawnManager: {fileID: 0}
   maxActiveCustomers: 1
   armoire: {fileID: 1617298178}
 --- !u!114 &1820604139
@@ -14247,7 +14248,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1644703820982035308, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_EnableFarCasting
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2243020122175513880, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
@@ -14351,7 +14352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2696013438242442359, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3051491437750746931, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_IsActive
@@ -14495,11 +14496,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4934441377213567720, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8629926924687228403, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_EnableFarCasting
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_Name
@@ -17389,6 +17390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: macineCafeeMoulu
       objectReference: {fileID: 0}
+    - target: {fileID: 6879019002214660724, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7109609344063891005, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
       propertyPath: filter
       value: 
@@ -17444,6 +17449,10 @@ PrefabInstance:
     - target: {fileID: 7626022663499044316, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.581
+      objectReference: {fileID: 0}
+    - target: {fileID: 8395223895456307522, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8919886892487424616, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
       propertyPath: filter
