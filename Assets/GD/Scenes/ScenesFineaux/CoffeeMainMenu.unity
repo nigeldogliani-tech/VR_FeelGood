@@ -461,6 +461,14 @@ PrefabInstance:
       propertyPath: actionAfterSound.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: PlayGame
       objectReference: {fileID: 0}
+    - target: {fileID: 5589180622234872803, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
+      propertyPath: m_text
+      value: "3D:\nLuka PICARD : Chef de projet 3D\nMathys DIETZINGER : tech artiste\nAdrien
+        MESTRE : charg\xE9 de direction artistique\nMartin MASSAL\nCl\xE9mence COU\xCBLLE\nYucheng
+        SONG \nLola GUFFROY \nJules DILLMANN\nTom OLIVIER\n\nGame Designer:\nMilo
+        Perisson-Cachal : chef de projet Game Design\nNigel Dogliani\nRapha\xEBlle
+        Gray\nWinston Lemieux"
+      objectReference: {fileID: 0}
     - target: {fileID: 6261788958003758573, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
       propertyPath: creditsSound
       value: 
