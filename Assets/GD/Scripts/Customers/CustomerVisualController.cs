@@ -7,9 +7,12 @@ public class CustomerVisualController : MonoBehaviour
 
     [Header("Animator Settings")]
     [SerializeField] private string idleStateName = "Idle";
-    [SerializeField] private string drinkTriggerName = "PlayDrink";
+    [SerializeField] private string drinkStateName = "Drink";
+    // Bool du CustomerAnimatorController : Idle <-> Drink.
+    [SerializeField] private string drinkingBoolName = "IsDrinking";
 
-    private int drinkTriggerHash;
+    private int drinkingBoolHash;
+    private bool isDrinking;
 
     private void Awake()
     {
@@ -17,12 +20,15 @@ public class CustomerVisualController : MonoBehaviour
             animator = GetComponentInChildren<Animator>();
 
         if (animator == null)
+            animator = GetComponentInParent<Customer>()?.GetComponentInChildren<Animator>();
+
+        if (animator == null)
         {
             Debug.LogError("Animator manquant sur le client !");
             return;
         }
 
-        drinkTriggerHash = Animator.StringToHash(drinkTriggerName);
+        drinkingBoolHash = Animator.StringToHash(drinkingBoolName);
     }
 
     private void Start()
@@ -30,11 +36,30 @@ public class CustomerVisualController : MonoBehaviour
         PlayIdle();
     }
 
+    private void Update()
+    {
+        // Le clip Drink ne boucle pas : on le relance tant que le client consomme.
+        if (!isDrinking || animator == null)
+            return;
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+
+        if (!animator.IsInTransition(0) &&
+            state.IsName(drinkStateName) &&
+            state.normalizedTime >= 1f)
+        {
+            animator.Play(drinkStateName, 0, 0f);
+        }
+    }
+
     public void PlayIdle()
     {
+        isDrinking = false;
+
         if (animator == null)
             return;
 
+        animator.SetBool(drinkingBoolHash, false);
         animator.Play(idleStateName, 0, 0f);
     }
 
@@ -43,20 +68,31 @@ public class CustomerVisualController : MonoBehaviour
         if (tableSpawnPoint == null)
             return;
 
-        transform.SetPositionAndRotation(
+        // Déplace tout le client (racine), pas seulement cet objet enfant.
+        Customer customer = GetComponentInParent<Customer>();
+        Transform root = customer != null ? customer.transform : transform;
+
+        root.SetPositionAndRotation(
             tableSpawnPoint.position,
             tableSpawnPoint.rotation
         );
 
-        PlayDrinkOnce();
+        StartDrinking();
     }
 
-    public void PlayDrinkOnce()
+    public void StartDrinking()
     {
-        if (animator == null)
-            return;
+        isDrinking = true;
 
-        animator.ResetTrigger(drinkTriggerHash);
-        animator.SetTrigger(drinkTriggerHash);
+        if (animator != null)
+            animator.SetBool(drinkingBoolHash, true);
+    }
+
+    public void StopDrinking()
+    {
+        isDrinking = false;
+
+        if (animator != null)
+            animator.SetBool(drinkingBoolHash, false);
     }
 }

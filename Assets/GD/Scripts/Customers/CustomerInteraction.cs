@@ -32,7 +32,7 @@ public class CustomerInteraction : MonoBehaviour
     private void Awake()
     {
         if (consumptionController == null)
-            consumptionController = GetComponent<CustomerConsumptionController>();
+            consumptionController = GetComponentInChildren<CustomerConsumptionController>(true); // il est sur un enfant du prefab
 
         if (bubbleBackgroundRenderer != null)
             originalBubbleColor = bubbleBackgroundRenderer.color;

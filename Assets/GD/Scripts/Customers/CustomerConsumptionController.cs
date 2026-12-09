@@ -26,11 +26,12 @@ public class CustomerConsumptionController : MonoBehaviour
 
     private void Awake()
     {
+        // Ce composant est sur un enfant du prefab : on cherche depuis la racine.
         if (customer == null)
-            customer = GetComponent<Customer>();
+            customer = GetComponentInParent<Customer>();
 
-        if (visualController == null)
-            visualController = GetComponent<CustomerVisualController>();
+        if (visualController == null && customer != null)
+            visualController = customer.GetComponentInChildren<CustomerVisualController>(true);
 
         if (consumptionAudioSource == null)
             consumptionAudioSource = GetComponent<AudioSource>();
@@ -133,6 +134,9 @@ public class CustomerConsumptionController : MonoBehaviour
 
     private void FinishConsumption()
     {
+        if (visualController != null)
+            visualController.StopDrinking();
+
         // Libération et suppression de la tasse.
         if (servedDrink != null)
         {
