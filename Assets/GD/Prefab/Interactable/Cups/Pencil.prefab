@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6699808003942368505}
   - component: {fileID: 6314635439769012057}
   - component: {fileID: 7965788017889792731}
+  - component: {fileID: 3129061807899993463}
   m_Layer: 0
   m_Name: Pencil
   m_TagString: Untagged
@@ -293,6 +294,18 @@ MonoBehaviour:
   drawingDistance: 0.05
   laser: {fileID: 292137155027608773}
   pencilTip: {fileID: 3414631649192793916}
+--- !u!114 &3129061807899993463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1958847963966136983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76077f15715094441ae247792fd1eccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RetourOrigine
 --- !u!1 &3259648670308740928
 GameObject:
   m_ObjectHideFlags: 0

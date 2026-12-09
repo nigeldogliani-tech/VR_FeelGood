@@ -329,8 +329,28 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: cdc31a5d526a2134f8cd21075f2cd9b2, type: 3}
       insertIndex: 0
       addedObject: {fileID: 8716057409381130378}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cdc31a5d526a2134f8cd21075f2cd9b2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3289208816074810343}
   m_SourcePrefab: {fileID: 100100000, guid: cdc31a5d526a2134f8cd21075f2cd9b2, type: 3}
+--- !u!1 &5052533592272323780 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cdc31a5d526a2134f8cd21075f2cd9b2, type: 3}
+  m_PrefabInstance: {fileID: 5395133518585264533}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3289208816074810343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5052533592272323780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76077f15715094441ae247792fd1eccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RetourOrigine
 --- !u!4 &5572610960527367806 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cdc31a5d526a2134f8cd21075f2cd9b2, type: 3}
