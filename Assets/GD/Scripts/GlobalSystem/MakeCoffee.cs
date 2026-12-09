@@ -18,6 +18,7 @@ public class MakeCoffee : MonoBehaviour
     [SerializeField] private CoffeeMachineSFX CoffeeMachineSounds;
     [SerializeField] private CoffeeIsInPreparation coffeeIsInPreparation;
     [SerializeField] private TampSFX tampSFX;
+    [SerializeField] private GameObject coffeeVisuelle;
 
     
     [SerializeField] private Slot slot;//[SerializeField] private CrankScript crankScript;
@@ -110,6 +111,7 @@ public class MakeCoffee : MonoBehaviour
             if (turnsRecept == 3)
             {
                 drawerIsEmpty = false;
+                coffeeVisuelle.gameObject.SetActive(true);
             }
         }
     }
@@ -123,6 +125,7 @@ public class MakeCoffee : MonoBehaviour
             if (mouture) mouture.SetActive(true);
             Debug.Log("Complete");
             tutorialManager.CompleteStep(2);
+            coffeeVisuelle.gameObject.SetActive(false);
         }
     }
 
