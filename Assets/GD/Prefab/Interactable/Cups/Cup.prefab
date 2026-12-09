@@ -588,7 +588,7 @@ PrefabInstance:
     - target: {fileID: -6549226297267787746, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 764077fca3789b74b9b1e53770cc71d1, type: 2}
+      objectReference: {fileID: -6083409467538274037, guid: be0f808ee0e7076498f3c91bd6ee2a95, type: 3}
     - target: {fileID: 919132149155446097, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: m_Name
       value: SM_Tasse_Classique
@@ -600,7 +600,7 @@ PrefabInstance:
     - target: {fileID: 4453929302678569854, guid: d24a17547d252914e9580011c72f2323, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 764077fca3789b74b9b1e53770cc71d1, type: 2}
+      objectReference: {fileID: -6083409467538274037, guid: be0f808ee0e7076498f3c91bd6ee2a95, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -3081655167673175198, guid: d24a17547d252914e9580011c72f2323, type: 3}
