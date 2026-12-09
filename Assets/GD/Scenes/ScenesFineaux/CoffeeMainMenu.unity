@@ -469,6 +469,10 @@ PrefabInstance:
         Perisson-Cachal : chef de projet Game Design\nNigel Dogliani\nRapha\xEBlle
         Gray\nWinston Lemieux"
       objectReference: {fileID: 0}
+    - target: {fileID: 6105806149222223040, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -4.2
+      objectReference: {fileID: 0}
     - target: {fileID: 6261788958003758573, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
       propertyPath: creditsSound
       value: 
@@ -529,6 +533,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7856162295150046470, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 9.599993
+      objectReference: {fileID: 0}
     - target: {fileID: 8509613698757182425, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
       propertyPath: actionAfterSound.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -545,6 +553,10 @@ PrefabInstance:
       propertyPath: actionAfterSound.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
       value: StopWritingSound
       objectReference: {fileID: 0}
+    - target: {fileID: 8762577550962698687, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -18.100002
+      objectReference: {fileID: 0}
     - target: {fileID: 8806919673012908255, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
       propertyPath: actionAfterSound.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -554,7 +566,8 @@ PrefabInstance:
       value: OpenOptions
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5656572146913352504, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
