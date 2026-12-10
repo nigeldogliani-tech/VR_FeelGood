@@ -4,6 +4,9 @@ using System.Collections.Generic;
 
 public class CustomerManager : MonoBehaviour
 {
+    [Header("Son d'arrivée des clients")]
+    [SerializeField] private AudioSource arrivalAudioSource;
+    [SerializeField] private AudioClip arrivalSound;
     [Header("Customer Settings")]
     [SerializeField] private GameObject customerPrefab;
 
@@ -12,6 +15,7 @@ public class CustomerManager : MonoBehaviour
     [SerializeField] private int maxCustomers = 12;
     [SerializeField] private float spawnCheckInterval = 0.25f;
     [SerializeField] private float spawnInterval = 2f;
+    [SerializeField] private float firstCustomerDelay = 5f;
 
     [Header("Managers")]
     [SerializeField] private DrinkSelector drinkSelector;
@@ -87,22 +91,23 @@ public class CustomerManager : MonoBehaviour
 
         Debug.Log("Fin de journée : arrêt des apparitions de clients.");
     }
-    private IEnumerator SpawnCustomersRoutine()//apparitions
+    private IEnumerator SpawnCustomersRoutine()
     {
+        yield return new WaitForSeconds(firstCustomerDelay);// Attend avant de faire arriver le premier client
+
         while (spawnedCustomers < totalCustomersToday && dayActive)
         {
-            if (activeCustomers.Count < maxActiveCustomers && spawnPointManager.GetFreeSpawnPoint() != -1)
+            if (activeCustomers.Count < maxActiveCustomers &&
+                spawnPointManager.GetFreeSpawnPoint() != -1)
             {
                 TrySpawnCustomer();
-
-                yield return new WaitForSeconds(spawnInterval);
+                yield return new WaitForSeconds(spawnInterval);// Attend avant la prochaine apparition
             }
             else
             {
                 yield return new WaitForSeconds(spawnCheckInterval);
             }
         }
-
         Debug.Log("Tous les clients prévus ont été créés.");
     }
 
@@ -156,6 +161,10 @@ public class CustomerManager : MonoBehaviour
         }
 
         GameObject newCustomer = Instantiate(customerPrefab, spawnPoint.position, spawnPoint.rotation);//instance prefab au sp
+        if (arrivalAudioSource != null && arrivalSound != null)
+        {
+            arrivalAudioSource.PlayOneShot(arrivalSound);
+        }
         Customer customer = newCustomer.GetComponent<Customer>();//et ici c'est son script
         if (customer == null)
         {
