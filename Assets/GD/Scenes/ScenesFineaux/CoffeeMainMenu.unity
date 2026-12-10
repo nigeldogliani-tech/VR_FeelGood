@@ -1101,14 +1101,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2594697427085485422, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3228837761078204405, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_Name
       value: macineCoffee
       objectReference: {fileID: 0}
     - target: {fileID: 5405409767000823564, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5405409767000823564, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_TrackPosition
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5962856676965683733, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6128730916357653447, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
@@ -1120,12 +1128,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1448685803}
     - target: {fileID: 7117078055907689048, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7117078055907689048, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: activationAngle
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7239074661118222257, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7661037153640794157, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: m_Limits.max
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7757516933480896121, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8629729139765816845, guid: 988227b2b396f5a41bb2d3714b40ee6e, type: 3}
       propertyPath: mouture
@@ -1365,6 +1385,10 @@ PrefabInstance:
     - target: {fileID: 2851179212976573187, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
       propertyPath: itemID
       value: Sonnette
+      objectReference: {fileID: 0}
+    - target: {fileID: 2851179212976573187, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3320808481690860321, guid: 159f9503cf2f2174987b16d2060c08f6, type: 3}
       propertyPath: deliverySlot
@@ -2335,7 +2359,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 201509928}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 288561642}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 60c0543c6eb739c40975fcfc53d342eb, type: 3}
   m_Name: 
@@ -2890,6 +2914,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6889329739322721595, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6889329739322721595, guid: 1bcf12c37602bf946bebc8f8f7bdfa7e, type: 3}
       propertyPath: m_AttachEaseInTime
       value: 0
       objectReference: {fileID: 0}
@@ -3281,6 +3309,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5535141624621589680, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5656572146913352504, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5803684186592606686, guid: faba8c5ae80a14a5da101cbf701c9afc, type: 3}
@@ -5101,6 +5133,10 @@ PrefabInstance:
     - target: {fileID: 3971638926128588671, guid: d8de78e50fb1a9848ac123060af49ee9, type: 3}
       propertyPath: m_Name
       value: Tamper (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9003645703248327230, guid: d8de78e50fb1a9848ac123060af49ee9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7330,6 +7366,10 @@ PrefabInstance:
       propertyPath: itemID
       value: Pen
       objectReference: {fileID: 0}
+    - target: {fileID: 6314635439769012057, guid: 2326a0e28c81c0c479e6c54ad408b82c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8790,7 +8830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5701360832097293855, guid: 0b49cbe324e1144f9b4946932baed48a, type: 3}
       propertyPath: m_Volume
-      value: 0.5
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9582,7 +9622,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 157258404}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 82942b55f7d0500429e21a5a3c590653, type: 3}
   m_Name: 
@@ -10032,7 +10072,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 329678708}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1448685803}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
@@ -16103,10 +16143,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1601731793587440132, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3809281241384047123, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
       propertyPath: MakeCoffee
       value: 
       objectReference: {fileID: 1628926631}
+    - target: {fileID: 4895818217398080190, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6879019002214660724, guid: fa2d69e6908b8c742a0bb668583b5aa1, type: 3}
       propertyPath: m_Name
       value: macineCafeeMoulu
