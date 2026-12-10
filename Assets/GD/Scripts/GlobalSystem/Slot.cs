@@ -186,38 +186,36 @@ public class Slot : MonoBehaviour
 
     public bool ValidateCurrentOrder()
     {
-        if (!isDeliverySlot)//c'est delivery slot? 
-        {
+        if (!isDeliverySlot)
             return false;
-        }
-       
 
-        if (!currentObject || !currentObject.isFinalDrink || livraisonAcceptee)// La même tasse ne peut pas valider une deuxième commande pendant la consommation.
-        {
+        if (!currentObject || !currentObject.isFinalDrink || livraisonAcceptee)
             return false;
-        }
 
-       
-
-        if (customerManager == null)//est ce que ya un customer manager?
+        if (customerManager == null)
         {
+            Debug.LogError("CustomerManager non assigné !");
             return false;
         }
 
-        InteractableObject deliveredObject = currentObject;//ref boisson 
-        bool orderValidated = customerManager.TryValidateOrder(deliveredObject.itemID, deliveredObject.gameObject);
+        InteractableObject deliveredObject = currentObject;
 
-       
+        livraisonAcceptee = true;
+
+        bool orderValidated = customerManager.TryValidateOrder(
+            deliveredObject.itemID,
+            deliveredObject.gameObject
+        );
 
         if (!orderValidated)
         {
+            livraisonAcceptee = false;
             return false;
         }
 
-        livraisonAcceptee = true;
-        
         return true;
     }
+
     public void RemoveDeliveredCup(InteractableObject obj)
     {
         if (obj == null || currentObject != obj || !isDeliverySlot)// Vérifie que c'est bien la tasse actuellement placée sur ce slot.
