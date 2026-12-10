@@ -1,5 +1,95 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5829888746743979927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2329028751263092635}
+  - component: {fileID: 5862081585742702079}
+  - component: {fileID: 8077191390612337352}
+  m_Layer: 0
+  m_Name: SM_Tasse_classique.001
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2329028751263092635
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5829888746743979927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.38821998, y: -0.7461129, z: 0.39031282, w: -0.3745089}
+  m_LocalPosition: {x: 0.008475076, y: -0.11774649, z: 0.12469766}
+  m_LocalScale: {x: 5.7716284, y: 5.771629, z: 5.7716274}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2497434280718265075}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5862081585742702079
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5829888746743979927}
+  m_Mesh: {fileID: 5131326288342290487, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+--- !u!23 &8077191390612337352
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5829888746743979927}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: -6083409467538274037, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8311029275887144401
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,14 +290,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: SKM_Animation_DrinkH
       objectReference: {fileID: 0}
+    - target: {fileID: 4304354398388222484, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6441320813239935903, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 2329028751263092635}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1778189600312123907}
   m_SourcePrefab: {fileID: 100100000, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+--- !u!4 &2497434280718265075 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6441320813239935903, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
+  m_PrefabInstance: {fileID: 8920645811028052332}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8578769910839800893 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: fad40118c625dd64cae8ff38ffad5870, type: 3}
@@ -222,7 +324,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8578769910839800893}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: 16771fbc14a36424786d04188f49f0c0, type: 3}
   m_Controller: {fileID: 9100000, guid: 26f21787333e3114eacbbbfc837c65e8, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
