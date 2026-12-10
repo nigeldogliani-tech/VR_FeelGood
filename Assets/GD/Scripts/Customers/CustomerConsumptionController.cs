@@ -8,6 +8,8 @@ public class CustomerConsumptionController : MonoBehaviour
     [SerializeField] private CustomerVisualController visualController;
     [SerializeField] private AudioSource consumptionAudioSource;
 
+    private Slot deliverySlot;
+
     [Header("Consumption Sounds")]
     [SerializeField] private AudioClip[] consumptionSounds;
 
@@ -37,11 +39,7 @@ public class CustomerConsumptionController : MonoBehaviour
             consumptionAudioSource = GetComponent<AudioSource>();
     }
 
-    public bool BeginConsumption(
-        GameObject drinkVisual,
-        Transform tableSpawnPoint,
-        CustomerTableSpawnManager manager,
-        int tableIndex)
+    public bool BeginConsumption(GameObject drinkVisual,Transform tableSpawnPoint, CustomerTableSpawnManager manager, int tableIndex)
     {
         if (isConsuming || drinkVisual == null ||
             tableSpawnPoint == null || manager == null ||
@@ -50,8 +48,7 @@ public class CustomerConsumptionController : MonoBehaviour
             return false;
         }
 
-        InteractableObject drink =
-            drinkVisual.GetComponent<InteractableObject>();
+        InteractableObject drink = drinkVisual.GetComponent<InteractableObject>();
 
         if (drink == null)
         {
@@ -60,13 +57,22 @@ public class CustomerConsumptionController : MonoBehaviour
         }
 
         isConsuming = true;
-
         servedDrink = drink;
         tableManager = manager;
         reservedTableIndex = tableIndex;
 
+        // Vérifie si la tasse provient d'un Delivery Slot.
+        deliverySlot = servedDrink.CurrentSlot;
+
         // Désactive la possibilité de reprendre la tasse.
         servedDrink.interactionLayers = 0;
+
+        // Si la tasse est sur un Delivery Slot, on la retire et on la détruit.
+        if (deliverySlot != null)
+        {
+            deliverySlot.RemoveDeliveredCup(servedDrink);
+            servedDrink = null;
+        }
 
         // Libère l'ancien SpawnPoint.
         customer.ReleaseWaitingSpawnPoint();

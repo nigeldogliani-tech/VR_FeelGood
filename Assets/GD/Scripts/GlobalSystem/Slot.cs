@@ -218,6 +218,16 @@ public class Slot : MonoBehaviour
         
         return true;
     }
+    public void RemoveDeliveredCup(InteractableObject obj)
+    {
+        if (obj == null || currentObject != obj || !isDeliverySlot)// Vérifie que c'est bien la tasse actuellement placée sur ce slot.
+            return;
+
+        ClearSlot(obj);// Libère les références du slot.
+
+        Destroy(obj.gameObject);// Détruit uniquement la tasse livrée.
+    }
+
     public void FillCup()
     {
         if (currentObject == null || makeCoffee == null)

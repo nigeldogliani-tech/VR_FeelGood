@@ -15,6 +15,7 @@ public class InteractableObject : XRGrabInteractable
     // Références aux deux types de Slots
     private Slot currentSlot;
     private SlotSecondaire currentSlotSecondaire;
+    public Slot CurrentSlot => currentSlot;
 
     private Transform currentSnapPoint;
 
