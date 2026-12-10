@@ -15617,7 +15617,7 @@ MonoBehaviour:
   arrivalSound: {fileID: 8300000, guid: 9a31f40067d7cb543ae49150e46a0c17, type: 3}
   customerPrefab: {fileID: 8311029275887144401, guid: 771e0e645f7cddd46b2d79b67c2134cc, type: 3}
   minCustomers: 5
-  maxCustomers: 12
+  maxCustomers: 1000000
   spawnCheckInterval: 0.4
   spawnInterval: 3
   firstCustomerDelay: 5
