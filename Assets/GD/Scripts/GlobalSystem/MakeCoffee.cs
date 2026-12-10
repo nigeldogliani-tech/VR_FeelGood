@@ -62,6 +62,7 @@ public class MakeCoffee : MonoBehaviour
 
         isEmpty = false;// Transfert du marc.
         if (mouture) mouture.SetActive(true);
+        coffeeVisuelle.SetActive(false);
         drawerIsEmpty = true;
         return true;
     }
@@ -111,7 +112,7 @@ public class MakeCoffee : MonoBehaviour
             if (turnsRecept == 3)
             {
                 drawerIsEmpty = false;
-                coffeeVisuelle.gameObject.SetActive(true);
+                coffeeVisuelle.SetActive(true);
             }
         }
     }
@@ -120,12 +121,16 @@ public class MakeCoffee : MonoBehaviour
     {
         if (drawerIsInPlace == false && drawerIsEmpty == false)
         {
+            tutorialManager.CompleteStep(2);
+            coffeeVisuelle.SetActive(false);
+            Debug.Log("Complete");
             isEmpty = false;
             drawerIsEmpty = true;
-            if (mouture) mouture.SetActive(true);
-            Debug.Log("Complete");
-            tutorialManager.CompleteStep(2);
-            coffeeVisuelle.gameObject.SetActive(false);
+            if (mouture)
+            {
+                mouture.SetActive(true);
+            }
+
         }
     }
 
